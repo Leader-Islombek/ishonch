@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Oila bo‘limi" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>{% trans "Oila bo‘limi" %}</h1>
+  <p>{% trans "Yaqinlaringizning o‘quv taraqqiyotini faqat ularning aniq roziligi bilan kuzating va ruhlantirib turing." %}</p>
+
+  <!-- Incoming Invitations for Learner -->
+  {% if incoming_pending %}
+    <section class="card mt-4" style="border-color: var(--blue);">
+      <h2>{% trans "Sizga kelgan oilaviy taklifnomalar" %}</h2>
+      <div class="grid gap-3 mt-3">
+        {% for rel in incoming_pending %}
+          <div class="card-muted flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <strong>{{ rel.family_member.display_name }}</strong>
+              {% if rel.relationship_label %}<span class="badge badge-gray">{{ rel.relationship_label }}</span>{% endif %}
+              <p class="text-sm mb-0 mt-1">{% trans "Faqat o‘quv natijalaringizni ko‘rish uchun ruxsat so‘ramoqda." %}</p>
+            </div>
+            <a href="{% url 'family:accept_invite' rel.invite_token %}" class="btn btn-primary">
+              {% trans "Ko‘rib chiqish" %} →
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Active helpers who can view current user's progress (with revoke button) -->
+  {% if active_helpers %}
+    <section class="card mt-6">
+      <h2>{% trans "Natijalaringizni ko‘rishga ruxsati bor oila a’zolari" %}</h2>
+      <p class="text-sm">{% trans "Istalgan vaqtda ruxsatni bir bosishda bekor qilishingiz mumkin. Shaxsiy hisob ma’lumotlaringiz hech qachon ko‘rsatilmaydi." %}</p>
+      <div class="grid gap-3 mt-3">
+        {% for rel in active_helpers %}
+          <div class="card-muted flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <strong>{{ rel.family_member.display_name }}</strong>
+              <span class="badge badge-teal">{% trans "Rozilik berilgan" %}</span>
+            </div>
+            <form method="post" action="{% url 'family:revoke_access' rel.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger btn-sm">
+                {% trans "Ruxsatni bekor qilish" %}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Consented Learners Dashboard (for Family Member) -->
+  <section class="mt-6">
+    <h2>{% trans "O‘rganayotgan yaqinlaringiz" %}</h2>
+    {% if learner_cards %}
+      <div class="grid grid-2 mt-4">
+        {% for card in learner_cards %}
+          <article class="card">
+            <div class="flex justify-between items-center gap-2 mb-3">
+              <div>
+                <h3 class="mb-0">{{ card.learner_name }}</h3>
+                <span class="badge badge-teal mt-1">{{ card.level_display }}</span>
+              </div>
+              <div class="text-center" style="padding: 10px 16px; background: var(--blue-light); border-radius: 12px;">
+                <strong style="font-size: 1.6rem; color: var(--blue);">{{ card.dii_score }}</strong>
+                <div class="text-sm text-muted">DII</div>
+              </div>
+            </div>
+
+            <div class="grid grid-3 gap-2 mb-4">
+              <div class="card-muted text-center" style="padding: 10px;">
+                <strong>{{ card.completed_lessons_count }}</strong>
+                <div class="text-sm text-muted">{% trans "Dars" %}</div>
+              </div>
+              <div class="card-muted text-center" style="padding: 10px;">
+                <strong>{{ card.passed_simulations_count }}</strong>
+                <div class="text-sm text-muted">{% trans "Mashq" %}</div>
+              </div>
+              <div class="card-muted text-center" style="padding: 10px;">
+                <strong>{{ card.milestones_count }}</strong>
+                <div class="text-sm text-muted">{% trans "Yutuq" %}</div>
+              </div>
+            </div>
+
+            {% if card.recent_lesson_titles %}
+              <div class="mb-4">
+                <strong class="text-sm">{% trans "So‘nggi tugallangan darslar" %}:</strong>
+                <ul class="text-sm text-muted" style="padding-left: 20px; margin-top: 6px;">
+                  {% for title in card.recent_lesson_titles %}
+                    <li>{{ title }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'family:send_encouragement' card.relationship.id %}" class="mt-4">
+              {% csrf_token %}
+              <label class="form-label text-sm" for="enc_{{ card.relationship.id }}">{% trans "Qo‘llab-quvvatlash xabari yuborish" %}</label>
+              <div class="flex gap-2">
+                <input type="text" id="enc_{{ card.relationship.id }}" name="message" class="form-input" maxlength="280" required placeholder="{% trans 'Barakalla! Davom eting!' %}">
+                <button type="submit" class="btn btn-teal">{% trans "Yuborish" %}</button>
+              </div>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card mt-3">
+        <p class="mb-0">{% trans "Hozircha rozilik bergan o‘rganuvchilar yo‘q. Quyidan yaqiningizga taklifnoma yarating." %}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Invite Form -->
+  <section class="card mt-8">
+    <h2>{% trans "Oila a’zosini taklif qilish" %}</h2>
+    <p>{% trans "Yaqiningizning elektron pochtasini yozing yoki taklif havolasini yarating. Natijalar faqat uning roziligi bilan ko‘rinadi." %}</p>
+    <form method="post" action="{% url 'family:create_invite' %}" class="grid grid-2 mt-4">
+      {% csrf_token %}
+      <div class="form-group mb-0">
+        <label class="form-label" for="id_invited_email">{% trans "Yaqiningizning elektron pochtasi (ixtiyoriy)" %}</label>
+        <input type="email" name="invited_email" id="id_invited_email" class="form-input" placeholder="ona@example.uz">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label" for="id_relationship_label">{% trans "Qarindoshlik (ixtiyoriy)" %}</label>
+        <input type="text" name="relationship_label" id="id_relationship_label" class="form-input" placeholder="{% trans 'Masalan: Onam, Otam' %}">
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-primary btn-lg">{% trans "Taklifnoma yaratish" %} →</button>
+      </div>
+    </form>
+
+    {% if sent_pending %}
+      <div class="mt-6">
+        <h3>{% trans "Rozilik kutilayotgan taklifnomalar" %}</h3>
+        <div class="grid gap-2 mt-2">
+          {% for rel in sent_pending %}
+            <div class="card-muted text-sm" style="padding: 12px;">
+              <strong>{{ rel.invited_email|default:rel.relationship_label|default:"Taklifnoma" }}</strong> —
+              <code>{{ request.scheme }}://{{ request.get_host }}{% url 'family:accept_invite' rel.invite_token %}</code>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Python & Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local DB & static build
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+
+# Node / Tailwind build cache
+node_modules/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/

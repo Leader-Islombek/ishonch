@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ sim_tr.title }} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+    <a href="{% url 'simulations:list' %}" class="btn btn-outline btn-sm">← {% trans "Barcha mashqlar" %}</a>
+    <a href="{% url 'simulations:run' simulation.slug %}?restart=1" class="btn btn-outline btn-sm">↻ {% trans "Boshidan boshlash" %}</a>
+  </div>
+
+  <div class="card mb-4" style="padding: 20px;">
+    <div class="flex flex-wrap items-center gap-2 mb-2">
+      <span class="badge badge-blue">{{ simulation.get_category_display }}</span>
+      <span class="badge badge-gray">{{ simulation.get_difficulty_display }}</span>
+    </div>
+    <h1 class="mb-2" style="font-size: 1.65rem;">{{ sim_tr.title }}</h1>
+    <p class="mb-0">{{ sim_tr.instructions }}</p>
+  </div>
+
+  <div id="simulation-step-container">
+    {% include "simulations/_step_card.html" %}
+  </div>
+</div>
+{% endblock %}

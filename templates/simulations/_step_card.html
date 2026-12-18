@@ -1,0 +1,100 @@
+{% load i18n %}
+<div class="card card-lg">
+  <!-- Step progress -->
+  <div class="flex justify-between items-center gap-2 mb-2">
+    <strong style="color: var(--navy);">
+      {% blocktrans with idx=step_index total=total_steps %}Bosqich {{ idx }} / {{ total }}{% endblocktrans %}
+    </strong>
+    <span class="badge badge-amber">🧪 {% trans "O‘QUV SIMULYATSIYASI" %}</span>
+  </div>
+  <div class="progress-track mb-6">
+    <div class="progress-fill" style="width: {{ step_progress_pct }}%;"></div>
+  </div>
+
+  {% include "partials/voice_bar.html" with target_id="sim-step-voice-text" %}
+
+  <div id="sim-step-voice-text" class="mb-6">
+    <h2>{{ step_tr.title }}</h2>
+    <p class="text-lg" style="color: var(--navy);">{{ step_tr.instruction }}</p>
+  </div>
+
+  <!-- Fictional realistic UI frame -->
+  <div class="sim-stage mb-6">
+    <div class="sim-demo-ribbon">
+      ⚠ {% trans "Fiktiv o‘quv ekrani — haqiqiy bank yoki xizmat emas" %}
+    </div>
+    {% include "simulations/_ui_frame.html" %}
+  </div>
+
+  <!-- Feedback after an action -->
+  {% if feedback %}
+    <div class="alert {% if feedback.is_correct %}alert-success{% else %}alert-danger{% endif %}" role="alert">
+      <strong style="display: block; font-size: 1.1rem; margin-bottom: 6px;">
+        {% if feedback.is_correct %}
+          ✓ {% trans "To‘g‘ri qaror!" %}
+        {% else %}
+          ⚠ {% trans "Ehtiyot bo‘ling — yana o‘ylab ko‘ring" %}
+        {% endif %}
+      </strong>
+      <p class="mb-0" style="color: inherit;">{{ feedback.text }}</p>
+    </div>
+
+    {% if feedback.can_advance %}
+      {% if feedback.completed %}
+        <a href="{% url 'simulations:result' simulation.slug %}" class="btn btn-teal btn-lg btn-block mt-4">
+          🏆 {% trans "Natijani ko‘rish" %} →
+        </a>
+      {% else %}
+        <a href="{% url 'simulations:run' simulation.slug %}{% if not user.is_authenticated and next_step %}?step={{ next_step.order }}{% endif %}" class="btn btn-primary btn-lg btn-block mt-4">
+          {% trans "Keyingi bosqich" %} →
+        </a>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+  <!-- Interactive Actions -->
+  {% if not feedback or not feedback.can_advance %}
+    <div class="mt-4">
+      <p class="font-bold mb-3" style="color: var(--navy);">{% trans "Qaysi harakatni tanlaysiz?" %}</p>
+      <div class="grid gap-3">
+        {% for item in actions_data %}
+          <form method="post"
+                action="{% url 'simulations:submit_step' simulation.slug step.id %}"
+                hx-post="{% url 'simulations:submit_step' simulation.slug step.id %}"
+                hx-target="#simulation-step-container"
+                hx-swap="innerHTML">
+            {% csrf_token %}
+            <input type="hidden" name="action_id" value="{{ item.action.id }}">
+            {% if attempt %}<input type="hidden" name="attempt_id" value="{{ attempt.id }}">{% endif %}
+            <button type="submit" class="btn btn-outline btn-lg btn-block" style="justify-content: flex-start; text-align: left;">
+              <span class="badge badge-blue">{{ forloop.counter }}</span>
+              <span>{{ item.label }}</span>
+            </button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if step_tr.hint_text %}
+      <div class="mt-6">
+        {% if show_hint %}
+          <div class="alert alert-info mb-0">
+            <strong>💡 {% trans "Yordamchi maslahat" %}:</strong> {{ step_tr.hint_text }}
+          </div>
+        {% else %}
+          <form method="post"
+                action="{% url 'simulations:hint' simulation.slug step.id %}"
+                hx-post="{% url 'simulations:hint' simulation.slug step.id %}"
+                hx-target="#simulation-step-container"
+                hx-swap="innerHTML">
+            {% csrf_token %}
+            {% if attempt %}<input type="hidden" name="attempt_id" value="{{ attempt.id }}">{% endif %}
+            <button type="submit" class="btn btn-outline btn-sm">
+              💡 {% trans "Yordam ko‘rsatish" %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n ishonch_tags %}
+
+{% block title %}{% trans "Test to‘lovni tasdiqlash" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg">
+    <span class="badge badge-amber mb-3">🧪 {% trans "TEST REJIMI — HAQIQIY PUL YECHILMAYDI" %}</span>
+    <h1>{% trans "Obunani tasdiqlash" %}</h1>
+    <p>{% trans "Bu xavfsiz test rejimi. Karta ma’lumotlari so‘ralmaydi va avtomatik to‘lov ulanmaydi." %}</p>
+
+    <div class="card-muted mt-4 mb-6">
+      <div class="pay-row">
+        <span class="text-muted">{% trans "Tanlangan reja" %}</span>
+        <strong>{{ plan_tr.name }}</strong>
+      </div>
+      <div class="pay-row">
+        <span class="text-muted">{% trans "Oylik narx" %}</span>
+        <strong style="color: var(--blue);">{{ payment.amount_uzs|format_uzs }} UZS</strong>
+      </div>
+      <div class="pay-row">
+        <span class="text-muted">{% trans "Buyurtma raqami" %}</span>
+        <code>{{ payment.external_reference }}</code>
+      </div>
+      <div class="pay-row">
+        <span class="text-muted">{% trans "Avtomatik uzaytirish" %}</span>
+        <strong>{% trans "O‘chirilgan" %}</strong>
+      </div>
+    </div>
+
+    <form method="post" class="flex flex-wrap gap-3">
+      {% csrf_token %}
+      <input type="hidden" name="verification_token" value="{{ verification_token }}">
+      <button type="submit" name="action" value="confirm_test" class="btn btn-teal btn-lg">
+        ✓ {% trans "Test to‘lovni tasdiqlash" %}
+      </button>
+      <button type="submit" name="action" value="cancel" class="btn btn-outline btn-lg">
+        ✕ {% trans "Bekor qilish" %}
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

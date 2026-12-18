@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Mashq natijasi" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg text-center">
+    <div style="font-size: 3rem; margin-bottom: 10px;">
+      {% if attempt and attempt.passed %}🏆{% else %}🎯{% endif %}
+    </div>
+
+    <h1>{{ sim_tr.title }}</h1>
+
+    {% if attempt %}
+      <div style="font-size: 2.8rem; font-weight: 900; color: var(--teal-dark); margin: 12px 0;">
+        {{ attempt.score_percent }}%
+      </div>
+
+      {% if attempt.completed_independently %}
+        <span class="badge badge-teal mb-4">★ {% trans "Mustaqil bajarildi!" %}</span>
+      {% elif attempt.passed %}
+        <span class="badge badge-blue mb-4">✓ {% trans "Muvaffaqiyatli yakunlandi" %}</span>
+      {% else %}
+        <span class="badge badge-amber mb-4">{% trans "Yana bir bor mashq qilib ko‘ring" %}</span>
+      {% endif %}
+
+      <div class="grid grid-3 mt-4 mb-6">
+        <div class="card-muted">
+          <div class="text-sm text-muted">{% trans "Ball" %}</div>
+          <strong style="font-size: 1.3rem;">{{ attempt.score }}/{{ attempt.max_score }}</strong>
+        </div>
+        <div class="card-muted">
+          <div class="text-sm text-muted">{% trans "Xatolar soni" %}</div>
+          <strong style="font-size: 1.3rem;">{{ attempt.mistakes_count }}</strong>
+        </div>
+        <div class="card-muted">
+          <div class="text-sm text-muted">{% trans "Yordamlar" %}</div>
+          <strong style="font-size: 1.3rem;">{{ attempt.hints_used }}</strong>
+        </div>
+      </div>
+    {% else %}
+      <p>{% trans "Mashqni tugatdingiz! Natijalaringizni saqlash va Raqamli Mustaqillik Indeksingizni kuzatish uchun hisobingizga kiring." %}</p>
+    {% endif %}
+
+    <div class="alert alert-info" style="text-align: left;">
+      <strong>{% trans "Yakunlash mezoni" %}:</strong> {{ sim_tr.completion_criteria }}
+    </div>
+
+    <div class="flex flex-wrap gap-3 mt-6" style="justify-content: center;">
+      <a href="{% url 'simulations:run' simulation.slug %}?restart=1" class="btn btn-outline btn-lg">
+        ↻ {% trans "Qayta mashq qilish" %}
+      </a>
+      {% if next_sim %}
+        <a href="{% url 'simulations:run' next_sim.slug %}?restart=1" class="btn btn-primary btn-lg">
+          {% trans "Keyingi mashq" %} →
+        </a>
+      {% endif %}
+      <a href="{% url 'progress:results' %}" class="btn btn-teal btn-lg">
+        {% trans "Natijalarim" %}
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

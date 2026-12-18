@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Obuna talab qilinadi" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg text-center">
+    <span class="badge badge-amber mb-3">🔒 {% trans "Standart yoki Oila rejasi" %}</span>
+    <h1>{{ sim_tr.title }}</h1>
+    <p>{% trans "Ushbu amaliy mashq to‘liq obuna tarkibiga kiradi. Barcha 12+ simulyatsiyalarni cheksiz bajarish uchun qulay obunani tanlang." %}</p>
+    <div class="flex flex-wrap gap-3 mt-6" style="justify-content: center;">
+      <a href="{% url 'subscriptions:plans' %}" class="btn btn-primary btn-lg">{% trans "Obuna rejalarini ko‘rish" %} →</a>
+      <a href="{% url 'simulations:list' %}" class="btn btn-outline btn-lg">{% trans "Orqaga" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

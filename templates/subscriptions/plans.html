@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load i18n ishonch_tags %}
+
+{% block title %}{% trans "Obuna" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>{% trans "Obuna rejalari" %}</h1>
+  <p>{% trans "Bepul boshlang. Istasangiz, barcha darslar va cheksiz amaliy mashqlarni ochish uchun qulay oylik rejani tanlang." %}</p>
+
+  {% if current_summary %}
+    <div class="alert alert-info flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <strong>{% trans "Joriy rejangiz" %}: {{ current_summary.plan_name }}</strong>
+        {% if current_summary.expires_at %}
+          · {% trans "Amal qilish muddati" %}: {{ current_summary.expires_at|date:"d.m.Y" }}
+        {% endif %}
+        {% if current_summary.is_family_covered %}
+          · <span class="badge badge-teal">{% trans "Oila rejasi orqali faol" %}</span>
+        {% endif %}
+      </div>
+      {% if active_sub and active_sub.plan.price_uzs > 0 %}
+        <form method="post" action="{% url 'subscriptions:cancel' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline btn-sm">{% trans "Obunani bekor qilish" %}</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="grid grid-3 mt-6">
+    {% for item in plan_cards %}
+      <article class="card" style="{% if item.plan.code == 'standard' %}border-color: var(--blue); border-width: 2px;{% endif %}">
+        <div class="flex justify-between items-center mb-2">
+          <h2 class="mb-0">{{ item.name }}</h2>
+          {% if item.plan.code == 'standard' %}
+            <span class="badge badge-blue">{% trans "Tavsiya" %}</span>
+          {% elif item.plan.code == 'family' %}
+            <span class="badge badge-teal">{% trans "2 kishilik" %}</span>
+          {% endif %}
+        </div>
+        <p class="text-sm">{{ item.tagline }}</p>
+
+        <div style="font-size: 2rem; font-weight: 900; color: var(--navy); margin: 14px 0;">
+          {% if item.plan.price_uzs == 0 %}
+            {% trans "Bepul" %}
+          {% else %}
+            {{ item.plan.price_uzs|format_uzs }} <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted);">UZS / {% trans "oy" %}</span>
+          {% endif %}
+        </div>
+
+        <ul style="padding-left: 20px; color: var(--text-muted); margin-bottom: 24px;">
+          {% for feat in item.features %}
+            <li class="mb-2">{{ feat }}</li>
+          {% endfor %}
+        </ul>
+
+        {% if user.is_authenticated %}
+          {% if current_summary and current_summary.plan_code == item.plan.code %}
+            <button type="button" class="btn btn-outline btn-block" disabled>✓ {% trans "Joriy rejangiz" %}</button>
+          {% else %}
+            <form method="post" action="{% url 'subscriptions:start_checkout' item.plan.code %}">
+              {% csrf_token %}
+              <button type="submit" class="btn {% if item.plan.code == 'standard' %}btn-primary{% elif item.plan.code == 'family' %}btn-teal{% else %}btn-outline{% endif %} btn-block">
+                {% if item.plan.price_uzs == 0 %}
+                  {% trans "Bepul rejaga o‘tish" %}
+                {% else %}
+                  {% trans "Tanlash" %} →
+                {% endif %}
+              </button>
+            </form>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-block">{% trans "Boshlash" %} →</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="alert alert-warning mt-6">
+    <strong>🛡 {% trans "To‘lov xavfsizligi" %}:</strong>
+    {% trans "Hozirgi versiyada to‘lovlar xavfsiz test rejimida ishlaydi. Hech qanday haqiqiy bank karta raqami, PIN-kod yoki CVV kiritilmaydi va avtomatik pul yechilmaydi." %}
+  </div>
+
+  {% if recent_payments %}
+    <section class="card mt-6">
+      <h2>{% trans "To‘lovlar tarixi" %}</h2>
+      <div class="table-wrap mt-3">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% trans "Havola raqami" %}</th>
+              <th>{% trans "Reja" %}</th>
+              <th>{% trans "Summa" %}</th>
+              <th>{% trans "Holat" %}</th>
+              <th>{% trans "Sana" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in recent_payments %}
+              <tr>
+                <td><code>{{ p.external_reference }}</code></td>
+                <td>{{ p.plan.get_code_display }}</td>
+                <td>{{ p.amount_uzs|format_uzs }} UZS</td>
+                <td><span class="badge {% if p.status == 'succeeded' %}badge-teal{% elif p.status == 'pending' %}badge-amber{% else %}badge-gray{% endif %}">{{ p.get_status_display }}</span></td>
+                <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+[project]
+name = "ishonch"
+version = "1.0.0"
+description = "ISHONCH — Digital Literacy Platform for adults aged 40+"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2,<7",
+    "psycopg[binary]>=3.2",
+    "dj-database-url>=2.3",
+    "whitenoise>=6.8",
+    "python-dotenv>=1.0",
+    "polib>=1.2",
+]
+
+[tool.vercel.scripts]
+build = "python manage.py collectstatic --noinput"

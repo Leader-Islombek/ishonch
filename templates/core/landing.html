@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}ISHONCH — {% trans "Raqamli dunyoda ishonch bilan." %}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="card-navy">
+    <span class="badge badge-teal mb-3">{% trans "40+ yoshdagilar uchun qulay ta’lim" %}</span>
+    <h1 style="max-width: 760px;">{% trans "Raqamli dunyoda ishonch bilan." %}</h1>
+    <p style="max-width: 680px; font-size: 1.12rem;">
+      {% trans "ISHONCH sizga smartfon, internet, onlayn to‘lovlar va firibgarlikdan himoyalanishni uzun nazariyasiz, oddiy amaliy mashqlar orqali mustaqil o‘rganishga yordam beradi." %}
+    </p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <a href="{% url 'accounts:register' %}" class="btn btn-teal btn-lg">
+        {% trans "Bepul boshlash" %} →
+      </a>
+      <a href="{% url 'simulations:list' %}" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45);">
+        {% trans "Amaliy mashqlarni ko‘rish" %}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-8">
+  <h2>{% trans "Nimalarni o‘rganasiz?" %}</h2>
+  <p>{% trans "Har bir mavzu qisqa tushuntirish, misol va xavfsiz o‘quv mashqidan iborat." %}</p>
+
+  <div class="grid grid-3 mt-4">
+    <div class="card">
+      <span class="badge badge-danger mb-3">🛡 {% trans "Kiberxavfsizlik" %}</span>
+      <h3>{% trans "Firibgarlikni darhol tanish" %}</h3>
+      <p>{% trans "Soxta yutuq xabarlari, shubhali bank SMSlari, Telegram aldovlari va yolg‘on qo‘ng‘iroqlardan himoyalanishni amalda mashq qilasiz." %}</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-blue mb-3">💳 {% trans "Moliyaviy ko‘nikmalar" %}</span>
+      <h3>{% trans "To‘lovlarni xavfsiz tushunish" %}</h3>
+      <p>{% trans "Faqat o‘quv ekranlarida qabul qiluvchini, summani va chekni tekshirishni o‘rganasiz. Hech qanday haqiqiy bank kartasi talab qilinmaydi." %}</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-teal mb-3">📱 {% trans "Smartfon va xizmatlar" %}</span>
+      <h3>{% trans "Mustaqil foydalanish" %}</h3>
+      <p>{% trans "Ilova o‘rnatish, Wi-Fi ulash, Google qidiruvi, Telegram sozlamalari va raqamli xizmatlardan birovning yordamisiz foydalanish." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-8">
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="badge badge-blue mb-2">{% trans "Qanday ishlaydi?" %}</span>
+      <h2>{% trans "3 oddiy qadamda natija" %}</h2>
+      <ol style="padding-left: 22px; color: var(--text-muted); line-height: 1.8;">
+        <li><strong style="color: var(--navy);">{% trans "O‘zingizga qulay tilni tanlang" %}</strong> — {% trans "O‘zbekcha (lotin), Ўзбекча (kirill) yoki Русский." %}</li>
+        <li><strong style="color: var(--navy);">{% trans "Qisqa dars va mashqni bajaring" %}</strong> — {% trans "Xato qilsangiz, tizim sodda tilda tushuntirib beradi va qayta urinishga imkon beradi." %}</li>
+        <li><strong style="color: var(--navy);">{% trans "Raqamli Mustaqillik Indeksingizni oshiring" %}</strong> — {% trans "Har hafta yangi ko‘nikmalarni mustahkamlang." %}</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-teal mb-2">{% trans "Oila uchun" %}</span>
+      <h2>{% trans "Ota-onangizga ehtiyotkorlik bilan yordam bering" %}</h2>
+      <p>{% trans "Oila a’zosi sifatida yaqiningizni taklif qilishingiz va faqat uning roziligi bilan o‘quv yutuqlarini ko‘rib, qo‘llab-quvvatlab turishingiz mumkin." %}</p>
+      <div class="alert alert-info mb-0">
+        {% trans "Shaxsiy ma’lumotlar doimo maxfiy qoladi — ruxsatni istalgan vaqtda bir tugma bilan bekor qilish mumkin." %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-8">
+  <div class="card text-center">
+    <h2>{% trans "Boshlashga tayyormisiz?" %}</h2>
+    <p>{% trans "Bepul rejada asosiy darslar va mashqlar ochiq. Karta ma’lumotlari talab qilinmaydi." %}</p>
+    <div class="flex flex-wrap gap-3 mt-4" style="justify-content: center;">
+      <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">{% trans "Ro‘yxatdan o‘tish" %} →</a>
+      <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-lg">{% trans "Kirish" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

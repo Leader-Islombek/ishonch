@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Natijalar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>{% trans "Natijalarim va Raqamli Mustaqillik Indeksi" %}</h1>
+  <p>{% trans "Bu yerda o‘zlashtirgan ko‘nikmalaringiz, yutuqlaringiz va amaliy mashq natijalaringiz jamlangan." %}</p>
+
+  <!-- Digital Independence Index Card -->
+  <div class="card card-lg mt-4">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+      <div>
+        <span class="badge badge-teal mb-2">DII</span>
+        <h2 class="mb-1">{% trans "Raqamli Mustaqillik Indeksi (DII)" %}</h2>
+        <p class="mb-0">{% trans "Raqamli vazifalarni birovning yordamisiz bajarish ko‘rsatkichi." %}</p>
+      </div>
+      <div style="text-align: center; padding: 16px 26px; background: var(--blue-light); border-radius: 18px;">
+        <div style="font-size: 2.8rem; font-weight: 900; color: var(--blue); line-height: 1;">
+          {{ dii.overall_score }}
+        </div>
+        <div class="text-sm font-bold text-muted">/ 100</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 gap-4">
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>🛡 {% trans "Kiberxavfsizlik" %}</strong>
+          <strong>{{ dii.cyber_safety }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.cyber_safety }}%;"></div></div>
+      </div>
+
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>💳 {% trans "Moliyaviy ko‘nikmalar" %}</strong>
+          <strong>{{ dii.money_skills }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.money_skills }}%;"></div></div>
+      </div>
+
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>📱 {% trans "Smartfon ko‘nikmalari" %}</strong>
+          <strong>{{ dii.smartphone }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.smartphone }}%;"></div></div>
+      </div>
+
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>🌐 {% trans "Internet va xizmatlar" %}</strong>
+          <strong>{{ dii.internet }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.internet }}%;"></div></div>
+      </div>
+
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>★ {% trans "Mustaqil bajarish" %}</strong>
+          <strong>{{ dii.independence }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.independence }}%;"></div></div>
+        <div class="text-sm text-muted mt-2">
+          {% blocktrans with ind=dii.independent_attempts tot=dii.total_attempts trimmed %}
+            Mustaqil yakunlangan urinishlar: {{ ind }} / {{ tot }}
+          {% endblocktrans %}
+        </div>
+      </div>
+
+      <div class="card-muted">
+        <div class="flex justify-between mb-2">
+          <strong>📅 {% trans "Muntazamlik" %}</strong>
+          <strong>{{ dii.consistency }}%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ dii.consistency }}%;"></div></div>
+        <div class="text-sm text-muted mt-2">
+          {% blocktrans with days=dii.active_days_28d trimmed %}
+            Oxirgi 28 kunda faol kunlar: {{ days }}
+          {% endblocktrans %}
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-info mt-6 mb-0">
+      <strong style="display: block; margin-bottom: 6px;">ℹ {% trans "DII qanday hisoblanadi?" %}</strong>
+      <p class="text-sm mb-2" style="color: inherit;">
+        {% trans "Indeks 6 ta qismdan iborat: Kiberxavfsizlik (25%), Moliyaviy ko‘nikmalar (25%), Smartfon ko‘nikmalari (15%), Internet va raqamli xizmatlar (10%), Mashqlarni yordamsiz mustaqil bajarish (15%) va o‘qish muntazamligi (10%)." %}
+      </p>
+      <p class="text-sm mb-0" style="color: inherit;">
+        <strong>{% trans "Eslatma" %}:</strong>
+        {% trans "Raqamli Mustaqillik Indeksi faqat shaxsiy o‘quv taraqqiyotingizni ko‘rsatuvchi vositadir; u ilmiy baholash yoki rasmiy davlat sertifikati hisoblanmaydi." %}
+      </p>
+    </div>
+  </div>
+
+  <!-- Achievements -->
+  <section class="mt-8">
+    <h2>{% trans "Yutuqlar" %}</h2>
+    <div class="grid grid-3 mt-4">
+      {% for ach in achievements_list %}
+        <div class="card" style="{% if not ach.earned %}opacity: 0.6;{% else %}border-color: var(--teal);{% endif %}">
+          <div class="flex items-center gap-3 mb-2">
+            <span style="font-size: 2rem;">{{ ach.icon }}</span>
+            <div>
+              <strong style="color: var(--navy); display: block;">{{ ach.title }}</strong>
+              {% if ach.earned %}
+                <span class="badge badge-teal">{% trans "Qo‘lga kiritildi" %}</span>
+              {% else %}
+                <span class="badge badge-gray">{% trans "Hali ochilmagan" %}</span>
+              {% endif %}
+            </div>
+          </div>
+          <p class="text-sm mb-0">{{ ach.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Recent Simulation Attempts & Completed Lessons -->
+  <div class="grid grid-2 mt-8">
+    <section class="card">
+      <h2>{% trans "So‘nggi amaliy mashqlar" %}</h2>
+      {% if attempt_rows %}
+        <div class="table-wrap mt-3">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{% trans "Mashq" %}</th>
+                <th>{% trans "Ball" %}</th>
+                <th>{% trans "Holat" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in attempt_rows %}
+                <tr>
+                  <td>{{ row.title }}</td>
+                  <td><strong>{{ row.attempt.score_percent }}%</strong></td>
+                  <td>
+                    {% if row.attempt.completed_independently %}
+                      <span class="badge badge-teal">{% trans "Mustaqil" %}</span>
+                    {% elif row.attempt.passed %}
+                      <span class="badge badge-blue">{% trans "O‘tdi" %}</span>
+                    {% else %}
+                      <span class="badge badge-amber">{% trans "Mashq" %}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">{% trans "Hozircha bajarilgan mashqlar yo‘q." %}</p>
+        <a href="{% url 'simulations:list' %}" class="btn btn-primary">{% trans "Birinchi mashqni boshlash" %} →</a>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>{% trans "Tugallangan darslar" %} ({{ lesson_rows|length }}/{{ total_lessons }})</h2>
+      {% if lesson_rows %}
+        <div class="grid gap-3 mt-3">
+          {% for row in lesson_rows %}
+            <div class="card-muted" style="padding: 14px;">
+              <div class="flex justify-between items-center gap-2">
+                <strong style="color: var(--navy);">{{ row.title }}</strong>
+                <span class="badge badge-teal">{{ row.quiz_score }}%</span>
+              </div>
+              <div class="text-sm text-muted">{{ row.course_title }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">{% trans "Hozircha tugallangan darslar yo‘q." %}</p>
+        <a href="{% url 'learning:course_list' %}" class="btn btn-primary">{% trans "Darslarni ko‘rish" %} →</a>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

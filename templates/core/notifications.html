@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Bildirishnomalar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+    <h1 class="mb-0">{% trans "Bildirishnomalar" %}</h1>
+    <form method="post" action="{% url 'core:notifications_read_all' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline btn-sm">{% trans "Barchasini o‘qilgan deb belgilash" %}</button>
+    </form>
+  </div>
+
+  {% if notifications %}
+    <div class="grid gap-3">
+      {% for n in notifications %}
+        <div class="card" style="{% if not n.is_read %}border-color: var(--blue);{% endif %}">
+          <div class="flex justify-between items-center gap-2 mb-2">
+            <strong style="color: var(--navy); font-size: 1.05rem;">{{ n.display_title }}</strong>
+            {% if not n.is_read %}
+              <span class="badge badge-blue">{% trans "Yangi" %}</span>
+            {% endif %}
+          </div>
+          <p class="mb-2">{{ n.display_body }}</p>
+          <div class="flex justify-between items-center text-sm text-muted">
+            <span>{{ n.created_at|date:"d.m.Y H:i" }}</span>
+            {% if n.link_url %}
+              <a href="{{ n.link_url }}" class="font-bold">{% trans "Ochish" %} →</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card text-center">
+      <p class="mb-0">{% trans "Hozircha bildirishnomalar yo‘q." %}</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

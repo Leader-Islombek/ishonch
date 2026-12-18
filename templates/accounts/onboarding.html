@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Tanishuv va boshlang‘ich baholash" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg">
+    <span class="badge badge-teal mb-3">{% trans "Qisqa tanishuv" %}</span>
+    <h1>{% trans "Sizga mos o‘quv rejasini tuzamiz" %}</h1>
+    <p>{% trans "Bir nechta oddiy savolga javob bering. Noto‘g‘ri javobdan xavotir olmang — bu faqat qaysi darsdan boshlash kerakligini aniqlash uchun." %}</p>
+
+    {% include "partials/voice_bar.html" with target_id="onboarding-text" %}
+
+    <div id="onboarding-text">
+      <form method="post" class="mt-4">
+        {% csrf_token %}
+
+        <h2 class="mt-4">{% trans "1-qism: O‘zingiz haqingizda" %}</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.age_group.id_for_label }}">{{ form.age_group.label }}</label>
+          {{ form.age_group }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.preferred_language.id_for_label }}">{{ form.preferred_language.label }}</label>
+          {{ form.preferred_language }}
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">{{ form.experience_level.label }}</span>
+          {% for choice in form.experience_level %}
+            <label class="choice-card">
+              {{ choice.tag }}
+              <span>{{ choice.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">{{ form.learning_goals.label }}</span>
+          {% for choice in form.learning_goals %}
+            <label class="choice-card">
+              {{ choice.tag }}
+              <span>{{ choice.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <h2 class="mt-8">{% trans "2-qism: 5 ta qisqa amaliy savol" %}</h2>
+        <p class="text-muted">{% trans "Har bir vaziyatda eng to‘g‘ri deb bilgan javobni tanlang." %}</p>
+
+        {% for q in questions %}
+          <fieldset class="card-muted mb-4" style="border: 1px solid var(--border);">
+            <legend class="font-bold" style="color: var(--navy); padding: 0 4px;">{{ q.prompt }}</legend>
+            <div class="mt-3">
+              {% for code, text in q.options %}
+                <label class="choice-card">
+                  <input type="radio" name="{{ q.id }}" value="{{ code }}" required>
+                  <span>{{ text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-teal btn-lg btn-block mt-6">
+          {% trans "Saqlash va boshlash" %} →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% load i18n %}
+
+{% if step.ui_type == "sms_phone" %}
+  <div class="phone-frame">
+    <div class="phone-status">
+      <span>SMS</span>
+      <span>{{ ui_payload.time|default:"14:25" }}</span>
+    </div>
+    <div class="phone-body">
+      <div class="text-sm font-bold mb-2" style="color: var(--navy);">
+        📩 {{ ui_payload.sender|default:"+998 90 000-00-00" }}
+      </div>
+      <div class="chat-bubble chat-bubble-alert">
+        <p style="color: var(--navy); font-weight: 600; margin-bottom: 8px;">{{ ui_payload.message }}</p>
+        {% if ui_payload.link %}
+          <div class="text-sm" style="color: var(--blue); text-decoration: underline; word-break: break-all;">
+            {{ ui_payload.link }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+{% elif step.ui_type == "telegram_chat" %}
+  <div class="phone-frame">
+    <div class="phone-status" style="background: #1C4E80;">
+      <span>💬 {{ ui_payload.sender|default:"Demo Chat" }}</span>
+      <span>{{ ui_payload.badge|default:"online" }}</span>
+    </div>
+    <div class="phone-body">
+      {% if ui_payload.username %}
+        <div class="text-sm text-muted mb-2">{{ ui_payload.username }}</div>
+      {% endif %}
+      <div class="chat-bubble">
+        <p style="color: var(--navy); margin-bottom: 6px;">{{ ui_payload.message }}</p>
+        {% if ui_payload.link %}
+          <div class="text-sm" style="color: var(--blue); word-break: break-all;">{{ ui_payload.link }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+{% elif step.ui_type == "phone_call" %}
+  <div class="phone-frame">
+    <div class="phone-status" style="background: #14365D;">
+      <span>📞 {% trans "Kiruvchi qo‘ng‘iroq" %}</span>
+      <span>{{ ui_payload.duration|default:"00:24" }}</span>
+    </div>
+    <div class="phone-body text-center">
+      <div style="font-size: 2.2rem; margin-bottom: 6px;">📱</div>
+      <strong style="display: block; font-size: 1.15rem; color: var(--navy);">{{ ui_payload.caller_name }}</strong>
+      <div class="text-sm text-muted mb-4">{{ ui_payload.caller_number }}</div>
+      <div class="chat-bubble text-left" style="text-align: left;">
+        <div class="text-sm font-bold text-muted mb-1">{% trans "Suhbat matni" %}:</div>
+        <p class="mb-0" style="color: var(--navy);">«{{ ui_payload.transcript }}»</p>
+      </div>
+    </div>
+  </div>
+
+{% elif step.ui_type == "browser_page" %}
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="badge {% if ui_payload.is_secure %}badge-teal{% else %}badge-danger{% endif %}">
+        {% if ui_payload.is_secure %}🔒 HTTPS{% else %}⚠ {% trans "Xavfli" %}{% endif %}
+      </span>
+      <span>{{ ui_payload.url }}</span>
+    </div>
+    <div style="padding: 20px;">
+      <h3 class="mb-2">{{ ui_payload.page_title }}</h3>
+      <p style="color: var(--navy);">{{ ui_payload.body }}</p>
+      {% if ui_payload.warning_note %}
+        <div class="alert alert-warning mb-0">{{ ui_payload.warning_note }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+{% elif step.ui_type == "demo_pay_history" %}
+  <div class="pay-screen">
+    <div class="pay-header">
+      <strong>Ishonch Demo Pay</strong>
+      <span class="badge badge-teal">DEMO</span>
+    </div>
+    <div style="padding: 18px;">
+      <div class="text-sm font-bold text-muted mb-2">{{ ui_payload.heading|default:"O‘quv tarixi" }}</div>
+      {% for tx in ui_payload.transactions %}
+        <div class="pay-row">
+          <div>
+            <strong style="color: var(--navy); display: block;">{{ tx.title }}</strong>
+            <span class="text-sm text-muted">{{ tx.date }} · {{ tx.status }}</span>
+          </div>
+          <strong style="color: {% if tx.is_flagged %}var(--danger){% else %}var(--navy){% endif %};">
+            {{ tx.amount }}
+          </strong>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+{% else %}
+  <!-- demo_pay_screen / demo_pay_confirm / demo_pay_receipt -->
+  <div class="pay-screen">
+    <div class="pay-header">
+      <strong>Ishonch Demo Pay</strong>
+      <span class="badge badge-teal">{{ ui_payload.screen_tag|default:"DEMO" }}</span>
+    </div>
+    <div style="padding: 20px;">
+      {% if ui_payload.heading %}
+        <h3 class="mb-3">{{ ui_payload.heading }}</h3>
+      {% endif %}
+
+      {% if ui_payload.recipient %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "Qabul qiluvchi" %}</span>
+          <strong style="color: var(--navy);">{{ ui_payload.recipient }}</strong>
+        </div>
+      {% endif %}
+      {% if ui_payload.account %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "O‘quv hisob raqami" %}</span>
+          <strong style="color: var(--navy);">{{ ui_payload.account }}</strong>
+        </div>
+      {% endif %}
+      {% if ui_payload.amount %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "Summa" %}</span>
+          <strong style="color: var(--blue); font-size: 1.25rem;">{{ ui_payload.amount }}</strong>
+        </div>
+      {% endif %}
+      {% if ui_payload.fee %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "Komissiya" %}</span>
+          <strong>{{ ui_payload.fee }}</strong>
+        </div>
+      {% endif %}
+      {% if ui_payload.receipt_id %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "Chek raqami" %}</span>
+          <strong>{{ ui_payload.receipt_id }}</strong>
+        </div>
+      {% endif %}
+      {% if ui_payload.status_label %}
+        <div class="pay-row">
+          <span class="text-muted">{% trans "Holat" %}</span>
+          <span class="badge {% if ui_payload.status_ok %}badge-teal{% else %}badge-amber{% endif %}">{{ ui_payload.status_label }}</span>
+        </div>
+      {% endif %}
+      {% if ui_payload.note %}
+        <div class="card-muted mt-3" style="padding: 12px;">
+          <span class="text-sm">{{ ui_payload.note }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

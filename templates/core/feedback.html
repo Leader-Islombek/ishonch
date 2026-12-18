@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Fikr bildirish" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg">
+    <h1>{% trans "Fikr va taklif bildirish" %}</h1>
+    <p>{% trans "ISHONCH platformasini yanada qulay qilish uchun taklif yoki muammo haqida yozib qoldiring." %}</p>
+
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label" for="id_category">{% trans "Mavzu" %}</label>
+        <select name="category" id="id_category" class="form-select">
+          {% for code, label in categories %}
+            <option value="{{ code }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_message">{% trans "Xabaringiz" %}</label>
+        <textarea name="message" id="id_message" class="form-textarea" required placeholder="{% trans 'Fikringizni sodda qilib yozing...' %}"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg">{% trans "Yuborish" %} →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

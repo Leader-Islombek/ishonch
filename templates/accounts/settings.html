@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sozlamalar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <h1>{% trans "Sozlamalar" %}</h1>
+  <p>{% trans "Til, qulaylik va hisob sozlamalaringizni shu yerdan boshqaring." %}</p>
+
+  <div class="card card-lg mt-4">
+    <h2>{% trans "Shaxsiy ma’lumotlar va til" %}</h2>
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+        {{ form.full_name }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>
+        {{ form.language }}
+        <div class="form-help">{% trans "Tanlangan til hisobingizda va brauzeringizda avtomatik saqlanadi." %}</div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label" for="{{ form.age_group.id_for_label }}">{{ form.age_group.label }}</label>
+          {{ form.age_group }}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="{{ form.experience_level.id_for_label }}">{{ form.experience_level.label }}</label>
+          {{ form.experience_level }}
+        </div>
+      </div>
+
+      <label class="choice-card mt-3">
+        {{ form.voice_guidance_enabled }}
+        <span><strong>{{ form.voice_guidance_enabled.label }}</strong></span>
+      </label>
+
+      <label class="choice-card">
+        {{ form.large_text_mode }}
+        <span><strong>{{ form.large_text_mode.label }}</strong></span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-lg mt-4">
+        {% trans "O‘zgarishlarni saqlash" %}
+      </button>
+    </form>
+  </div>
+
+  <div class="card mt-6">
+    <h2>{% trans "Hisob va xavfsizlik" %}</h2>
+    <p class="text-sm text-muted">
+      {% trans "Elektron pochta" %}: <strong>{{ user.email }}</strong> ·
+      {% trans "Rol" %}: <strong>{{ user.get_role_display }}</strong>
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a href="{% url 'family:dashboard' %}" class="btn btn-outline">{% trans "Oila ruxsatlarini boshqarish" %}</a>
+      <a href="{% url 'accounts:password_reset' %}" class="btn btn-outline">{% trans "Parolni tiklash" %}</a>
+      <form method="post" action="{% url 'accounts:logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-navy">{% trans "Chiqish" %}</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mt-6" style="border-color: #F5B5B0;">
+    <h2 style="color: var(--danger);">{% trans "Hisobni o‘chirish" %}</h2>
+    <p>{% trans "Hisobingizni o‘chirsangiz, barcha shaxsiy ma’lumotlar va natijalaringiz tizimdan butunlay olib tashlanadi." %}</p>
+    <a href="{% url 'accounts:delete_account' %}" class="btn btn-danger">{% trans "Hisobni o‘chirish" %}</a>
+  </div>
+</div>
+{% endblock %}

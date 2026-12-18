@@ -1,0 +1,1733 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ISHONCH 1.0\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "1-qism: O‘zingiz haqingizda"
+msgstr "Часть 1: О себе"
+
+msgid ""
+"1. Noma’lum raqamdan «Siz 50 000 000 so‘m yutdingiz, linkka kiring» degan "
+"SMS keldi. Nima qilasiz?"
+msgstr ""
+"1. С неизвестного номера пришло SMS: «Вы выиграли 50 000 000 сум, перейдите "
+"по ссылке». Что вы сделаете?"
+
+msgid "2 kishilik"
+msgstr "На 2 профиля"
+
+msgid "2-qism: 5 ta qisqa amaliy savol"
+msgstr "Часть 2: 5 коротких практических вопросов"
+
+msgid ""
+"2. O‘zini bank xodimi deb tanishtirgan kishi telefonda SMS kodni "
+"aytishingizni so‘radi. To‘g‘ri harakat qaysi?"
+msgstr ""
+"2. По телефону человек представился сотрудником банка и попросил назвать "
+"SMS-код. Как поступить правильно?"
+
+msgid "3 oddiy qadamda natija"
+msgstr "Результат за 3 простых шага"
+
+msgid ""
+"3. Onlayn to‘lovni tasdiqlashdan oldin eng avval nimani tekshirish kerak?"
+msgstr ""
+"3. Что нужно проверить в первую очередь перед подтверждением онлайн-платежа?"
+
+msgid "4. Smartfonga yangi ilova o‘rnatishning eng xavfsiz usuli qaysi?"
+msgstr ""
+"4. Какой способ установки нового приложения на смартфон самый безопасный?"
+
+msgid "40 yoshgacha"
+msgstr "До 40 лет"
+
+msgid "40+ yoshdagilar uchun qulay ta’lim"
+msgstr "Удобное обучение для взрослых 40+"
+
+msgid "40–49 yosh"
+msgstr "40–49 лет"
+
+msgid ""
+"5. Brauzer «Ushbu sayt xavfsiz emas» deb ogohlantirsa, nima qilish ma’qul?"
+msgstr ""
+"5. Если браузер предупреждает «Этот сайт небезопасен», что лучше сделать?"
+
+msgid "50–59 yosh"
+msgstr "50–59 лет"
+
+msgid "60–69 yosh"
+msgstr "60–69 лет"
+
+msgid "7 kunlik qaytish"
+msgstr "Возврат за 7 дней"
+
+msgid "70+ yosh"
+msgstr "70+ лет"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "Administrator boshqaruv paneli"
+msgstr "Панель администратора"
+
+msgid "Administrator tomonidan o‘zgartirilishi mumkin."
+msgstr "Может изменяться администратором."
+
+msgid ""
+"Agar bu so‘rovni siz yubormagan bo‘lsangiz, ushbu xatga e’tibor bermang."
+msgstr "Если вы не отправляли этот запрос, просто проигнорируйте письмо."
+
+msgid ""
+"Agar ushbu elektron pochta tizimda mavjud bo‘lsa, parolni tiklash bo‘yicha "
+"ko‘rsatma yuborildi."
+msgstr ""
+"Если этот адрес электронной почты зарегистрирован, мы отправили инструкцию "
+"по восстановлению пароля."
+
+msgid ""
+"Ajoyib natija! Bilimingizni mustahkamlash uchun amaliy mashqlarni qayta "
+"bajarishingiz mumkin."
+msgstr ""
+"Отличный результат! Вы можете повторять практические упражнения, чтобы "
+"закрепить навыки."
+
+msgid "Allaqachon hisobingiz bormi?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Amal qilish muddati"
+msgstr "Действует до"
+
+msgid "Amaliy mashq"
+msgstr "Практическое упражнение"
+
+msgid "Amaliy mashq bor"
+msgstr "Есть тренажёр"
+
+msgid "Amaliy mashqlarga o‘tish"
+msgstr "Перейти к практике"
+
+msgid "Amaliy mashqlarni ko‘rish"
+msgstr "Посмотреть упражнения"
+
+msgid "Asosiy kontentga o‘tish"
+msgstr "Перейти к основному содержимому"
+
+msgid "Asosiy ko‘rsatkich (North Star Metric)"
+msgstr "Главная метрика (North Star Metric)"
+
+msgid "Asosiy maqsadlar"
+msgstr "Основные цели"
+
+msgid "Asosiy navigatsiya"
+msgstr "Основная навигация"
+
+msgid "Asosiy — qo‘ng‘iroq va xabarlardan foydalanaman"
+msgstr "Базовый — пользуюсь звонками и сообщениями"
+
+msgid "Assalomu alaykum, %(name)s!"
+msgstr "Здравствуйте, %(name)s!"
+
+msgid "Avtomatik uzaytirish"
+msgstr "Автопродление"
+
+msgid "Ball"
+msgstr "Баллы"
+
+msgid "Bank xodimi bo‘lgani uchun kodni aytaman"
+msgstr "Назову код, раз это сотрудник банка"
+
+msgid "Barakalla! Dars muvaffaqiyatli yakunlandi. Natija: %(score)s%%."
+msgstr "Отлично! Урок успешно завершён. Результат: %(score)s%%."
+
+msgid "Barakalla! Davom eting!"
+msgstr "Молодец! Так держать!"
+
+msgid "Barcha bildirishnomalar o‘qilgan deb belgilandi."
+msgstr "Все уведомления отмечены как прочитанные."
+
+msgid "Barcha darslar"
+msgstr "Все уроки"
+
+msgid "Barcha darslar ko‘rib chiqildi!"
+msgstr "Все уроки пройдены!"
+
+msgid ""
+"Barcha ekranlar o‘quv simulyatsiyasidir. Haqiqiy bank kartasi, PIN-kod yoki "
+"SMS kodingiz hech qachon so‘ralmaydi."
+msgstr ""
+"Все экраны являются учебными симуляциями. Настоящая банковская карта, PIN-"
+"код или SMS-код никогда не запрашиваются."
+
+msgid "Barcha kurslar"
+msgstr "Все курсы"
+
+msgid "Barcha mashqlar"
+msgstr "Все упражнения"
+
+msgid "Barchasi"
+msgstr "Все"
+
+msgid "Barchasini o‘qilgan deb belgilash"
+msgstr "Отметить все как прочитанные"
+
+msgid "Baribir parol va ma’lumotlarni kiritish"
+msgstr "Всё равно ввести пароль и данные"
+
+msgid "Batafsil ko‘rish"
+msgstr "Подробнее"
+
+msgid "Bekor qilingan"
+msgstr "Отменено"
+
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+msgid "Bepul"
+msgstr "Бесплатно"
+
+msgid ""
+"Bepul boshlang. Istasangiz, barcha darslar va cheksiz amaliy mashqlarni "
+"ochish uchun qulay oylik rejani tanlang."
+msgstr ""
+"Начните бесплатно. При желании выберите удобный ежемесячный тариф, чтобы "
+"открыть все уроки и безлимитные упражнения."
+
+msgid "Bepul boshlash"
+msgstr "Начать бесплатно"
+
+msgid "Bepul reja"
+msgstr "Бесплатный тариф"
+
+msgid ""
+"Bepul rejada asosiy darslar va mashqlar ochiq. Karta ma’lumotlari talab "
+"qilinmaydi."
+msgstr ""
+"В бесплатном тарифе открыты базовые уроки и упражнения. Данные карты не "
+"требуются."
+
+msgid "Bepul rejaga o‘tdingiz."
+msgstr "Вы перешли на бесплатный тариф."
+
+msgid "Bepul rejaga o‘tish"
+msgstr "Перейти на бесплатный тариф"
+
+msgid "Bildirishnomalar"
+msgstr "Уведомления"
+
+msgid "Bildirishnomalar va qo‘llab-quvvatlash"
+msgstr "Уведомления и поддержка"
+
+msgid ""
+"Bir daqiqada ro‘yxatdan o‘ting va xavfsiz raqamli ko‘nikmalarni amalda "
+"o‘rganing."
+msgstr ""
+"Зарегистрируйтесь за минуту и осваивайте безопасные цифровые навыки на "
+"практике."
+
+msgid ""
+"Bir nechta oddiy savolga javob bering. Noto‘g‘ri javobdan xavotir olmang — "
+"bu faqat qaysi darsdan boshlash kerakligini aniqlash uchun."
+msgstr ""
+"Ответьте на несколько простых вопросов. Не бойтесь ошибиться — это нужно "
+"лишь для подбора подходящего первого урока."
+
+msgid "Birinchi mashqni boshlash"
+msgstr "Начать первое упражнение"
+
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+msgid "Boshidan boshlash"
+msgstr "Начать сначала"
+
+msgid "Boshlang‘ich bosqich"
+msgstr "Начальный уровень"
+
+msgid "Boshlash"
+msgstr "Начать"
+
+msgid "Boshlashga tayyormisiz?"
+msgstr "Готовы начать?"
+
+msgid "Boshqaruv"
+msgstr "Управление"
+
+msgid "Boshqaruv paneli"
+msgstr "Панель управления"
+
+msgid "Bosqich %(idx)s / %(total)s"
+msgstr "Шаг %(idx)s из %(total)s"
+
+msgid "Bosqich harakati"
+msgstr "Действие шага"
+
+msgid "Bosqich harakatlari"
+msgstr "Действия шага"
+
+msgid "Bo‘limlar"
+msgstr "Разделы"
+
+msgid ""
+"Brauzeringizda ushbu til uchun ovozli o‘qish to‘liq mavjud emas. Quyidagi "
+"matnli ko‘rsatmadan foydalanishingiz mumkin."
+msgstr ""
+"В вашем браузере озвучивание для этого языка ограничено. Вы всегда можете "
+"воспользоваться текстовой инструкцией ниже."
+
+msgid ""
+"Bu amalni ortga qaytarib bo‘lmaydi. Barcha natijalaringiz, dars "
+"yozuvlaringiz va oila bog‘lanishlaringiz o‘chiriladi."
+msgstr ""
+"Это действие нельзя отменить. Все ваши результаты, пройденные уроки и "
+"семейные связи будут удалены."
+
+msgid "Bu elektron pochta allaqachon ro‘yxatdan o‘tgan."
+msgstr "Эта электронная почта уже зарегистрирована."
+
+msgid ""
+"Bu xavfsiz test rejimi. Karta ma’lumotlari so‘ralmaydi va avtomatik to‘lov "
+"ulanmaydi."
+msgstr ""
+"Это безопасный тестовый режим. Данные банковской карты не запрашиваются и "
+"автосписание не подключается."
+
+msgid ""
+"Bu yerda o‘zlashtirgan ko‘nikmalaringiz, yutuqlaringiz va amaliy mashq "
+"natijalaringiz jamlangan."
+msgstr ""
+"Здесь собраны ваши освоенные навыки, достижения и результаты практических "
+"упражнений."
+
+msgid ""
+"Bugun bitta kichik amaliy mashq bajarib, raqamli ishonchingizni yanada "
+"mustahkamlang."
+msgstr ""
+"Выполните сегодня одно короткое практическое упражнение, чтобы укрепить "
+"цифровую уверенность."
+
+msgid "Buyurtma raqami"
+msgstr "Номер заказа"
+
+msgid "Chek raqami"
+msgstr "Номер чека"
+
+msgid "Chiqish"
+msgstr "Выйти"
+
+msgid "DII qanday hisoblanadi?"
+msgstr "Как рассчитывается Индекс цифровой самостоятельности?"
+
+msgid "Daraja"
+msgstr "Уровень"
+
+msgid "Dars"
+msgstr "Урок"
+
+msgid "Dars haqida"
+msgstr "Об уроке"
+
+msgid "Dars natijalari"
+msgstr "Результаты уроков"
+
+msgid "Dars natijasi"
+msgstr "Результат урока"
+
+msgid "Dars tarjimalari"
+msgstr "Переводы уроков"
+
+msgid "Dars tarjimasi"
+msgstr "Перевод урока"
+
+msgid "Dars tugallandi"
+msgstr "Урок завершён"
+
+msgid "Dars tugallash darajasi"
+msgstr "Завершаемость уроков"
+
+msgid "Darslar"
+msgstr "Уроки"
+
+msgid "Darslar va kurslar"
+msgstr "Уроки и курсы"
+
+msgid "Darslar va tarjimalar"
+msgstr "Уроки и переводы"
+
+msgid "Darslarga o‘tish"
+msgstr "Перейти к урокам"
+
+msgid "Darslarni ko‘rish"
+msgstr "Посмотреть уроки"
+
+msgid "Darsni boshlash"
+msgstr "Начать урок"
+
+msgid "Darsni ochish"
+msgstr "Открыть урок"
+
+msgid "Darsni tugallangan deb belgilash"
+msgstr "Отметить урок как пройденный"
+
+msgid "Davom etish uchun rozilik katakchasini belgilang."
+msgstr "Чтобы продолжить, отметьте поле согласия."
+
+msgid "Davom ettirish"
+msgstr "Продолжить"
+
+msgid "Demo Pay chek"
+msgstr "Demo Pay чек"
+
+msgid "Demo Pay tarix"
+msgstr "Demo Pay история"
+
+msgid "Demo Pay tasdiqlash"
+msgstr "Demo Pay подтверждение"
+
+msgid "Demo Pay to‘lov ekrani"
+msgstr "Demo Pay экран оплаты"
+
+msgid "Django Admin CMS"
+msgstr "Django Admin CMS"
+
+msgid "Do‘stlarimga ham yuborib ko‘raman"
+msgstr "Перешлю друзьям, чтобы проверили"
+
+msgid "Ehtiyot bo‘ling — yana o‘ylab ko‘ring"
+msgstr "Будьте осторожны — подумайте ещё раз"
+
+msgid "Elektron pochta"
+msgstr "Электронная почта"
+
+msgid "Elektron pochta yoki parol noto‘g‘ri."
+msgstr "Неверная электронная почта или пароль."
+
+msgid "Elektron pochtangiz va parolingizni kiriting."
+msgstr "Введите вашу электронную почту и пароль."
+
+msgid "Elektron pochtangizni tekshiring"
+msgstr "Проверьте вашу электронную почту"
+
+msgid "Endi yangi parolingiz bilan tizimga kirishingiz mumkin."
+msgstr "Теперь вы можете войти с новым паролем."
+
+msgid "Esda tuting"
+msgstr "Запомните"
+
+msgid "Eslatma"
+msgstr "Примечание"
+
+msgid "Faol"
+msgstr "Активна"
+
+msgid "Faol (rozilik berilgan)"
+msgstr "Активна (согласие получено)"
+
+msgid "Faol oilaviy bog‘lanishlar"
+msgstr "Активные семейные связи"
+
+msgid "Faol o‘rganuvchilar (7 kun)"
+msgstr "Активные ученики (7 дней)"
+
+msgid ""
+"Faqat o‘quv ekranlarida qabul qiluvchini, summani va chekni tekshirishni "
+"o‘rganasiz. Hech qanday haqiqiy bank kartasi talab qilinmaydi."
+msgstr ""
+"Вы учитесь проверять получателя, сумму и чек только на учебных экранах. "
+"Настоящая банковская карта не нужна."
+
+msgid "Faqat o‘quv natijalaringizni ko‘rish uchun ruxsat so‘ramoqda."
+msgstr "Запрашивает разрешение видеть только ваши учебные результаты."
+
+msgid "Faqat telefon quvvatini"
+msgstr "Только заряд телефона"
+
+msgid "Fikr bildirish"
+msgstr "Обратная связь"
+
+msgid "Fikr ko‘rib chiqilgan deb belgilandi."
+msgstr "Отзыв отмечен как рассмотренный."
+
+msgid "Fikr va taklif bildirish"
+msgstr "Отзывы и предложения"
+
+msgid "Fikringiz uchun rahmat! Xabaringiz administratorga yuborildi."
+msgstr "Спасибо за отзыв! Ваше сообщение отправлено администратору."
+
+msgid "Fikringizni sodda qilib yozing..."
+msgstr "Напишите ваш отзыв или предложение..."
+
+msgid "Fiktiv SMS xabari"
+msgstr "Учебное SMS-сообщение"
+
+msgid "Fiktiv Telegram suhbati"
+msgstr "Учебный чат Telegram"
+
+msgid "Fiktiv o‘quv ekrani — haqiqiy bank yoki xizmat emas"
+msgstr "Учебный экран — не настоящий банк и не официальный сервис"
+
+msgid "Fiktiv telefon qo‘ng‘irog‘i"
+msgstr "Учебный телефонный звонок"
+
+msgid "Fiktiv veb-sayt"
+msgstr "Учебный веб-сайт"
+
+msgid "Firibgarlik va yolg‘on xabarlardan himoyalanish"
+msgstr "Защита от мошенников и обманных сообщений"
+
+msgid "Firibgarlikni darhol tanish"
+msgstr "Мгновенно распознавать мошенников"
+
+msgid "Foydalanuvchi"
+msgstr "Пользователь"
+
+msgid "Foydalanuvchi fikrlari"
+msgstr "Отзывы пользователей"
+
+msgid "Foydalanuvchi profili"
+msgstr "Профиль пользователя"
+
+msgid "Foydalanuvchi profillari"
+msgstr "Профили пользователей"
+
+msgid "Foydalanuvchi yutug‘i"
+msgstr "Достижение пользователя"
+
+msgid "Foydalanuvchi yutuqlari"
+msgstr "Достижения пользователей"
+
+msgid "Foydalanuvchilar"
+msgstr "Пользователи"
+
+msgid "Ha, hisobimni o‘chirish"
+msgstr "Да, удалить мой аккаунт"
+
+msgid "Haftalik faollik"
+msgstr "Недельная активность"
+
+msgid ""
+"Haftasiga kamida 1 ta raqamli vazifani mustaqil bajargan foydalanuvchilar"
+msgstr ""
+"Пользователи, самостоятельно выполнившие минимум 1 цифровую задачу за неделю"
+
+msgid "Hali ochilmagan"
+msgstr "Пока не открыто"
+
+msgid ""
+"Haqiqiy hayotga o‘xshash xavfsiz o‘quv ekranlarida firibgarlikni aniqlash va"
+" to‘lovlarni tekshirishni mashq qiling."
+msgstr ""
+"Тренируйтесь распознавать мошенничество и проверять платежи на безопасных "
+"учебных экранах."
+
+msgid ""
+"Har bir mavzu qisqa tushuntirish, misol va xavfsiz o‘quv mashqidan iborat."
+msgstr ""
+"Каждая тема включает простое объяснение, пример и безопасное практическое "
+"упражнение."
+
+msgid "Har bir vaziyatda eng to‘g‘ri deb bilgan javobni tanlang."
+msgstr "В каждой ситуации выберите ответ, который считаете самым правильным."
+
+msgid "Har hafta yangi ko‘nikmalarni mustahkamlang."
+msgstr "Закрепляйте новые навыки каждую неделю."
+
+msgid "Havola raqami"
+msgstr "Номер операции"
+
+msgid "Havola yuborish"
+msgstr "Отправить ссылку"
+
+msgid "Hayotiy misol"
+msgstr "Жизненный пример"
+
+msgid "Hech narsani, tezroq bosish kerak"
+msgstr "Ничего, нужно нажать быстрее"
+
+msgid ""
+"Hech qachon ko‘rinmaydi: elektron pochtangiz, parolingiz, to‘lovlaringiz va "
+"shaxsiy sozlamalaringiz."
+msgstr ""
+"Никогда не показываются: электронная почта, пароль, платежи и личные "
+"настройки."
+
+msgid "Hisob va xavfsizlik"
+msgstr "Аккаунт и безопасность"
+
+msgid "Hisobga kirish"
+msgstr "Вход в аккаунт"
+
+msgid "Hisobim va barcha o‘quv natijalarim butunlay o‘chirilishiga roziman."
+msgstr ""
+"Я согласен(на) на безвозвратное удаление аккаунта и всех учебных "
+"результатов."
+
+msgid "Hisobingiz muvaffaqiyatli yaratildi!"
+msgstr "Ваш аккаунт успешно создан!"
+
+msgid "Hisobingiz va barcha ma’lumotlaringiz o‘chirildi."
+msgstr "Ваш аккаунт и все данные удалены."
+
+msgid "Hisobingizdan chiqdingiz."
+msgstr "Вы вышли из аккаунта."
+
+msgid ""
+"Hisobingizni o‘chirsangiz, barcha shaxsiy ma’lumotlar va natijalaringiz "
+"tizimdan butunlay olib tashlanadi."
+msgstr ""
+"При удалении аккаунта все личные данные и учебный прогресс будут полностью "
+"удалены."
+
+msgid "Hisobni butunlay o‘chirish"
+msgstr "Полное удаление аккаунта"
+
+msgid "Hisobni o‘chirish"
+msgstr "Удалить аккаунт"
+
+msgid "Holat"
+msgstr "Статус"
+
+msgid "Hozircha bajarilgan mashqlar yo‘q."
+msgstr "Пока нет завершённых упражнений."
+
+msgid "Hozircha bildirishnomalar yo‘q."
+msgstr "Пока нет уведомлений."
+
+msgid "Hozircha fikrlar kelib tushmagan."
+msgstr "Отзывов пока не поступало."
+
+msgid ""
+"Hozircha rozilik bergan o‘rganuvchilar yo‘q. Quyidan yaqiningizga taklifnoma"
+" yarating."
+msgstr ""
+"Пока нет учеников, давших согласие. Создайте приглашение для близкого ниже."
+
+msgid "Hozircha tugallangan darslar yo‘q."
+msgstr "Пока нет завершённых уроков."
+
+msgid "Hozircha yangi bildirishnomalar yo‘q."
+msgstr "Новых уведомлений пока нет."
+
+msgid "Hozirgi raqamli tajribangiz"
+msgstr "Ваш текущий цифровой опыт"
+
+msgid ""
+"Hozirgi versiyada to‘lovlar xavfsiz test rejimida ishlaydi. Hech qanday "
+"haqiqiy bank karta raqami, PIN-kod yoki CVV kiritilmaydi va avtomatik pul "
+"yechilmaydi."
+msgstr ""
+"В текущей версии оплата работает в безопасном тестовом режиме. Настоящие "
+"данные карты, PIN-код или CVV не запрашиваются, автосписание отключено."
+
+msgid "Huquqlar"
+msgstr "Права доступа"
+
+msgid ""
+"ISHONCH hech qachon haqiqiy bank karta raqami, PIN-kod, CVV yoki SMS "
+"tasdiqlash kodini so‘ramaydi. Barcha to‘lov mashqlari faqat o‘quv "
+"simulyatsiyasidir."
+msgstr ""
+"ISHONCH никогда не запрашивает номер настоящей банковской карты, PIN-код, "
+"CVV или SMS-код. Все платёжные упражнения — только учебные симуляции."
+
+msgid "ISHONCH hisobingiz parolini tiklash uchun quyidagi havolani oching:"
+msgstr "Чтобы восстановить пароль от аккаунта ISHONCH, откройте ссылку ниже:"
+
+msgid ""
+"ISHONCH platformasini yanada qulay qilish uchun taklif yoki muammo haqida "
+"yozib qoldiring."
+msgstr ""
+"Напишите ваше предложение или сообщите о проблеме, чтобы сделать ISHONCH ещё"
+" удобнее."
+
+msgid ""
+"ISHONCH sizga smartfon, internet, onlayn to‘lovlar va firibgarlikdan "
+"himoyalanishni uzun nazariyasiz, oddiy amaliy mashqlar orqali mustaqil "
+"o‘rganishga yordam beradi."
+msgstr ""
+"ISHONCH помогает самостоятельно освоить смартфон, интернет, онлайн-платежи и"
+" защиту от мошенников через простые практические упражнения без длинной "
+"теории."
+
+msgid ""
+"Ilova o‘rnatish, Wi-Fi ulash, Google qidiruvi, Telegram sozlamalari va "
+"raqamli xizmatlardan birovning yordamisiz foydalanish."
+msgstr ""
+"Установка приложений, подключение Wi-Fi, поиск в Google, настройки Telegram "
+"и цифровые сервисы без посторонней помощи."
+
+msgid "Iltimos, fikringizni kamida 5 ta belgi bilan yozing."
+msgstr "Пожалуйста, напишите отзыв длиной не менее 5 символов."
+
+msgid "Iltimos, qo‘llab-quvvatlovchi qisqa xabar yozing."
+msgstr "Пожалуйста, напишите короткое сообщение поддержки."
+
+msgid ""
+"Indeks 6 ta qismdan iborat: Kiberxavfsizlik (25%), Moliyaviy ko‘nikmalar "
+"(25%), Smartfon ko‘nikmalari (15%), Internet va raqamli xizmatlar (10%), "
+"Mashqlarni yordamsiz mustaqil bajarish (15%) va o‘qish muntazamligi (10%)."
+msgstr ""
+"Индекс складывается из 6 частей: Кибербезопасность (25%), Финансовые навыки "
+"(25%), Навыки смартфона (15%), Интернет и цифровые сервисы (10%), "
+"Самостоятельное выполнение упражнений (15%) и регулярность обучения (10%)."
+
+msgid "Interaktiv amaliy mashqlar"
+msgstr "Интерактивные практические упражнения"
+
+msgid "Interaktiv mashqni boshlash"
+msgstr "Начать интерактивное упражнение"
+
+msgid "Internet ko‘nikmalari"
+msgstr "Навыки интернета"
+
+msgid "Internet va xizmatlar"
+msgstr "Интернет и сервисы"
+
+msgid "Internetda qidirish va ishonchli saytlarni ajratish"
+msgstr "Поиск в интернете и проверка надёжных сайтов"
+
+msgid "Ishonchli mutaxassis"
+msgstr "Уверенный пользователь"
+
+msgid "Ishonchli — xavfsizlikni mustahkamlamoqchiman"
+msgstr "Уверенный — хочу усилить цифровую безопасность"
+
+msgid "Ism"
+msgstr "Имя"
+
+msgid "Ism va familiya"
+msgstr "Имя и фамилия"
+
+msgid "Ism va familiyangiz"
+msgstr "Ваше имя и фамилия"
+
+msgid ""
+"Istalgan vaqtda ruxsatni bir bosishda bekor qilishingiz mumkin. Shaxsiy "
+"hisob ma’lumotlaringiz hech qachon ko‘rsatilmaydi."
+msgstr ""
+"Вы можете отозвать доступ в любой момент одним нажатием. Личные данные "
+"аккаунта никогда не показываются."
+
+msgid "Jami"
+msgstr "Всего"
+
+msgid "Javoblarni tekshirish va darsni yakunlash"
+msgstr "Проверить ответы и завершить урок"
+
+msgid "Joriy daraja"
+msgstr "Текущий уровень"
+
+msgid "Joriy rejangiz"
+msgstr "Ваш текущий тариф"
+
+msgid "Kamida 8 ta belgi kiriting."
+msgstr "Введите не менее 8 символов."
+
+msgid "Katta matn rejimi"
+msgstr "Режим крупного текста"
+
+msgid "Katta matn rejimini yoqish"
+msgstr "Включить режим крупного текста"
+
+msgid "Keyingi bosqich"
+msgstr "Следующий шаг"
+
+msgid "Keyingi dars"
+msgstr "Следующий урок"
+
+msgid "Keyingi darsni boshlash"
+msgstr "Начать следующий урок"
+
+msgid "Keyingi mashq"
+msgstr "Следующее упражнение"
+
+msgid "Kiberxavfsizlik"
+msgstr "Кибербезопасность"
+
+msgid "Kirish"
+msgstr "Войти"
+
+msgid "Kirish sahifasiga qaytish"
+msgstr "Вернуться ко входу"
+
+msgid "Kiruvchi qo‘ng‘iroq"
+msgstr "Входящий звонок"
+
+msgid "Kodning faqat birinchi yarmisini aytaman"
+msgstr "Назову только первую половину кода"
+
+msgid "Komissiya"
+msgstr "Комиссия"
+
+msgid "Kontent va 3 tilli qamrov"
+msgstr "Контент и 3-язычный охват"
+
+msgid "Kontent va tizim boshqaruvi"
+msgstr "Управление контентом и системой"
+
+msgid "Konversiya"
+msgstr "Конверсия"
+
+msgid "Ko‘rib chiqildi"
+msgstr "Рассмотрено"
+
+msgid "Ko‘rib chiqilgan deb belgilash"
+msgstr "Отметить как рассмотренное"
+
+msgid "Ko‘rib chiqish"
+msgstr "Просмотреть"
+
+msgid ""
+"Ko‘rinadi: tugallangan darslar, amaliy mashqlar soni, DII umumiy "
+"ko‘rsatkichi va yutuqlar."
+msgstr ""
+"Видно: пройденные уроки, число выполненных упражнений, общий показатель DII "
+"и достижения."
+
+msgid "Kurs"
+msgstr "Курс"
+
+msgid "Kurs tarjimalari"
+msgstr "Переводы курсов"
+
+msgid "Kurs tarjimasi"
+msgstr "Перевод курса"
+
+msgid "Kursga qaytish"
+msgstr "Вернуться к курсу"
+
+msgid "Kurslar"
+msgstr "Курсы"
+
+msgid "Kursni ochish"
+msgstr "Открыть курс"
+
+msgid "Kutilmoqda"
+msgstr "Ожидает"
+
+msgid "Linkka darhol kirib, karta raqamimni yozaman"
+msgstr "Сразу перейду по ссылке и введу номер карты"
+
+msgid "Linkka kirmayman, xabarni shubhali deb o‘chiraman"
+msgstr "Не буду переходить по ссылке и удалю подозрительное сообщение"
+
+msgid "Ma'lumot"
+msgstr "Информация"
+
+msgid "Masalan: Onam, Otam"
+msgstr "Например: Мама, Папа"
+
+msgid "Mashq"
+msgstr "Упражнение"
+
+msgid "Mashq bajarildi"
+msgstr "Упражнение выполнено"
+
+msgid "Mashq bajarish"
+msgstr "Практиковаться"
+
+msgid "Mashq bajarish / mustaqillik"
+msgstr "Выполнение / самостоятельность"
+
+msgid "Mashq natijasi"
+msgstr "Результат упражнения"
+
+msgid "Mashqlar"
+msgstr "Практика"
+
+msgid "Mashqlarga o‘tish"
+msgstr "Перейти к практике"
+
+msgid "Mashqni boshlash"
+msgstr "Начать упражнение"
+
+msgid ""
+"Mashqni tugatdingiz! Natijalaringizni saqlash va Raqamli Mustaqillik "
+"Indeksingizni kuzatish uchun hisobingizga kiring."
+msgstr ""
+"Вы завершили упражнение! Войдите в аккаунт, чтобы сохранить результат и "
+"отслеживать свой Индекс цифровой самостоятельности."
+
+msgid "Matn o‘lchamini kattalashtirish"
+msgstr "Увеличить размер текста"
+
+msgid "Matnni ovoz chiqarib eshitishingiz mumkin."
+msgstr "Вы можете прослушать текст вслух."
+
+msgid "Mavzu"
+msgstr "Тема"
+
+msgid "Maxfiylik va rozilik"
+msgstr "Конфиденциальность и согласие"
+
+msgid "Menyuni ochish"
+msgstr "Открыть меню"
+
+msgid "Minnatdorlik"
+msgstr "Благодарность"
+
+msgid "Mobil navigatsiya"
+msgstr "Мобильная навигация"
+
+msgid "Modul"
+msgstr "Модуль"
+
+msgid "Modul tarjimalari"
+msgstr "Переводы модулей"
+
+msgid "Modul tarjimasi"
+msgstr "Перевод модуля"
+
+msgid "Modullar"
+msgstr "Модули"
+
+msgid "Moliyaviy ko‘nikmalar"
+msgstr "Финансовые навыки"
+
+msgid "Muammo"
+msgstr "Проблема"
+
+msgid "Muddati tugagan"
+msgstr "Истёк срок"
+
+msgid "Muhim sanalar"
+msgstr "Важные даты"
+
+msgid "Muntazamlik"
+msgstr "Регулярность"
+
+msgid "Murakkab"
+msgstr "Сложный"
+
+msgid "Mustaqil"
+msgstr "Самостоятельно"
+
+msgid "Mustaqil bajarildi!"
+msgstr "Выполнено самостоятельно!"
+
+msgid "Mustaqil bajarish"
+msgstr "Самостоятельность"
+
+msgid "Mustaqil foydalanish"
+msgstr "Самостоятельное использование"
+
+msgid "Mustaqil foydalanuvchi"
+msgstr "Самостоятельный пользователь"
+
+msgid "Mustaqil vazifa bajarildi"
+msgstr "Задача выполнена самостоятельно"
+
+msgid "Mustaqil yakunlangan urinishlar: %(ind)s / %(tot)s"
+msgstr "Самостоятельных попыток: %(ind)s / %(tot)s"
+
+msgid "Muvaffaqiyat"
+msgstr "Успех"
+
+msgid "Muvaffaqiyatli yakunlandi"
+msgstr "Успешно завершено"
+
+msgid "Muvaffaqiyatsiz"
+msgstr "Неуспешно"
+
+msgid "Narx musbat butun son bo‘lishi kerak."
+msgstr "Цена должна быть неотрицательным целым числом."
+
+msgid "Natija: %(correct)s / %(total)s (%(score)s%%)"
+msgstr "Результат: %(correct)s / %(total)s (%(score)s%%)"
+
+msgid "Natijalar"
+msgstr "Результаты"
+
+msgid "Natijalarim"
+msgstr "Мои результаты"
+
+msgid "Natijalarim va Raqamli Mustaqillik Indeksi"
+msgstr "Мои результаты и Индекс цифровой самостоятельности"
+
+msgid "Natijalaringizni ko‘rishga ruxsati bor oila a’zolari"
+msgstr "Члены семьи с доступом к вашим результатам"
+
+msgid "Natijangizni saqlash va tekshiruvdan o‘tish uchun hisobingizga kiring."
+msgstr "Войдите в аккаунт, чтобы пройти проверку и сохранить результат."
+
+msgid "Natijani ko‘rish"
+msgstr "Посмотреть результат"
+
+msgid "Nimalar ko‘rinadi va nimalar maxfiy qoladi?"
+msgstr "Что будет видно, а что останется приватным?"
+
+msgid "Nimalarni o‘rganasiz?"
+msgstr "Чему вы научитесь?"
+
+msgid "Nimalarni o‘rganishni xohlaysiz?"
+msgstr "Что вы хотите изучить?"
+
+msgid "Obuna"
+msgstr "Подписка"
+
+msgid "Obuna bilan ochiladi"
+msgstr "Доступно по подписке"
+
+msgid "Obuna holati"
+msgstr "Статус подписки"
+
+msgid "Obuna narxi yangilandi."
+msgstr "Цена тарифа обновлена."
+
+msgid "Obuna narxlarini boshqarish"
+msgstr "Управление ценами подписок"
+
+msgid "Obuna rejalari"
+msgstr "Тарифы подписки"
+
+msgid "Obuna rejalarini ko‘rish"
+msgstr "Посмотреть тарифы"
+
+msgid "Obuna rejasi"
+msgstr "Тариф подписки"
+
+msgid "Obuna talab qilinadi"
+msgstr "Требуется подписка"
+
+msgid "Obunalar"
+msgstr "Подписки"
+
+msgid "Obunangiz bekor qilindi. Avtomatik yechib olish yoqilmagan."
+msgstr "Подписка отменена. Автоматическое списание не подключено."
+
+msgid "Obunani bekor qilish"
+msgstr "Отменить подписку"
+
+msgid "Obunani tasdiqlash"
+msgstr "Подтверждение подписки"
+
+msgid "Ochish"
+msgstr "Открыть"
+
+msgid "Oddiy tushuntirish"
+msgstr "Простое объяснение"
+
+msgid "Ogohlantirishga e’tibor bermaslik"
+msgstr "Не обращать внимания на предупреждение"
+
+msgid "Oila"
+msgstr "Семья"
+
+msgid "Oila a’zolari"
+msgstr "Члены семьи"
+
+msgid "Oila a’zosi"
+msgstr "Член семьи"
+
+msgid ""
+"Oila a’zosi sifatida yaqiningizni taklif qilishingiz va faqat uning roziligi"
+" bilan o‘quv yutuqlarini ko‘rib, qo‘llab-quvvatlab turishingiz mumkin."
+msgstr ""
+"Как член семьи вы можете пригласить близкого и только с его согласия видеть "
+"учебные успехи и поддерживать его."
+
+msgid "Oila a’zosi — yaqinimga yordam beraman"
+msgstr "Член семьи — помогаю близкому учиться"
+
+msgid "Oila a’zosini taklif qilish"
+msgstr "Пригласить члена семьи"
+
+msgid "Oila bog‘lanishlari"
+msgstr "Семейные связи"
+
+msgid "Oila bo‘limi"
+msgstr "Семейный кабинет"
+
+msgid "Oila rejasi orqali faol"
+msgstr "Активно по семейному тарифу"
+
+msgid "Oila ruxsatlarini boshqarish"
+msgstr "Управление семейным доступом"
+
+msgid "Oila uchun"
+msgstr "Для семьи"
+
+msgid "Oilaviy bog‘lanish"
+msgstr "Семейная связь"
+
+msgid "Oilaviy bog‘lanishlar"
+msgstr "Семейные связи"
+
+msgid "Oilaviy qo‘llab-quvvatlash"
+msgstr "Семейная поддержка"
+
+msgid "Oilaviy qo‘llab-quvvatlashlar"
+msgstr "Сообщения поддержки"
+
+msgid "Oilaviy rozilik"
+msgstr "Семейное согласие"
+
+msgid "Oilaviy taklifnomani tasdiqlash"
+msgstr "Подтверждение семейного приглашения"
+
+msgid "Onlayn davlat va kommunal xizmatlarni tushunish"
+msgstr "Понимание онлайн-госуслуг и коммунальных платежей"
+
+msgid "Onlayn to‘lovlarni xavfsiz tushunish"
+msgstr "Безопасное понимание онлайн-платежей"
+
+msgid "Orqaga"
+msgstr "Назад"
+
+msgid "Oson"
+msgstr "Лёгкий"
+
+msgid "Ota-onangizga ehtiyotkorlik bilan yordam bering"
+msgstr "Бережно помогайте родителям учиться"
+
+msgid "Ovoz"
+msgstr "Озвучка"
+
+msgid "Ovozli ko‘rsatma"
+msgstr "Голосовая подсказка"
+
+msgid "Ovozli ko‘rsatmalarni yoqish"
+msgstr "Включить голосовые подсказки"
+
+msgid "Oxirgi 28 kunda faol kunlar: %(days)s"
+msgstr "Активных дней за последние 28 дней: %(days)s"
+
+msgid ""
+"Oxirgi 7 kun ichida yordamsiz muvaffaqiyatli yakunlangan amaliy mashqlar "
+"asosida."
+msgstr ""
+"На основе практических упражнений, успешно пройденных без подсказок за "
+"последние 7 дней."
+
+msgid "Oxirgi 7 kunda bajarilgan vazifalar"
+msgstr "Задач выполнено за последние 7 дней"
+
+msgid "Oylik daromad (MRR)"
+msgstr "Ежемесячный доход (MRR)"
+
+msgid "Oylik narx"
+msgstr "Цена в месяц"
+
+msgid "Oylik narx (UZS)"
+msgstr "Ежемесячная цена (UZS)"
+
+msgid "O‘QUV SIMULYATSIYASI"
+msgstr "УЧЕБНАЯ СИМУЛЯЦИЯ"
+
+msgid "O‘chirilgan"
+msgstr "Отключено"
+
+msgid "O‘qilmoqda..."
+msgstr "Читается..."
+
+msgid "O‘quv hisob raqami"
+msgstr "Учебный номер счёта"
+
+msgid ""
+"O‘quv natijalarimni ushbu oila a’zosi bilan ulashishga aniq rozilik beraman."
+msgstr ""
+"Я даю явное согласие делиться учебными результатами с этим членом семьи."
+
+msgid "O‘rganayotgan yaqinlaringiz"
+msgstr "Ваши близкие, которые учатся"
+
+msgid "O‘rganuvchi"
+msgstr "Ученик"
+
+msgid "O‘rganuvchi — o‘zim o‘rganaman"
+msgstr "Ученик — учусь самостоятельно"
+
+msgid "O‘rta"
+msgstr "Средний"
+
+msgid "O‘rta — ilovalar va internetdan foydalanaman"
+msgstr "Средний — пользуюсь приложениями и интернетом"
+
+msgid "O‘tdi"
+msgstr "Пройдено"
+
+msgid "O‘zbekcha (lotin), Ўзбекча (kirill) yoki Русский."
+msgstr "O‘zbekcha (латиница), Ўзбекча (кириллица) или Русский."
+
+msgid "O‘zgarishlarni saqlash"
+msgstr "Сохранить изменения"
+
+msgid "O‘zingiz yaratgan taklifnomani qabul qila olmaysiz."
+msgstr "Вы не можете принять собственное приглашение."
+
+msgid "O‘zingizga qulay tilni tanlang"
+msgstr "Выберите удобный язык"
+
+msgid "O‘zingizni taklif qila olmaysiz."
+msgstr "Нельзя пригласить самого себя."
+
+msgid "Parol"
+msgstr "Пароль"
+
+msgid "Parol noto‘g‘ri."
+msgstr "Неверный пароль."
+
+msgid "Parol yangilandi"
+msgstr "Пароль обновлён"
+
+msgid "Parolingiz muvaffaqiyatli yangilandi"
+msgstr "Ваш пароль успешно обновлён"
+
+msgid "Parollar bir xil emas."
+msgstr "Пароли не совпадают."
+
+msgid "Parolni saqlash"
+msgstr "Сохранить пароль"
+
+msgid "Parolni takrorlang"
+msgstr "Повторите пароль"
+
+msgid "Parolni tiklash"
+msgstr "Восстановление пароля"
+
+msgid "Parolni tiklash havolasi eskirgan yoki noto‘g‘ri."
+msgstr "Ссылка для восстановления пароля устарела или недействительна."
+
+msgid "Parolni unutdingizmi?"
+msgstr "Забыли пароль?"
+
+msgid "Pauza"
+msgstr "Пауза"
+
+msgid ""
+"Platforma analitikasi, kontent, obuna narxlari va foydalanuvchi fikrlari."
+msgstr "Аналитика платформы, контент, тарифы и отзывы пользователей."
+
+msgid "Platforma tili"
+msgstr "Язык платформы"
+
+msgid "Platformadan kim sifatida foydalanasiz?"
+msgstr "Кем вы будете на платформе?"
+
+msgid "Qabul qiluvchi"
+msgstr "Получатель"
+
+msgid "Qabul qiluvchi nomi va to‘lov summasini"
+msgstr "Имя получателя и сумму платежа"
+
+msgid "Qadam-baqadam ko‘rsatma"
+msgstr "Пошаговая демонстрация"
+
+msgid "Qanday ishlaydi?"
+msgstr "Как это работает?"
+
+msgid "Qarindoshlik (ixtiyoriy)"
+msgstr "Кем приходится (необязательно)"
+
+msgid "Qaysi harakatni tanlaysiz?"
+msgstr "Какое действие вы выберете?"
+
+msgid "Qayta"
+msgstr "Повтор"
+
+msgid "Qayta ko‘rish"
+msgstr "Повторить урок"
+
+msgid "Qayta mashq qilish"
+msgstr "Повторить упражнение"
+
+msgid "Qayta so‘rash"
+msgstr "Запросить снова"
+
+msgid "Qaytish ko‘rsatkichi (Retention)"
+msgstr "Удержание пользователей (Retention)"
+
+msgid "Qisqa dars va mashqni bajaring"
+msgstr "Пройдите короткий урок и упражнение"
+
+msgid "Qisqa tanishuv"
+msgstr "Короткое знакомство"
+
+msgid ""
+"Qisqa, tushunarli darslar orqali raqamli ko‘nikmalarni bosqichma-bosqich "
+"egallang."
+msgstr ""
+"Осваивайте цифровые навыки шаг за шагом с помощью коротких и понятных "
+"уроков."
+
+msgid "Qo‘lga kiritildi"
+msgstr "Получено"
+
+msgid "Qo‘llab-quvvatlash xabari yuborish"
+msgstr "Отправить слова поддержки"
+
+msgid "Qo‘llab-quvvatlash xabaringiz yuborildi!"
+msgstr "Ваше сообщение поддержки отправлено!"
+
+msgid "Qulay til"
+msgstr "Удобный язык"
+
+msgid "Rad etilgan"
+msgstr "Отклонено"
+
+msgid "Rad etish"
+msgstr "Отклонить"
+
+msgid "Raqamli Mustaqillik Indeksi"
+msgstr "Индекс цифровой самостоятельности"
+
+msgid "Raqamli Mustaqillik Indeksi (DII)"
+msgstr "Индекс цифровой самостоятельности (DII)"
+
+msgid ""
+"Raqamli Mustaqillik Indeksi faqat shaxsiy o‘quv taraqqiyotingizni "
+"ko‘rsatuvchi vositadir; u ilmiy baholash yoki rasmiy davlat sertifikati "
+"hisoblanmaydi."
+msgstr ""
+"Индекс цифровой самостоятельности — это учебный показатель личного "
+"прогресса; он не является научной оценкой или официальным сертификатом."
+
+msgid "Raqamli Mustaqillik Indeksingizni oshiring"
+msgstr "Повышайте Индекс цифровой самостоятельности"
+
+msgid "Raqamli dunyoda ishonch bilan."
+msgstr "С уверенностью в цифровом мире."
+
+msgid "Raqamli tajriba darajasi"
+msgstr "Уровень цифрового опыта"
+
+msgid "Raqamli vazifalarni birovning yordamisiz bajarish ko‘rsatkichi."
+msgstr ""
+"Показатель того, насколько самостоятельно вы выполняете цифровые задачи."
+
+msgid "Raqamli xizmatlar"
+msgstr "Цифровые сервисы"
+
+msgid "Rasmiy Google Play yoki App Store orqali o‘rnatish"
+msgstr "Устанавливать через официальный Google Play или App Store"
+
+msgid "Reja"
+msgstr "Тариф"
+
+msgid "Rejalarni ko‘rish"
+msgstr "Посмотреть тарифы"
+
+msgid "Reklama oynasidagi havolani bosish"
+msgstr "Нажать на ссылку в рекламном окне"
+
+msgid "Rivojlanayotgan bosqich"
+msgstr "Развивающийся уровень"
+
+msgid "Rol"
+msgstr "Роль"
+
+msgid "Rozilik asosida"
+msgstr "На основе согласия"
+
+msgid ""
+"Rozilik berildi! Endi yaqiningiz faqat o‘quv yutuqlaringizni ko‘ra oladi."
+msgstr "Согласие дано! Теперь ваш близкий видит только учебные успехи."
+
+msgid "Rozilik berilgan"
+msgstr "Согласие дано"
+
+msgid "Rozilik kutilayotgan taklifnomalar"
+msgstr "Приглашения, ожидающие согласия"
+
+msgid "Rozilik kutilmoqda"
+msgstr "Ожидает согласия"
+
+msgid "Roziman"
+msgstr "Согласен(на)"
+
+msgid ""
+"Ro‘yxatdan o‘tgan elektron pochtangizni kiriting. Sizga parolni yangilash "
+"havolasini yuboramiz."
+msgstr ""
+"Введите электронную почту, указанную при регистрации. Мы отправим ссылку для"
+" сброса пароля."
+
+msgid "Ro‘yxatdan o‘tgan o‘rganuvchilar"
+msgstr "Зарегистрированные ученики"
+
+msgid "Ro‘yxatdan o‘tish"
+msgstr "Регистрация"
+
+msgid ""
+"Ruxsat bekor qilindi. Endi ushbu foydalanuvchi natijalaringizni ko‘ra "
+"olmaydi."
+msgstr "Доступ отозван. Этот пользователь больше не видит ваши результаты."
+
+msgid "Ruxsat bekor qilingan"
+msgstr "Доступ отозван"
+
+msgid "Ruxsatni bekor qilish"
+msgstr "Отозвать доступ"
+
+msgid ""
+"Ruxsatni istalgan vaqtda Oila bo‘limidan bir tugma bilan bekor qilishingiz "
+"mumkin."
+msgstr "Доступ можно отозвать в любой момент одной кнопкой в разделе «Семья»."
+
+msgid "SMS kodni hech kimga aytmayman va qo‘ng‘iroqni tugataman"
+msgstr "Никому не назову SMS-код и завершу звонок"
+
+msgid "Sahifani yopish va shaxsiy ma’lumot kiritmaslik"
+msgstr "Закрыть страницу и не вводить личные данные"
+
+msgid "Sana"
+msgstr "Дата"
+
+msgid "Saqlash"
+msgstr "Сохранить"
+
+msgid "Saqlash va boshlash"
+msgstr "Сохранить и начать"
+
+msgid "Shaxsiy ma’lumotlar"
+msgstr "Личные данные"
+
+msgid ""
+"Shaxsiy ma’lumotlar doimo maxfiy qoladi — ruxsatni istalgan vaqtda bir tugma"
+" bilan bekor qilish mumkin."
+msgstr ""
+"Личные данные всегда остаются приватными — доступ можно отозвать в любой "
+"момент одной кнопкой."
+
+msgid "Shaxsiy ma’lumotlar va til"
+msgstr "Личные данные и язык"
+
+msgid "Simulyatsiya"
+msgstr "Симуляция"
+
+msgid "Simulyatsiya bosqichi"
+msgstr "Шаг симуляции"
+
+msgid "Simulyatsiya bosqichlari"
+msgstr "Шаги симуляции"
+
+msgid "Simulyatsiya tarjimalari"
+msgstr "Переводы симуляций"
+
+msgid "Simulyatsiya tarjimasi"
+msgstr "Перевод симуляции"
+
+msgid "Simulyatsiya urinishi"
+msgstr "Попытка симуляции"
+
+msgid "Simulyatsiya urinishlari"
+msgstr "Попытки симуляций"
+
+msgid "Simulyatsiyalar"
+msgstr "Симуляции"
+
+msgid "Sizga kelgan oilaviy taklifnomalar"
+msgstr "Входящие семейные приглашения"
+
+msgid "Sizga mos o‘quv rejasini tuzamiz"
+msgstr "Подберём удобный план обучения"
+
+msgid "Smartfon ko‘nikmalari"
+msgstr "Навыки смартфона"
+
+msgid "Smartfon va ilovalardan mustaqil foydalanish"
+msgstr "Самостоятельное использование смартфона и приложений"
+
+msgid "Smartfon va xizmatlar"
+msgstr "Смартфон и сервисы"
+
+msgid ""
+"Soxta yutuq xabarlari, shubhali bank SMSlari, Telegram aldovlari va yolg‘on "
+"qo‘ng‘iroqlardan himoyalanishni amalda mashq qilasiz."
+msgstr ""
+"На практике научитесь распознавать ложные выигрыши, подозрительные "
+"банковские SMS, обман в Telegram и фальшивые звонки."
+
+msgid "Sozlamalar"
+msgstr "Настройки"
+
+msgid "Sozlamalaringiz saqlandi."
+msgstr "Ваши настройки сохранены."
+
+msgid "So‘nggi amaliy mashqlar"
+msgstr "Последние практические упражнения"
+
+msgid "So‘nggi ro‘yxatdan o‘tgan foydalanuvchilar"
+msgstr "Недавно зарегистрированные пользователи"
+
+msgid "So‘nggi tugallangan darslar"
+msgstr "Последние пройденные уроки"
+
+msgid "Standart"
+msgstr "Стандарт"
+
+msgid "Standart yoki Oila rejasi"
+msgstr "Тариф «Стандарт» или «Семья»"
+
+msgid "Suhbat matni"
+msgstr "Текст разговора"
+
+msgid "Summa"
+msgstr "Сумма"
+
+msgid "TEST REJIMI — HAQIQIY PUL YECHILMAYDI"
+msgstr "ТЕСТОВЫЙ РЕЖИМ — РЕАЛЬНЫЕ ДЕНЬГИ НЕ СПИСЫВАЮТСЯ"
+
+msgid "Taklif"
+msgstr "Предложение"
+
+msgid "Taklifnoma rad etildi."
+msgstr "Приглашение отклонено."
+
+msgid "Taklifnoma yaratildi! Ushbu havolani yaqiningizga yuboring: %(url)s"
+msgstr "Приглашение создано! Отправьте эту ссылку близкому: %(url)s"
+
+msgid "Taklifnoma yaratish"
+msgstr "Создать приглашение"
+
+msgid "Tanishuv va boshlang‘ich baholash"
+msgstr "Знакомство и начальная оценка"
+
+msgid "Tanishuv yakunlandi! Boshlang‘ich baholash natijangiz: %(score)s%%."
+msgstr "Знакомство завершено! Ваш начальный результат: %(score)s%%."
+
+msgid "Tanlangan reja"
+msgstr "Выбранный тариф"
+
+msgid "Tanlangan til hisobingizda va brauzeringizda avtomatik saqlanadi."
+msgstr "Выбранный язык автоматически сохранится в аккаунте и браузере."
+
+msgid "Tanlash"
+msgstr "Выбрать"
+
+msgid "Tasdiqlangan"
+msgstr "Подтверждён"
+
+msgid "Tasdiqlash kutilmoqda"
+msgstr "Ожидает подтверждения"
+
+msgid "Tasdiqlash uchun parolingizni kiriting"
+msgstr "Введите пароль для подтверждения"
+
+msgid "Tavsiya"
+msgstr "Рекомендуем"
+
+msgid "Tavsiya etilgan keyingi dars"
+msgstr "Рекомендуемый следующий урок"
+
+msgid "Tayyor"
+msgstr "Готово"
+
+msgid "Tekshiruv savoli"
+msgstr "Проверочный вопрос"
+
+msgid "Tekshiruv savollari"
+msgstr "Проверочные вопросы"
+
+msgid "Telegramdagi noma’lum fayldan yuklab olish"
+msgstr "Скачать неизвестный файл из Telegram"
+
+msgid "Test to‘lov tasdiqlandi va obunangiz faollashtirildi!"
+msgstr "Тестовый платёж подтверждён, подписка активирована!"
+
+msgid "Test to‘lovni tasdiqlash"
+msgstr "Подтвердить тестовый платёж"
+
+msgid "Til"
+msgstr "Язык"
+
+msgid "Til muvaffaqiyatli o‘zgartirildi."
+msgstr "Язык успешно изменён."
+
+msgid "Til sozlamalari"
+msgstr "Языковые настройки"
+
+msgid "Til sozlamasi"
+msgstr "Языковая настройка"
+
+msgid "Til, qulaylik va hisob sozlamalaringizni shu yerdan boshqaring."
+msgstr "Управляйте языком, удобством чтения и настройками аккаунта."
+
+msgid "Tinglash"
+msgstr "Слушать"
+
+msgid "To‘g‘ri qaror!"
+msgstr "Верное решение!"
+
+msgid "To‘lov"
+msgstr "Платёж"
+
+msgid "To‘lov bekor qilindi. Hech qanday mablag‘ yechilmadi."
+msgstr "Платёж отменён. Средства не списывались."
+
+msgid "To‘lov tasdiqlash belgisi mos kelmadi. Obuna faollashtirilmadi."
+msgstr "Токен подтверждения не совпал. Подписка не активирована."
+
+msgid "To‘lov xavfsizligi"
+msgstr "Безопасность платежей"
+
+msgid "To‘lovlar"
+msgstr "Платежи"
+
+msgid "To‘lovlar tarixi"
+msgstr "История платежей"
+
+msgid "To‘lovlarni xavfsiz tushunish"
+msgstr "Безопасно понимать онлайн-платежи"
+
+msgid "To‘xtatildi"
+msgstr "Пауза"
+
+msgid "Tugallangan"
+msgstr "Пройдено"
+
+msgid "Tugallangan darslar"
+msgstr "Пройденные уроки"
+
+msgid ""
+"Ushbu amaliy mashq to‘liq obuna tarkibiga kiradi. Barcha 12+ "
+"simulyatsiyalarni cheksiz bajarish uchun qulay obunani tanlang."
+msgstr ""
+"Это упражнение входит в полную подписку. Выберите удобный тариф, чтобы "
+"получить безлимитный доступ ко всем 12+ симуляциям."
+
+msgid "Ushbu bo‘limda hozircha darslar yo‘q."
+msgstr "В этом разделе пока нет уроков."
+
+msgid "Ushbu bo‘limda hozircha mashqlar yo‘q."
+msgstr "В этом разделе пока нет упражнений."
+
+msgid ""
+"Ushbu dars to‘liq o‘quv dasturiga kiradi. Barcha darslar va cheksiz "
+"mashqlarni ochish uchun qulay obuna rejasini tanlang."
+msgstr ""
+"Этот урок входит в полную программу. Выберите удобный тариф, чтобы открыть "
+"все уроки и безлимитную практику."
+
+msgid "Ushbu darsni ochish uchun obunani faollashtiring."
+msgstr "Активируйте подписку, чтобы открыть этот урок."
+
+msgid "Ushbu hisob faol emas."
+msgstr "Этот аккаунт неактивен."
+
+msgid "Ushbu taklifnoma allaqachon ko‘rib chiqilgan."
+msgstr "Это приглашение уже обработано."
+
+msgid "Ushbu to‘lov so‘rovi allaqachon yakunlangan."
+msgstr "Этот платёжный запрос уже завершён."
+
+msgid "Xabaringiz"
+msgstr "Ваше сообщение"
+
+msgid "Xat yuborildi"
+msgstr "Письмо отправлено"
+
+msgid ""
+"Xato qilsangiz, tizim sodda tilda tushuntirib beradi va qayta urinishga "
+"imkon beradi."
+msgstr ""
+"Если вы ошибётесь, система спокойно объяснит причину и даст попробовать "
+"снова."
+
+msgid "Xatolar soni"
+msgstr "Количество ошибок"
+
+msgid "Xavfli"
+msgstr "Небезопасно"
+
+msgid "Xavfsizlik eslatmasi"
+msgstr "Памятка по безопасности"
+
+msgid "Yakuniy bilim tekshiruvi"
+msgstr "Итоговая проверка знаний"
+
+msgid "Yakunlash mezoni"
+msgstr "Критерий завершения"
+
+msgid "Yana bir bor mashq qilib ko‘ring"
+msgstr "Попробуйте потренироваться ещё раз"
+
+msgid "Yangi"
+msgstr "Новое"
+
+msgid "Yangi boshlovchi — smartfondan endi o‘rganmoqdaman"
+msgstr "Новичок — только начинаю осваивать смартфон"
+
+msgid "Yangi hisob yaratish"
+msgstr "Создать новый аккаунт"
+
+msgid "Yangi parol kiriting"
+msgstr "Введите новый пароль"
+
+msgid "Yangi parol o‘rnatish"
+msgstr "Установка нового пароля"
+
+msgid "Yaqiningizning elektron pochtasi (ixtiyoriy)"
+msgstr "Электронная почта близкого (необязательно)"
+
+msgid ""
+"Yaqiningizning elektron pochtasini yozing yoki taklif havolasini yarating. "
+"Natijalar faqat uning roziligi bilan ko‘rinadi."
+msgstr ""
+"Укажите электронную почту близкого или создайте ссылку-приглашение. Прогресс"
+" откроется только с его согласия."
+
+msgid ""
+"Yaqinlaringizning o‘quv taraqqiyotini faqat ularning aniq roziligi bilan "
+"kuzating va ruhlantirib turing."
+msgstr ""
+"Следите за учебным прогрессом близких только с их явного согласия и "
+"поддерживайте их."
+
+msgid ""
+"Yaxshi urinish! Natija: %(score)s%%. Izohlarni o‘qib, qayta urinib ko‘ring."
+msgstr ""
+"Хорошая попытка! Результат: %(score)s%%. Прочитайте пояснения и попробуйте "
+"снова."
+
+msgid "Yordam ko‘rsatish"
+msgstr "Показать подсказку"
+
+msgid "Yordamchi maslahat"
+msgstr "Подсказка"
+
+msgid "Yordamlar"
+msgstr "Подсказки"
+
+msgid "Yosh guruhi"
+msgstr "Возрастная группа"
+
+msgid "Yosh guruhingiz"
+msgstr "Ваша возрастная группа"
+
+msgid "Yuborish"
+msgstr "Отправить"
+
+msgid "Yutuq"
+msgstr "Достижение"
+
+msgid "Yutuqlar"
+msgstr "Достижения"
+
+msgid "bajarildi"
+msgstr "выполнено"
+
+msgid "bosqich"
+msgstr "шагов"
+
+msgid "daq"
+msgstr "мин"
+
+msgid "dars"
+msgstr "уроков"
+
+msgid "kun"
+msgstr "дней"
+
+msgid "oy"
+msgstr "мес"
+
+msgid ""
+"sizning o‘quv natijalaringizni ko‘rib, sizni qo‘llab-quvvatlash uchun ruxsat"
+" so‘ramoqda."
+msgstr ""
+"запрашивает разрешение видеть ваши учебные результаты, чтобы поддерживать "
+"вас."

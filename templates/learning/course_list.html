@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Darslar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div>
+      <h1>{% trans "Darslar va kurslar" %}</h1>
+      <p class="mb-0">{% trans "Qisqa, tushunarli darslar orqali raqamli ko‘nikmalarni bosqichma-bosqich egallang." %}</p>
+    </div>
+    <a href="{% url 'simulations:list' %}" class="btn btn-teal">{% trans "Amaliy mashqlarga o‘tish" %} →</a>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="flex flex-wrap gap-2 mb-6">
+    <a href="{% url 'learning:course_list' %}" class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline{% endif %}">
+      {% trans "Barchasi" %}
+    </a>
+    {% for code, label in categories %}
+      <a href="{% url 'learning:course_list' %}?category={{ code }}" class="btn btn-sm {% if selected_category == code %}btn-primary{% else %}btn-outline{% endif %}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-2">
+    {% for item in course_cards %}
+      <article class="card">
+        <div class="flex justify-between items-center gap-2 mb-3">
+          <span class="badge badge-blue">{{ item.course.icon }} {{ item.course.get_category_display }}</span>
+          <span class="text-sm font-bold text-muted">
+            {{ item.completed_lessons }}/{{ item.total_lessons }} {% trans "dars" %}
+          </span>
+        </div>
+
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+
+        <div class="progress-track mb-4">
+          <div class="progress-fill" style="width: {{ item.percent }}%;"></div>
+        </div>
+
+        <a href="{% url 'learning:course_detail' item.course.slug %}" class="btn btn-primary btn-block">
+          {% if item.completed_lessons > 0 %}
+            {% trans "Davom ettirish" %} →
+          {% else %}
+            {% trans "Kursni ochish" %} →
+          {% endif %}
+        </a>
+      </article>
+    {% empty %}
+      <div class="card">
+        <p class="mb-0">{% trans "Ushbu bo‘limda hozircha darslar yo‘q." %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ course_title }} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <a href="{% url 'learning:course_list' %}" class="btn btn-outline btn-sm mb-4">← {% trans "Barcha kurslar" %}</a>
+
+  <div class="card-navy mb-6">
+    <span class="badge badge-teal mb-2">{{ course.icon }} {{ course.get_category_display }}</span>
+    <h1>{{ course_title }}</h1>
+    <p class="mb-0">{{ course_description }}</p>
+  </div>
+
+  {% for mod in modules_data %}
+    <section class="mb-6">
+      <div class="mb-3">
+        <h2>{{ mod.title }}</h2>
+        {% if mod.description %}<p class="mb-0">{{ mod.description }}</p>{% endif %}
+      </div>
+
+      <div class="grid gap-3">
+        {% for item in mod.lessons %}
+          <div class="card" style="padding: 20px;">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+              <div style="flex: 1; min-width: 240px;">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  {% if item.is_completed %}
+                    <span class="badge badge-teal">✓ {% trans "Tugallangan" %}</span>
+                  {% elif item.lesson.is_free_preview %}
+                    <span class="badge badge-blue">{% trans "Bepul" %}</span>
+                  {% else %}
+                    <span class="badge badge-gray">{% trans "Standart" %}</span>
+                  {% endif %}
+                  <span class="text-sm text-muted">⏱ {{ item.lesson.estimated_minutes }} {% trans "daq" %}</span>
+                  {% if item.lesson.linked_simulation %}
+                    <span class="badge badge-amber">🎯 {% trans "Amaliy mashq bor" %}</span>
+                  {% endif %}
+                </div>
+                <h3 class="mb-1">{{ item.title }}</h3>
+                <p class="text-sm mb-0">{{ item.summary }}</p>
+              </div>
+
+              <div>
+                {% if item.can_access %}
+                  <a href="{% url 'learning:lesson_detail' item.lesson.slug %}" class="btn {% if item.is_completed %}btn-outline{% else %}btn-primary{% endif %}">
+                    {% if item.is_completed %}{% trans "Qayta ko‘rish" %}{% else %}{% trans "Darsni boshlash" %} →{% endif %}
+                  </a>
+                {% else %}
+                  <a href="{% url 'subscriptions:plans' %}" class="btn btn-outline">
+                    🔒 {% trans "Obuna bilan ochiladi" %}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

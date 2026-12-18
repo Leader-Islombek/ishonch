@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Oilaviy rozilik" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg">
+    <span class="badge badge-blue mb-3">{% trans "Maxfiylik va rozilik" %}</span>
+    <h1>{% trans "Oilaviy taklifnomani tasdiqlash" %}</h1>
+    <p class="text-lg">
+      <strong>{{ relationship.family_member.display_name }}</strong>
+      {% trans "sizning o‘quv natijalaringizni ko‘rib, sizni qo‘llab-quvvatlash uchun ruxsat so‘ramoqda." %}
+    </p>
+
+    <div class="alert alert-info mt-4">
+      <strong style="display: block; margin-bottom: 6px;">{% trans "Nimalar ko‘rinadi va nimalar maxfiy qoladi?" %}</strong>
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>{% trans "Ko‘rinadi: tugallangan darslar, amaliy mashqlar soni, DII umumiy ko‘rsatkichi va yutuqlar." %}</li>
+        <li>{% trans "Hech qachon ko‘rinmaydi: elektron pochtangiz, parolingiz, to‘lovlaringiz va shaxsiy sozlamalaringiz." %}</li>
+        <li>{% trans "Ruxsatni istalgan vaqtda Oila bo‘limidan bir tugma bilan bekor qilishingiz mumkin." %}</li>
+      </ul>
+    </div>
+
+    <form method="post" class="mt-6">
+      {% csrf_token %}
+      <label class="choice-card">
+        <input type="checkbox" name="explicit_consent">
+        <span><strong>{% trans "O‘quv natijalarimni ushbu oila a’zosi bilan ulashishga aniq rozilik beraman." %}</strong></span>
+      </label>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button type="submit" name="decision" value="accept" class="btn btn-teal btn-lg">
+          ✓ {% trans "Roziman" %}
+        </button>
+        <button type="submit" name="decision" value="decline" class="btn btn-outline btn-lg">
+          ✕ {% trans "Rad etish" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

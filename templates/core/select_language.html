@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3A">
+  <title>ISHONCH — Tilni tanlang / Тилни танланг / Выберите язык</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'icons/ishonch-icon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/ishonch.css' %}">
+</head>
+<body>
+  <main class="lang-gate-page" role="main">
+    <div class="lang-gate-card">
+      <div class="flex items-center justify-center gap-3 mb-4" style="justify-content: center;">
+        <img src="{% static 'icons/ishonch-icon.svg' %}" alt="ISHONCH" width="56" height="56">
+        <span style="font-size: 2rem; font-weight: 900; color: var(--navy); letter-spacing: 0.03em;">ISHONCH</span>
+      </div>
+
+      <h1 style="font-size: 1.5rem; margin-bottom: 10px;">
+        Tilni tanlang · Тилни танланг · Выберите язык
+      </h1>
+      <p class="text-muted mb-6" style="font-size: 0.98rem;">
+        O‘zingizga qulay tilni bosing — keyingi safar avtomatik ochiladi.<br>
+        Выберите удобный язык — он сохранится для следующих визитов.
+      </p>
+
+      <form method="post" action="{% url 'core:select_language' %}" class="grid gap-4">
+        {% csrf_token %}
+        {% if next_url %}
+          <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <button type="submit" name="language" value="uz" class="lang-btn">
+          <span>O‘zbekcha</span>
+          <span class="badge badge-blue">Lotin →</span>
+        </button>
+
+        <button type="submit" name="language" value="uz-cyrl" class="lang-btn">
+          <span>Ўзбекча</span>
+          <span class="badge badge-teal">Кирилл →</span>
+        </button>
+
+        <button type="submit" name="language" value="ru" class="lang-btn">
+          <span>Русский</span>
+          <span class="badge badge-navy">RU →</span>
+        </button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% load i18n %}
+<div class="voice-bar"
+     data-voice-widget
+     data-voice-target="{{ target_id }}"
+     data-voice-lang="{{ CURRENT_LANG }}"
+     data-label-playing="{% trans 'O‘qilmoqda...' %}"
+     data-label-paused="{% trans 'To‘xtatildi' %}"
+     data-label-ready="{% trans 'Tayyor' %}">
+  <div>
+    <strong style="color: var(--navy); display: block;">🔊 {% trans "Ovozli ko‘rsatma" %}</strong>
+    <span class="text-sm text-muted" data-voice-status>{% trans "Matnni ovoz chiqarib eshitishingiz mumkin." %}</span>
+  </div>
+
+  <div class="voice-controls">
+    <button type="button" class="btn btn-primary btn-sm" data-voice-play {% if not VOICE_ENABLED %}disabled{% endif %}>
+      ▶ {% trans "Tinglash" %}
+    </button>
+    <button type="button" class="btn btn-outline btn-sm" data-voice-pause {% if not VOICE_ENABLED %}disabled{% endif %}>
+      ⏸ {% trans "Pauza" %}
+    </button>
+    <button type="button" class="btn btn-outline btn-sm" data-voice-replay {% if not VOICE_ENABLED %}disabled{% endif %}>
+      ↻ {% trans "Qayta" %}
+    </button>
+    <label class="btn btn-outline btn-sm" style="margin: 0;">
+      <input type="checkbox" data-voice-toggle {% if VOICE_ENABLED %}checked{% endif %} style="width: 18px; height: 18px;">
+      <span>{% trans "Ovoz" %}</span>
+    </label>
+  </div>
+
+  <div data-voice-fallback hidden class="text-sm" style="width: 100%; color: var(--amber); font-weight: 600;">
+    {% trans "Brauzeringizda ushbu til uchun ovozli o‘qish to‘liq mavjud emas. Quyidagi matnli ko‘rsatmadan foydalanishingiz mumkin." %}
+  </div>
+</div>

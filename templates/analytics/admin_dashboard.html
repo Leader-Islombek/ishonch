@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% load i18n ishonch_tags %}
+
+{% block title %}{% trans "Boshqaruv paneli" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+    <div>
+      <h1>{% trans "Administrator boshqaruv paneli" %}</h1>
+      <p class="mb-0">{% trans "Platforma analitikasi, kontent, obuna narxlari va foydalanuvchi fikrlari." %}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a href="/admin/" class="btn btn-navy">{% trans "Django Admin CMS" %} →</a>
+    </div>
+  </div>
+
+  <!-- North Star Metric Highlight -->
+  <div class="card-navy mb-6">
+    <span class="badge badge-teal mb-2">★ {% trans "Asosiy ko‘rsatkich (North Star Metric)" %}</span>
+    <div class="flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h2 class="mb-1">{% trans "Haftasiga kamida 1 ta raqamli vazifani mustaqil bajargan foydalanuvchilar" %}</h2>
+        <p class="mb-0">{% trans "Oxirgi 7 kun ichida yordamsiz muvaffaqiyatli yakunlangan amaliy mashqlar asosida." %}</p>
+      </div>
+      <div style="font-size: 3rem; font-weight: 900; color: #5EEAD4;">
+        {{ metrics.north_star_weekly_independent }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Key KPI Grid -->
+  <div class="grid grid-4 mb-6">
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Ro‘yxatdan o‘tgan o‘rganuvchilar" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--navy);">{{ metrics.total_learners }}</div>
+      <div class="text-sm text-muted">{% trans "Oila a’zolari" %}: {{ metrics.total_family }}</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Faol o‘rganuvchilar (7 kun)" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--blue);">{{ metrics.active_learners_7d }}</div>
+      <div class="text-sm text-muted">30 {% trans "kun" %}: {{ metrics.active_learners_30d }}</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Dars tugallash darajasi" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--teal-dark);">{{ metrics.lesson_completion_rate }}%</div>
+      <div class="text-sm text-muted">{% trans "Jami" %}: {{ metrics.completed_lessons }}</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Mashq bajarish / mustaqillik" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--navy);">{{ metrics.simulation_completion_rate }}%</div>
+      <div class="text-sm text-muted">{% trans "Mustaqil" %}: {{ metrics.independent_task_success_rate }}%</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Oylik daromad (MRR)" %}</div>
+      <div style="font-size: 1.7rem; font-weight: 900; color: var(--teal-dark);">{{ metrics.mrr_uzs|format_uzs }} UZS</div>
+      <div class="text-sm text-muted">{% trans "Konversiya" %}: {{ metrics.subscription_conversion_rate }}%</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Qaytish ko‘rsatkichi (Retention)" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--blue);">{{ metrics.retention_rate }}%</div>
+      <div class="text-sm text-muted">{% trans "7 kunlik qaytish" %}</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Kontent va 3 tilli qamrov" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--teal-dark);">{{ metrics.translation_coverage }}%</div>
+      <div class="text-sm text-muted">{{ metrics.total_courses }} / {{ metrics.total_lessons }} / {{ metrics.total_sims }}</div>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Faol oilaviy bog‘lanishlar" %}</div>
+      <div style="font-size: 2rem; font-weight: 900; color: var(--navy);">{{ metrics.active_family_links }}</div>
+      <div class="text-sm text-muted">{% trans "Rozilik asosida" %}</div>
+    </div>
+  </div>
+
+  <!-- Quick CMS Shortcuts -->
+  <div class="card mb-6">
+    <h2>{% trans "Kontent va tizim boshqaruvi" %}</h2>
+    <div class="flex flex-wrap gap-3 mt-3">
+      <a href="/admin/learning/course/" class="btn btn-outline btn-sm">{% trans "Kurslar" %}</a>
+      <a href="/admin/learning/module/" class="btn btn-outline btn-sm">{% trans "Modullar" %}</a>
+      <a href="/admin/learning/lesson/" class="btn btn-outline btn-sm">{% trans "Darslar va tarjimalar" %}</a>
+      <a href="/admin/simulations/simulation/" class="btn btn-outline btn-sm">{% trans "Simulyatsiyalar" %}</a>
+      <a href="/admin/simulations/simulationstep/" class="btn btn-outline btn-sm">{% trans "Simulyatsiya bosqichlari" %}</a>
+      <a href="/admin/accounts/user/" class="btn btn-outline btn-sm">{% trans "Foydalanuvchilar" %}</a>
+      <a href="/admin/family/familyrelationship/" class="btn btn-outline btn-sm">{% trans "Oila bog‘lanishlari" %}</a>
+      <a href="/admin/subscriptions/subscription/" class="btn btn-outline btn-sm">{% trans "Obunalar" %}</a>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <!-- Configurable Subscription Pricing -->
+    <section class="card">
+      <h2>{% trans "Obuna narxlarini boshqarish" %}</h2>
+      <div class="grid gap-3 mt-3">
+        {% for plan in plans %}
+          <form method="post" action="{% url 'analytics:update_plan_price' plan.id %}" class="card-muted flex flex-wrap justify-between items-center gap-3">
+            {% csrf_token %}
+            <strong>{{ plan.get_code_display }}</strong>
+            <div class="flex items-center gap-2">
+              <input type="number" name="price_uzs" value="{{ plan.price_uzs }}" min="0" step="100" class="form-input" style="width: 150px; min-height: 44px;">
+              <span class="text-sm font-bold">UZS</span>
+              <button type="submit" class="btn btn-primary btn-sm">{% trans "Saqlash" %}</button>
+            </div>
+          </form>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- User Feedback Review -->
+    <section class="card">
+      <h2>{% trans "Foydalanuvchi fikrlari" %}</h2>
+      {% if feedback_items %}
+        <div class="grid gap-3 mt-3">
+          {% for fb in feedback_items %}
+            <div class="card-muted" style="padding: 14px;">
+              <div class="flex justify-between items-center gap-2 mb-1">
+                <span class="badge badge-blue">{{ fb.get_category_display }}</span>
+                {% if fb.is_reviewed %}
+                  <span class="badge badge-teal">{% trans "Ko‘rib chiqildi" %}</span>
+                {% endif %}
+              </div>
+              <p class="text-sm mb-2">{{ fb.message }}</p>
+              {% if not fb.is_reviewed %}
+                <form method="post" action="{% url 'analytics:review_feedback' fb.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline btn-sm">{% trans "Ko‘rib chiqilgan deb belgilash" %}</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">{% trans "Hozircha fikrlar kelib tushmagan." %}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Recent Registered Users -->
+  <section class="card mt-6">
+    <h2>{% trans "So‘nggi ro‘yxatdan o‘tgan foydalanuvchilar" %}</h2>
+    <div class="table-wrap mt-3">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{% trans "Ism" %}</th>
+            <th>{% trans "Rol" %}</th>
+            <th>{% trans "Daraja" %}</th>
+            <th>{% trans "Sana" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in recent_users %}
+            <tr>
+              <td>{{ u.display_name }}</td>
+              <td>{{ u.get_role_display }}</td>
+              <td>{{ u.profile.get_current_level_display }}</td>
+              <td>{{ u.date_joined|date:"d.m.Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

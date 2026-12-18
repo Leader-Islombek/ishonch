@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Hisobni o‘chirish" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg" style="border-color: var(--danger);">
+    <h1 style="color: var(--danger);">{% trans "Hisobni butunlay o‘chirish" %}</h1>
+    <p>{% trans "Bu amalni ortga qaytarib bo‘lmaydi. Barcha natijalaringiz, dars yozuvlaringiz va oila bog‘lanishlaringiz o‘chiriladi." %}</p>
+
+    <form method="post" class="mt-6">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% if form.password.errors %}<div class="form-error">{{ form.password.errors.0 }}</div>{% endif %}
+      </div>
+
+      <label class="choice-card">
+        {{ form.confirm_check }}
+        <span>{{ form.confirm_check.label }}</span>
+      </label>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button type="submit" class="btn btn-danger">{% trans "Ha, hisobimni o‘chirish" %}</button>
+        <a href="{% url 'accounts:settings' %}" class="btn btn-outline">{% trans "Bekor qilish" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

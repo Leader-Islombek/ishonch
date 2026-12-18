@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ lesson_tr.title }} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+    <a href="{% url 'learning:course_detail' course.slug %}" class="btn btn-outline btn-sm">
+      ← {{ course_tr.title }}
+    </a>
+    {% if progress and progress.is_completed %}
+      <span class="badge badge-teal">✓ {% trans "Tugallangan" %}</span>
+    {% endif %}
+  </div>
+
+  <article class="card card-lg">
+    <span class="badge badge-blue mb-2">{{ course.icon }} {{ course_tr.title }}</span>
+    <h1>{{ lesson_tr.title }}</h1>
+    <p class="text-lg">{{ lesson_tr.summary }}</p>
+
+    {% include "partials/voice_bar.html" with target_id="lesson-voice-content" %}
+
+    <div id="lesson-voice-content">
+      <!-- 1. Simple Explanation -->
+      <section class="mt-4">
+        <h2>1. {% trans "Oddiy tushuntirish" %}</h2>
+        <p>{{ lesson_tr.explanation|linebreaksbr }}</p>
+      </section>
+
+      <!-- 2. Everyday Example -->
+      <section class="card-muted mt-6">
+        <h2>2. {% trans "Hayotiy misol" %}</h2>
+        <p class="mb-0">{{ lesson_tr.example_text|linebreaksbr }}</p>
+      </section>
+
+      <!-- 3. Step-by-step Demonstration -->
+      {% if lesson_tr.demonstration_steps %}
+      <section class="mt-6">
+        <h2>3. {% trans "Qadam-baqadam ko‘rsatma" %}</h2>
+        <ol style="padding-left: 24px; line-height: 1.8;">
+          {% for step in lesson_tr.demonstration_steps %}
+            <li class="mb-2">{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      <!-- 4. Interactive Exercise -->
+      <section class="card-muted mt-6" style="border-color: var(--teal); background: var(--teal-light);">
+        <h2>4. {% trans "Amaliy mashq" %}</h2>
+        <p>{{ lesson_tr.interactive_prompt|default:lesson_tr.summary }}</p>
+        {% if sim %}
+          <a href="{% url 'simulations:run' sim.slug %}" class="btn btn-teal btn-lg">
+            🎯 {% trans "Interaktiv mashqni boshlash" %}: {{ sim_tr.title }} →
+          </a>
+        {% else %}
+          <a href="{% url 'simulations:list' %}" class="btn btn-teal">
+            🎯 {% trans "Amaliy mashqlarga o‘tish" %} →
+          </a>
+        {% endif %}
+      </section>
+
+      <!-- 5. Key Feedback / Takeaway -->
+      <section class="alert alert-info mt-6">
+        <strong style="display: block; margin-bottom: 6px;">💡 {% trans "Esda tuting" %}</strong>
+        {{ lesson_tr.feedback_takeaway }}
+      </section>
+    </div>
+
+    <!-- 6. Final Knowledge Check -->
+    <section class="mt-8" id="knowledge-check">
+      <h2>5. {% trans "Yakuniy bilim tekshiruvi" %}</h2>
+
+      {% if quiz_result %}
+        <div class="alert {% if quiz_result.passed %}alert-success{% else %}alert-warning{% endif %}">
+          <strong>
+            {% blocktrans with correct=quiz_result.correct_count total=quiz_result.total score=quiz_result.score trimmed %}
+              Natija: {{ correct }} / {{ total }} ({{ score }}%)
+            {% endblocktrans %}
+          </strong>
+        </div>
+        {% for item in quiz_result.details %}
+          <div class="card-muted mb-3" style="border-left: 5px solid {% if item.is_correct %}var(--teal){% else %}var(--danger){% endif %};">
+            <strong>{% if item.is_correct %}✓{% else %}✕{% endif %} {{ item.prompt }}</strong>
+            <p class="text-sm mb-0 mt-1">{{ item.explanation }}</p>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'learning:submit_quiz' lesson.slug %}" class="mt-4">
+          {% csrf_token %}
+          {% for q in questions_data %}
+            <fieldset class="card-muted mb-4" style="border: 1px solid var(--border);">
+              <legend class="font-bold" style="color: var(--navy); padding: 0 4px;">
+                {{ forloop.counter }}. {{ q.prompt }}
+              </legend>
+              <div class="mt-3">
+                {% for c in q.choices %}
+                  <label class="choice-card">
+                    <input type="radio" name="question_{{ q.question.id }}" value="{{ c.choice.id }}" required>
+                    <span>{{ c.text }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            {% if questions_data %}
+              {% trans "Javoblarni tekshirish va darsni yakunlash" %} →
+            {% else %}
+              {% trans "Darsni tugallangan deb belgilash" %} ✓
+            {% endif %}
+          </button>
+        </form>
+      {% else %}
+        <div class="alert alert-info">
+          {% trans "Natijangizni saqlash va tekshiruvdan o‘tish uchun hisobingizga kiring." %}
+        </div>
+        <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-primary btn-lg">
+          {% trans "Kirish" %} →
+        </a>
+      {% endif %}
+    </section>
+
+    {% if next_lesson %}
+      <div class="flex justify-between items-center mt-8 pt-4" style="border-top: 1px solid var(--border);">
+        <a href="{% url 'learning:course_detail' course.slug %}" class="btn btn-outline">{% trans "Kursga qaytish" %}</a>
+        <a href="{% url 'learning:lesson_detail' next_lesson.slug %}" class="btn btn-teal">{% trans "Keyingi dars" %} →</a>
+      </div>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

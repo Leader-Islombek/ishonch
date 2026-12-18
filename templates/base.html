@@ -1,0 +1,145 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANG }}" class="{% if LARGE_TEXT %}large-text{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3A">
+  <title>{% block title %}ISHONCH — {% trans "Raqamli dunyoda ishonch bilan." %}{% endblock %}</title>
+  <link rel="manifest" href="{% url 'core:manifest' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'icons/ishonch-icon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/ishonch.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link">{% trans "Asosiy kontentga o‘tish" %}</a>
+
+  {% if not hide_chrome %}
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="{% if user.is_authenticated %}{% url 'core:dashboard' %}{% else %}{% url 'core:landing' %}{% endif %}" class="brand-link" aria-label="ISHONCH">
+        <img src="{% static 'icons/ishonch-icon.svg' %}" alt="" class="brand-logo" width="42" height="42">
+        <span>ISHONCH</span>
+      </a>
+
+      <nav class="main-nav" aria-label="{% trans 'Asosiy navigatsiya' %}">
+        {% block main_nav %}
+          {% if user.is_authenticated %}
+            <a href="{% url 'core:dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">{% trans "Bosh sahifa" %}</a>
+            {% if IS_FAMILY_USER %}
+              <a href="{% url 'family:dashboard' %}" class="nav-link {% if request.resolver_match.app_name == 'family' %}active{% endif %}">{% trans "Oila" %}</a>
+            {% endif %}
+            <a href="{% url 'learning:course_list' %}" class="nav-link {% if request.resolver_match.app_name == 'learning' %}active{% endif %}">{% trans "Darslar" %}</a>
+            <a href="{% url 'simulations:list' %}" class="nav-link {% if request.resolver_match.app_name == 'simulations' %}active{% endif %}">{% trans "Mashqlar" %}</a>
+            <a href="{% url 'progress:results' %}" class="nav-link {% if request.resolver_match.app_name == 'progress' %}active{% endif %}">{% trans "Natijalar" %}</a>
+            <a href="{% url 'subscriptions:plans' %}" class="nav-link {% if request.resolver_match.app_name == 'subscriptions' %}active{% endif %}">{% trans "Obuna" %}</a>
+            <a href="{% url 'accounts:settings' %}" class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">{% trans "Sozlamalar" %}</a>
+            {% if IS_ADMIN_USER %}
+              <a href="{% url 'analytics:admin_dashboard' %}" class="nav-link {% if request.resolver_match.app_name == 'analytics' %}active{% endif %}">{% trans "Boshqaruv" %}</a>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'core:landing' %}" class="nav-link {% if request.resolver_match.url_name == 'landing' %}active{% endif %}">{% trans "Bosh sahifa" %}</a>
+            <a href="{% url 'learning:course_list' %}" class="nav-link {% if request.resolver_match.app_name == 'learning' %}active{% endif %}">{% trans "Darslar" %}</a>
+            <a href="{% url 'simulations:list' %}" class="nav-link {% if request.resolver_match.app_name == 'simulations' %}active{% endif %}">{% trans "Mashqlar" %}</a>
+            <a href="{% url 'subscriptions:plans' %}" class="nav-link {% if request.resolver_match.app_name == 'subscriptions' %}active{% endif %}">{% trans "Obuna" %}</a>
+          {% endif %}
+        {% endblock %}
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-toggle-large-text aria-pressed="{% if LARGE_TEXT %}true{% else %}false{% endif %}" title="{% trans 'Matn o‘lchamini kattalashtirish' %}">
+          Aa+
+        </button>
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'core:notifications' %}" class="btn btn-outline btn-sm" aria-label="{% trans 'Bildirishnomalar' %}">
+            🔔 {% if UNREAD_NOTIFICATIONS_COUNT %}<span class="badge badge-danger">{{ UNREAD_NOTIFICATIONS_COUNT }}</span>{% endif %}
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-sm">{% trans "Kirish" %}</a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">{% trans "Ro‘yxatdan o‘tish" %}</a>
+        {% endif %}
+
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="{% trans 'Menyuni ochish' %}">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" role="navigation" aria-label="{% trans 'Mobil navigatsiya' %}">
+      {% if user.is_authenticated %}
+        <a href="{% url 'core:dashboard' %}" class="nav-link">{% trans "Bosh sahifa" %}</a>
+        <a href="{% url 'learning:course_list' %}" class="nav-link">{% trans "Darslar" %}</a>
+        <a href="{% url 'simulations:list' %}" class="nav-link">{% trans "Mashqlar" %}</a>
+        <a href="{% url 'progress:results' %}" class="nav-link">{% trans "Natijalar" %}</a>
+        <a href="{% url 'family:dashboard' %}" class="nav-link">{% trans "Oila" %}</a>
+        <a href="{% url 'subscriptions:plans' %}" class="nav-link">{% trans "Obuna" %}</a>
+        <a href="{% url 'accounts:settings' %}" class="nav-link">{% trans "Sozlamalar" %}</a>
+        {% if IS_ADMIN_USER %}
+          <a href="{% url 'analytics:admin_dashboard' %}" class="nav-link">{% trans "Boshqaruv" %}</a>
+        {% endif %}
+        <form method="post" action="{% url 'accounts:logout' %}" class="mt-2">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline btn-block">{% trans "Chiqish" %}</button>
+        </form>
+      {% else %}
+        <a href="{% url 'core:landing' %}" class="nav-link">{% trans "Bosh sahifa" %}</a>
+        <a href="{% url 'learning:course_list' %}" class="nav-link">{% trans "Darslar" %}</a>
+        <a href="{% url 'simulations:list' %}" class="nav-link">{% trans "Mashqlar" %}</a>
+        <a href="{% url 'subscriptions:plans' %}" class="nav-link">{% trans "Obuna" %}</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-block mt-2">{% trans "Kirish" %}</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-block mt-2">{% trans "Ro‘yxatdan o‘tish" %}</a>
+      {% endif %}
+    </div>
+  </header>
+  {% endif %}
+
+  <main id="main-content" class="{% if not hide_chrome %}page-main{% endif %}" role="main">
+    {% if messages and not hide_chrome %}
+      <div class="container mb-4" aria-live="polite">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if not hide_chrome %}
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="grid grid-3 gap-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <img src="{% static 'icons/ishonch-icon.svg' %}" alt="" width="34" height="34">
+            <strong style="font-size: 1.2rem; color: #fff;">ISHONCH</strong>
+          </div>
+          <p style="color: #CBD5E1; font-size: 0.94rem;">{% trans "Raqamli dunyoda ishonch bilan." %}</p>
+        </div>
+        <div>
+          <strong style="color: #fff; display: block; margin-bottom: 8px;">{% trans "Bo‘limlar" %}</strong>
+          <div class="flex flex-wrap gap-3 text-sm">
+            <a href="{% url 'learning:course_list' %}">{% trans "Darslar" %}</a>
+            <a href="{% url 'simulations:list' %}">{% trans "Mashqlar" %}</a>
+            <a href="{% url 'subscriptions:plans' %}">{% trans "Obuna" %}</a>
+            <a href="{% url 'core:feedback' %}">{% trans "Fikr bildirish" %}</a>
+          </div>
+        </div>
+        <div>
+          <strong style="color: #fff; display: block; margin-bottom: 8px;">{% trans "Xavfsizlik eslatmasi" %}</strong>
+          <p style="color: #CBD5E1; font-size: 0.88rem; margin-bottom: 0;">
+            {% trans "ISHONCH hech qachon haqiqiy bank karta raqami, PIN-kod, CVV yoki SMS tasdiqlash kodini so‘ramaydi. Barcha to‘lov mashqlari faqat o‘quv simulyatsiyasidir." %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  {% endif %}
+
+  <script src="{% static 'js/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'js/voice.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

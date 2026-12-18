@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Mashqlar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="mb-6">
+    <h1>{% trans "Interaktiv amaliy mashqlar" %}</h1>
+    <p>{% trans "Haqiqiy hayotga o‘xshash xavfsiz o‘quv ekranlarida firibgarlikni aniqlash va to‘lovlarni tekshirishni mashq qiling." %}</p>
+    <div class="alert alert-info mb-0">
+      🛡 {% trans "Barcha ekranlar o‘quv simulyatsiyasidir. Haqiqiy bank kartasi, PIN-kod yoki SMS kodingiz hech qachon so‘ralmaydi." %}
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-2 mb-6">
+    <a href="{% url 'simulations:list' %}" class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline{% endif %}">
+      {% trans "Barchasi" %}
+    </a>
+    {% for code, label in categories %}
+      <a href="{% url 'simulations:list' %}?category={{ code }}" class="btn btn-sm {% if selected_category == code %}btn-primary{% else %}btn-outline{% endif %}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-2">
+    {% for item in sim_cards %}
+      <article class="card">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <span class="badge {% if item.simulation.category == 'cyber_safety' %}badge-danger{% elif item.simulation.category == 'money_skills' %}badge-blue{% else %}badge-teal{% endif %}">
+            {{ item.simulation.get_category_display }}
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-gray">{{ item.simulation.get_difficulty_display }}</span>
+            {% if item.best_score is not None %}
+              <span class="badge badge-teal">✓ {{ item.best_score }}%</span>
+            {% elif item.simulation.is_free_preview %}
+              <span class="badge badge-blue">{% trans "Bepul" %}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+
+        <div class="flex justify-between items-center mt-4">
+          <span class="text-sm text-muted">{{ item.steps_count }} {% trans "bosqich" %}</span>
+          {% if item.can_access %}
+            <a href="{% url 'simulations:run' item.simulation.slug %}?restart=1" class="btn btn-primary">
+              {% if item.best_score is not None %}
+                {% trans "Qayta mashq qilish" %} →
+              {% else %}
+                {% trans "Mashqni boshlash" %} →
+              {% endif %}
+            </a>
+          {% else %}
+            <a href="{% url 'subscriptions:plans' %}" class="btn btn-outline">
+              🔒 {% trans "Obuna bilan ochiladi" %}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <p class="mb-0">{% trans "Ushbu bo‘limda hozircha mashqlar yo‘q." %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

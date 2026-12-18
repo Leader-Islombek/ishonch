@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kirish" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="card card-lg">
+    <h1>{% trans "Hisobga kirish" %}</h1>
+    <p>{% trans "Elektron pochtangiz va parolingizni kiriting." %}</p>
+
+    <form method="post" novalidate class="mt-6">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="form-error">{{ form.email.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% if form.password.errors %}<div class="form-error">{{ form.password.errors.0 }}</div>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block mt-4">
+        {% trans "Kirish" %} →
+      </button>
+    </form>
+
+    <div class="flex flex-wrap justify-between items-center gap-3 mt-6">
+      <a href="{% url 'accounts:password_reset' %}">{% trans "Parolni unutdingizmi?" %}</a>
+      <a href="{% url 'accounts:register' %}" class="font-bold">{% trans "Yangi hisob yaratish" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

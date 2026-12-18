@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load i18n ishonch_tags %}
+
+{% block title %}{% trans "Bosh sahifa" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card-navy">
+    <div class="flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="badge badge-teal mb-2">{{ user.profile.get_current_level_display }}</span>
+        <h1>{% blocktrans with name=user.display_name %}Assalomu alaykum, {{ name }}!{% endblocktrans %}</h1>
+        <p class="mb-0">{% trans "Bugun bitta kichik amaliy mashq bajarib, raqamli ishonchingizni yanada mustahkamlang." %}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        {% if recommended_lesson %}
+          <a href="{% url 'learning:lesson_detail' recommended_lesson.slug %}" class="btn btn-teal btn-lg">
+            {% trans "Keyingi darsni boshlash" %} →
+          </a>
+        {% else %}
+          <a href="{% url 'learning:course_list' %}" class="btn btn-teal btn-lg">
+            {% trans "Darslarga o‘tish" %} →
+          </a>
+        {% endif %}
+        <a href="{% url 'simulations:list' %}" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45);">
+          {% trans "Mashq bajarish" %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Metrics Row -->
+  <div class="grid grid-4 mt-6">
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Raqamli Mustaqillik Indeksi" %}</div>
+      <div style="font-size: 2.2rem; font-weight: 900; color: var(--blue); margin: 6px 0;">
+        {% if dii_summary %}{{ dii_summary.overall_score }}{% else %}0{% endif %}<span style="font-size: 1rem; color: var(--text-muted);">/100</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width: {% if dii_summary %}{{ dii_summary.overall_score }}{% else %}0{% endif %}%;"></div>
+      </div>
+      <a href="{% url 'progress:results' %}" class="text-sm font-bold mt-2" style="display: inline-block;">{% trans "Batafsil ko‘rish" %} →</a>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Tugallangan darslar" %}</div>
+      <div style="font-size: 2.2rem; font-weight: 900; color: var(--navy); margin: 6px 0;">
+        {{ completed_lessons_count }}<span style="font-size: 1rem; color: var(--text-muted);">/{{ total_lessons_count }}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width: {{ lesson_percent|default:0 }}%;"></div>
+      </div>
+      <span class="text-sm text-muted mt-2" style="display: inline-block;">{{ lesson_percent|default:0 }}% {% trans "bajarildi" %}</span>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Haftalik faollik" %}</div>
+      <div style="font-size: 2.2rem; font-weight: 900; color: var(--teal-dark); margin: 6px 0;">
+        {{ weekly_activity_count }}
+      </div>
+      <span class="text-sm text-muted">{% trans "Oxirgi 7 kunda bajarilgan vazifalar" %}</span>
+    </div>
+
+    <div class="card">
+      <div class="text-sm text-muted font-bold">{% trans "Obuna holati" %}</div>
+      <div style="font-size: 1.45rem; font-weight: 900; color: var(--navy); margin: 10px 0 8px;">
+        {% if current_subscription %}
+          {{ current_subscription.plan_name }}
+        {% else %}
+          {% trans "Bepul reja" %}
+        {% endif %}
+      </div>
+      <a href="{% url 'subscriptions:plans' %}" class="text-sm font-bold">{% trans "Rejalarni ko‘rish" %} →</a>
+    </div>
+  </div>
+
+  <!-- Recommended Next Lesson + Family Encouragements -->
+  <div class="grid grid-2 mt-6">
+    <div class="card">
+      <span class="badge badge-blue mb-2">{% trans "Tavsiya etilgan keyingi dars" %}</span>
+      {% if recommended_lesson %}
+        <h2>{{ recommended_lesson.title }}</h2>
+        <p>{{ recommended_lesson.summary }}</p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="{% url 'learning:lesson_detail' recommended_lesson.slug %}" class="btn btn-primary">
+            {% trans "Darsni ochish" %} →
+          </a>
+          <a href="{% url 'learning:course_list' %}" class="btn btn-outline">
+            {% trans "Barcha darslar" %}
+          </a>
+        </div>
+      {% else %}
+        <h2>{% trans "Barcha darslar ko‘rib chiqildi!" %}</h2>
+        <p>{% trans "Ajoyib natija! Bilimingizni mustahkamlash uchun amaliy mashqlarni qayta bajarishingiz mumkin." %}</p>
+        <a href="{% url 'simulations:list' %}" class="btn btn-teal mt-3">{% trans "Mashqlarga o‘tish" %} →</a>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="mb-0">{% trans "Bildirishnomalar va qo‘llab-quvvatlash" %}</h2>
+        <a href="{% url 'core:notifications' %}" class="text-sm font-bold">{% trans "Barchasi" %}</a>
+      </div>
+
+      {% if encouragements %}
+        {% for enc in encouragements %}
+          <div class="alert alert-success mb-3">
+            <strong>💛 {{ enc.sender.display_name }}:</strong> {{ enc.message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if recent_notifications %}
+        <div class="grid gap-3">
+          {% for n in recent_notifications %}
+            <div class="card-muted" style="padding: 14px;">
+              <strong style="color: var(--navy);">{{ n.display_title }}</strong>
+              <p class="text-sm mb-0 mt-1">{{ n.display_body }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">{% trans "Hozircha yangi bildirishnomalar yo‘q." %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
