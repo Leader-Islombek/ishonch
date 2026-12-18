@@ -212,18 +212,9 @@ def manifest_view(request):
 
 def service_worker_view(request):
     sw_js = """
-const CACHE_NAME = 'ishonch-v1';
-const ASSETS = [
-  '/static/css/ishonch.css',
-  '/static/js/app.js',
-  '/static/js/voice.js',
-  '/static/icons/ishonch-icon.svg',
-];
+const CACHE_NAME = 'ishonch-v2';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
-  );
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -240,8 +231,15 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.pathname.startsWith('/static/')) {
+    // Network-first so CSS/JS updates appear immediately, with offline cache fallback
     event.respondWith(
-      caches.match(event.request).then((cached) => cached || fetch(event.request))
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request))
     );
   }
 });
