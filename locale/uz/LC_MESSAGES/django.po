@@ -860,6 +860,9 @@ msgstr "Matnni ovoz chiqarib eshitishingiz mumkin."
 msgid "Mavzu"
 msgstr "Mavzu"
 
+msgid "Mavzuni almashtirish"
+msgstr "Mavzuni almashtirish"
+
 msgid "Maxfiylik va rozilik"
 msgstr "Maxfiylik va rozilik"
 
@@ -1254,6 +1257,9 @@ msgid ""
 msgstr ""
 "Qisqa, tushunarli darslar orqali raqamli ko‘nikmalarni bosqichma-bosqich "
 "egallang."
+
+msgid "Qora / Yorug‘ rejim"
+msgstr "Qora / Yorug‘ rejim"
 
 msgid "Qo‘lga kiritildi"
 msgstr "Qo‘lga kiritildi"

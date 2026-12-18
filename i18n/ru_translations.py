@@ -246,6 +246,8 @@ RU_TRANSLATIONS: dict[str, str] = {
     "Matn o‘lchamini kattalashtirish": "Увеличить размер текста",
     "Matnni ovoz chiqarib eshitishingiz mumkin.": "Вы можете прослушать текст вслух.",
     "Mavzu": "Тема",
+    "Mavzuni almashtirish": "Переключить тему",
+    "Qora / Yorug‘ rejim": "Тёмная / светлая тема",
     "Maxfiylik va rozilik": "Конфиденциальность и согласие",
     "Menyuni ochish": "Открыть меню",
     "Minnatdorlik": "Благодарность",

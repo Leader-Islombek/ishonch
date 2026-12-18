@@ -860,6 +860,9 @@ msgstr "Вы можете прослушать текст вслух."
 msgid "Mavzu"
 msgstr "Тема"
 
+msgid "Mavzuni almashtirish"
+msgstr "Переключить тему"
+
 msgid "Maxfiylik va rozilik"
 msgstr "Конфиденциальность и согласие"
 
@@ -1252,6 +1255,9 @@ msgid ""
 msgstr ""
 "Осваивайте цифровые навыки шаг за шагом с помощью коротких и понятных "
 "уроков."
+
+msgid "Qora / Yorug‘ rejim"
+msgstr "Тёмная / светлая тема"
 
 msgid "Qo‘lga kiritildi"
 msgstr "Получено"

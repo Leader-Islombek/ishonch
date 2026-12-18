@@ -23,6 +23,17 @@
     });
   });
 
+  // 2b. Dark / Light theme toggle (Dark by default, persisted in cookie)
+  const themeToggleBtns = document.querySelectorAll("[data-toggle-theme]");
+  themeToggleBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const isLight = document.documentElement.classList.toggle("light-theme");
+      document.cookie =
+        "ishonch_theme=" + (isLight ? "light" : "dark") + "; path=/; max-age=31536000; SameSite=Lax";
+      btn.textContent = isLight ? "🌙" : "☀️";
+    });
+  });
+
   // 3. Ensure HTMX includes Django CSRF token on POST requests
   document.body.addEventListener("htmx:configRequest", function (event) {
     const tokenInput = document.querySelector("input[name='csrfmiddlewaretoken']");

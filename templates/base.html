@@ -1,6 +1,6 @@
 {% load i18n static %}
 <!DOCTYPE html>
-<html lang="{{ CURRENT_LANG }}" class="{% if LARGE_TEXT %}large-text{% endif %}">
+<html lang="{{ CURRENT_LANG }}" class="{% if THEME == 'light' %}light-theme{% endif %} {% if LARGE_TEXT %}large-text{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,6 +47,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-toggle-theme aria-label="{% trans 'Mavzuni almashtirish' %}" title="{% trans 'Qora / Yorug‘ rejim' %}">
+          {% if THEME == 'light' %}🌙{% else %}☀️{% endif %}
+        </button>
+
         <button type="button" class="btn btn-outline btn-sm" data-toggle-large-text aria-pressed="{% if LARGE_TEXT %}true{% else %}false{% endif %}" title="{% trans 'Matn o‘lchamini kattalashtirish' %}">
           Aa+
         </button>

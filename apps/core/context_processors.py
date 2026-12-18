@@ -26,10 +26,15 @@ def ishonch_context(request):
     else:
         large_text = request.COOKIES.get("ishonch_large_text") == "1"
 
+    theme = request.COOKIES.get("ishonch_theme", "dark")
+    if theme not in ("dark", "light"):
+        theme = "dark"
+
     return {
         "CURRENT_LANG": lang,
         "SUPPORTED_LANGUAGES": settings.LANGUAGES,
         "LARGE_TEXT": large_text,
+        "THEME": theme,
         "VOICE_ENABLED": voice_enabled,
         "UNREAD_NOTIFICATIONS_COUNT": unread_count,
         "IS_ADMIN_USER": is_admin,

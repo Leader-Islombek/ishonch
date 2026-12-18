@@ -856,6 +856,9 @@ msgstr "Матнни овоз чиқариб эшитишингиз мумкин
 msgid "Mavzu"
 msgstr "Мавзу"
 
+msgid "Mavzuni almashtirish"
+msgstr "Мавзуни алмаштириш"
+
 msgid "Maxfiylik va rozilik"
 msgstr "Махфийлик ва розилик"
 
@@ -1248,6 +1251,9 @@ msgid ""
 msgstr ""
 "Қисқа, тушунарли дарслар орқали рақамли кўникмаларни босқичма-босқич "
 "эгалланғ."
+
+msgid "Qora / Yorug‘ rejim"
+msgstr "Қора / Ёруғ режим"
 
 msgid "Qo‘lga kiritildi"
 msgstr "Қўлга киритилди"

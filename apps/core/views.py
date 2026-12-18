@@ -196,8 +196,8 @@ def manifest_view(request):
         "description": "40+ yoshdagilar uchun raqamli savodxonlik va xavfsizlik platformasi",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#F3F6FA",
-        "theme_color": "#0B1F3A",
+        "background_color": "#070D19",
+        "theme_color": "#070D19",
         "icons": [
             {
                 "src": "/static/icons/ishonch-icon.svg",
