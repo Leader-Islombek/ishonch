@@ -124,16 +124,26 @@ _database_url = (
     os.environ.get("DATABASE_URL")
     or os.environ.get("POSTGRES_URL")
     or os.environ.get("POSTGRES_PRISMA_URL")
-)
+    or ""
+).strip()
+
+# Sanitize accidental copy-paste wrappers like `psql 'postgresql://...'` or quotes
+if _database_url.lower().startswith("psql "):
+    _database_url = _database_url[5:].strip()
+if _database_url.startswith("DATABASE_URL="):
+    _database_url = _database_url.split("=", 1)[1].strip()
+_database_url = _database_url.strip("'\"")
+
 if _database_url:
-    DATABASES = {
-        "default": dj_database_url.parse(
-            _database_url,
-            conn_max_age=0 if IS_VERCEL else 600,
-            conn_health_checks=True,
-            ssl_require=IS_VERCEL or "neon.tech" in _database_url or "supabase" in _database_url,
-        )
-    }
+    _db_cfg = dj_database_url.parse(
+        _database_url,
+        conn_max_age=0 if IS_VERCEL else 600,
+        conn_health_checks=True,
+        ssl_require=IS_VERCEL or "neon.tech" in _database_url or "supabase" in _database_url,
+    )
+    if _db_cfg.get("ENGINE") == "django.db.backends.postgresql" and not _db_cfg.get("NAME"):
+        _db_cfg["NAME"] = "postgres"
+    DATABASES = {"default": _db_cfg}
 else:
     DATABASES = {
         "default": {
