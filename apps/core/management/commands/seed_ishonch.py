@@ -81,7 +81,7 @@ class Command(BaseCommand):
 
     def _seed_plans(self):
         for p in PLANS_DATA:
-            plan, _ = SubscriptionPlan.objects.update_or_create(
+            plan, created = SubscriptionPlan.objects.get_or_create(
                 code=p["code"],
                 defaults={
                     "price_uzs": p["price_uzs"],
