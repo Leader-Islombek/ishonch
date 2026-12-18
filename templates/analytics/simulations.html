@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Simulyatsiyalar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+    <h2 class="mb-0">{% trans "Barcha interaktiv simulyatsiyalar" %} ({{ sim_rows|length }})</h2>
+    <a href="{% url 'analytics:simulation_new' %}" class="btn btn-teal">+ {% trans "Yangi simulyatsiya qo‘shish" %}</a>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{% trans "Simulyatsiya" %}</th>
+            <th>{% trans "Yo‘nalish" %}</th>
+            <th>{% trans "Bosqichlar" %}</th>
+            <th>{% trans "Tillar" %}</th>
+            <th>{% trans "Tarif" %}</th>
+            <th>{% trans "Amallar" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sim_rows %}
+            <tr>
+              <td><strong>{{ row.title }}</strong></td>
+              <td><span class="badge badge-blue">{{ row.simulation.get_category_display }}</span></td>
+              <td>{{ row.steps_count }}</td>
+              <td>
+                {% for lcode in row.langs %}
+                  <span class="badge badge-teal">{{ lcode }}</span>
+                {% endfor %}
+              </td>
+              <td>
+                {% if row.simulation.is_free_preview %}
+                  <span class="badge badge-blue">{% trans "Bepul" %}</span>
+                {% else %}
+                  <span class="badge badge-gray">{% trans "Standart" %}</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="flex flex-wrap gap-2">
+                  <a href="{% url 'analytics:simulation_edit' row.simulation.id %}" class="btn btn-outline btn-sm">{% trans "Tahrirlash" %}</a>
+                  <a href="{% url 'simulations:run' row.simulation.slug %}?restart=1" class="btn btn-primary btn-sm">{% trans "Ko‘rish" %}</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

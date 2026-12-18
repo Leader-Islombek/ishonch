@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if lesson %}{% trans "Darsni tahrirlash" %}{% else %}{% trans "Yangi dars qo‘shish" %}{% endif %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="card card-lg">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="mb-0">{% if lesson %}{% trans "Darsni tahrirlash" %}{% else %}{% trans "Yangi dars yaratish" %}{% endif %}</h2>
+      <a href="{% url 'analytics:courses' %}" class="btn btn-outline btn-sm">← {% trans "Orqaga" %}</a>
+    </div>
+    <p class="text-sm">{% trans "O‘zbekcha (lotin) va Ruscha matnlarni kiriting — Ўзбекча (kirill) avtomatik yaratiladi yoki qo‘lda tahrirlanishi mumkin." %}</p>
+
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+
+      <div class="grid grid-3 mb-4">
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "Kurs / Modul" %}</label>
+          <select name="module_id" class="form-select" required>
+            {% for m in modules %}
+              <option value="{{ m.id }}" {% if lesson and lesson.module_id == m.id %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "Bog‘langan simulyatsiya" %}</label>
+          <select name="linked_simulation_id" class="form-select">
+            <option value="">—</option>
+            {% for s in simulations %}
+              <option value="{{ s.id }}" {% if lesson and lesson.linked_simulation_id == s.id %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "Davomiyligi (daq)" %}</label>
+          <input type="number" name="estimated_minutes" value="{{ lesson.estimated_minutes|default:5 }}" min="1" class="form-input">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mb-6">
+        <label class="choice-card mb-0" style="flex: 1;">
+          <input type="checkbox" name="is_free_preview" {% if not lesson or lesson.is_free_preview %}checked{% endif %}>
+          <span><strong>{% trans "Bepul rejada ochiq" %}</strong></span>
+        </label>
+        <label class="choice-card mb-0" style="flex: 1;">
+          <input type="checkbox" name="is_published" {% if not lesson or lesson.is_published %}checked{% endif %}>
+          <span><strong>{% trans "Nashr qilingan" %}</strong></span>
+        </label>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card-muted">
+          <h3>🇺🇿 O‘zbekcha (Lotin)</h3>
+          <div class="form-group">
+            <label class="form-label">{% trans "Dars nomi" %}</label>
+            <input type="text" name="title_uz" value="{{ tr_uz.title|default:'' }}" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Qisqa mazmun" %}</label>
+            <input type="text" name="summary_uz" value="{{ tr_uz.summary|default:'' }}" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Oddiy tushuntirish" %}</label>
+            <textarea name="explanation_uz" class="form-textarea" required>{{ tr_uz.explanation|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Hayotiy misol" %}</label>
+            <textarea name="example_uz" class="form-textarea">{{ tr_uz.example_text|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Qadamlar (har biri yangi qatorda)" %}</label>
+            <textarea name="steps_uz" class="form-textarea">{{ steps_uz_text }}</textarea>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Asosiy eslatma" %}</label>
+            <input type="text" name="takeaway_uz" value="{{ tr_uz.feedback_takeaway|default:'' }}" class="form-input">
+          </div>
+        </div>
+
+        <div class="card-muted">
+          <h3>🇷🇺 Русский</h3>
+          <div class="form-group">
+            <label class="form-label">{% trans "Dars nomi" %} (RU)</label>
+            <input type="text" name="title_ru" value="{{ tr_ru.title|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Qisqa mazmun" %} (RU)</label>
+            <input type="text" name="summary_ru" value="{{ tr_ru.summary|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Oddiy tushuntirish" %} (RU)</label>
+            <textarea name="explanation_ru" class="form-textarea">{{ tr_ru.explanation|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Hayotiy misol" %} (RU)</label>
+            <textarea name="example_ru" class="form-textarea">{{ tr_ru.example_text|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Qadamlar (har biri yangi qatorda)" %} (RU)</label>
+            <textarea name="steps_ru" class="form-textarea">{{ steps_ru_text }}</textarea>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Asosiy eslatma" %} (RU)</label>
+            <input type="text" name="takeaway_ru" value="{{ tr_ru.feedback_takeaway|default:'' }}" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Quiz Editor -->
+      <div class="card-muted mt-6">
+        <h3>✅ {% trans "Yakuniy bilim tekshiruvi" %}</h3>
+        <div class="grid grid-2 mt-3">
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Savol" %} (UZ)</label>
+            <input type="text" name="q_prompt_uz" value="{{ q_uz_tr.prompt|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Savol" %} (RU)</label>
+            <input type="text" name="q_prompt_ru" value="{{ q_ru_tr.prompt|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "To‘g‘ri javob" %} (UZ)</label>
+            <input type="text" name="q_ok_uz" value="{{ ch_ok_uz.text|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "To‘g‘ri javob" %} (RU)</label>
+            <input type="text" name="q_ok_ru" value="{{ ch_ok_ru.text|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Noto‘g‘ri javob" %} (UZ)</label>
+            <input type="text" name="q_no_uz" value="{{ ch_no_uz.text|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Noto‘g‘ri javob" %} (RU)</label>
+            <input type="text" name="q_no_ru" value="{{ ch_no_ru.text|default:'' }}" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg mt-6">{% trans "Darsni saqlash" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

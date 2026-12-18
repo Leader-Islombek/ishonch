@@ -68,6 +68,9 @@ msgstr "Возврат за 7 дней"
 msgid "70+ yosh"
 msgstr "70+ лет"
 
+msgid "Admin izohi (ixtiyoriy)"
+msgstr "Заметка администратора (необязательно)"
+
 msgid "Administrator"
 msgstr "Администратор"
 
@@ -112,6 +115,15 @@ msgstr "Перейти к практике"
 
 msgid "Amaliy mashqlarni ko‘rish"
 msgstr "Посмотреть упражнения"
+
+msgid "Amallar"
+msgstr "Действия"
+
+msgid "Analitika"
+msgstr "Аналитика"
+
+msgid "Asosiy eslatma"
+msgstr "Главный вывод"
 
 msgid "Asosiy kontentga o‘tish"
 msgstr "Перейти к основному содержимому"
@@ -162,11 +174,20 @@ msgstr ""
 "Все экраны являются учебными симуляциями. Настоящая банковская карта, PIN-"
 "код или SMS-код никогда не запрашиваются."
 
+msgid "Barcha interaktiv simulyatsiyalar"
+msgstr "Все интерактивные симуляции"
+
 msgid "Barcha kurslar"
 msgstr "Все курсы"
 
+msgid "Barcha kurslar va darslar"
+msgstr "Все курсы и уроки"
+
 msgid "Barcha mashqlar"
 msgstr "Все упражнения"
+
+msgid "Barcha rollar"
+msgstr "Все роли"
 
 msgid "Barchasi"
 msgstr "Все"
@@ -185,6 +206,9 @@ msgstr "Отменено"
 
 msgid "Bekor qilish"
 msgstr "Отмена"
+
+msgid "Belgi (Emoji)"
+msgstr "Значок (Emoji)"
 
 msgid "Bepul"
 msgstr "Бесплатно"
@@ -208,6 +232,9 @@ msgid ""
 msgstr ""
 "В бесплатном тарифе открыты базовые уроки и упражнения. Данные карты не "
 "требуются."
+
+msgid "Bepul rejada ochiq"
+msgstr "Открыто в бесплатном тарифе"
 
 msgid "Bepul rejaga o‘tdingiz."
 msgstr "Вы перешли на бесплатный тариф."
@@ -238,6 +265,12 @@ msgstr ""
 msgid "Birinchi mashqni boshlash"
 msgstr "Начать первое упражнение"
 
+msgid "Blok"
+msgstr "Заблокирован"
+
+msgid "Bog‘langan simulyatsiya"
+msgstr "Связанная симуляция"
+
 msgid "Bosh sahifa"
 msgstr "Главная"
 
@@ -256,6 +289,9 @@ msgstr "Готовы начать?"
 msgid "Boshqaruv"
 msgstr "Управление"
 
+msgid "Boshqaruv bo‘limlari"
+msgstr "Разделы управления"
+
 msgid "Boshqaruv paneli"
 msgstr "Панель управления"
 
@@ -267,6 +303,21 @@ msgstr "Действие шага"
 
 msgid "Bosqich harakatlari"
 msgstr "Действия шага"
+
+msgid "Bosqich o‘chirildi."
+msgstr "Шаг удалён."
+
+msgid "Bosqich sarlavhasi"
+msgstr "Заголовок шага"
+
+msgid "Bosqich sarlavhasi va ko‘rsatmasini kiriting."
+msgstr "Введите заголовок и инструкцию шага."
+
+msgid "Bosqichlar"
+msgstr "Шаги"
+
+msgid "Bosqichni qo‘shish"
+msgstr "Добавить шаг"
 
 msgid "Bo‘limlar"
 msgstr "Разделы"
@@ -336,6 +387,15 @@ msgstr "Результаты уроков"
 msgid "Dars natijasi"
 msgstr "Результат урока"
 
+msgid "Dars nomi"
+msgstr "Название урока"
+
+msgid "Dars nomini (O‘zbekcha) kiriting."
+msgstr "Введите название урока (O‘zbekcha)."
+
+msgid "Dars o‘chirildi."
+msgstr "Урок удалён."
+
 msgid "Dars tarjimalari"
 msgstr "Переводы уроков"
 
@@ -348,14 +408,14 @@ msgstr "Урок завершён"
 msgid "Dars tugallash darajasi"
 msgstr "Завершаемость уроков"
 
+msgid "Dars va 3 tilli tarjimalar saqlandi!"
+msgstr "Урок и переводы на 3 языках сохранены!"
+
 msgid "Darslar"
 msgstr "Уроки"
 
 msgid "Darslar va kurslar"
 msgstr "Уроки и курсы"
-
-msgid "Darslar va tarjimalar"
-msgstr "Уроки и переводы"
 
 msgid "Darslarga o‘tish"
 msgstr "Перейти к урокам"
@@ -369,6 +429,12 @@ msgstr "Начать урок"
 msgid "Darsni ochish"
 msgstr "Открыть урок"
 
+msgid "Darsni saqlash"
+msgstr "Сохранить урок"
+
+msgid "Darsni tahrirlash"
+msgstr "Редактировать урок"
+
 msgid "Darsni tugallangan deb belgilash"
 msgstr "Отметить урок как пройденный"
 
@@ -377,6 +443,9 @@ msgstr "Чтобы продолжить, отметьте поле соглас�
 
 msgid "Davom ettirish"
 msgstr "Продолжить"
+
+msgid "Davomiyligi (daq)"
+msgstr "Длительность (мин)"
 
 msgid "Demo Pay chek"
 msgstr "Demo Pay чек"
@@ -390,14 +459,17 @@ msgstr "Demo Pay подтверждение"
 msgid "Demo Pay to‘lov ekrani"
 msgstr "Demo Pay экран оплаты"
 
-msgid "Django Admin CMS"
-msgstr "Django Admin CMS"
-
 msgid "Do‘stlarimga ham yuborib ko‘raman"
 msgstr "Перешлю друзьям, чтобы проверили"
 
 msgid "Ehtiyot bo‘ling — yana o‘ylab ko‘ring"
 msgstr "Будьте осторожны — подумайте ещё раз"
+
+msgid "Ekran matni (fiktiv)"
+msgstr "Текст экрана (учебный)"
+
+msgid "Ekran turi"
+msgstr "Тип экрана"
 
 msgid "Elektron pochta"
 msgstr "Электронная почта"
@@ -460,11 +532,17 @@ msgstr "Спасибо за отзыв! Ваше сообщение отправ
 msgid "Fikringizni sodda qilib yozing..."
 msgstr "Напишите ваш отзыв или предложение..."
 
+msgid "Fikrlar"
+msgstr "Отзывы"
+
 msgid "Fiktiv SMS xabari"
 msgstr "Учебное SMS-сообщение"
 
 msgid "Fiktiv Telegram suhbati"
 msgstr "Учебный чат Telegram"
+
+msgid "Fiktiv jo‘natuvchi / sarlavha"
+msgstr "Учебный отправитель / заголовок"
 
 msgid "Fiktiv o‘quv ekrani — haqiqiy bank yoki xizmat emas"
 msgstr "Учебный экран — не настоящий банк и не официальный сервис"
@@ -487,6 +565,12 @@ msgstr "Пользователь"
 msgid "Foydalanuvchi fikrlari"
 msgstr "Отзывы пользователей"
 
+msgid "Foydalanuvchi fikrlari va takliflari"
+msgstr "Отзывы и предложения пользователей"
+
+msgid "Foydalanuvchi ma’lumotlari yangilandi."
+msgstr "Данные пользователя обновлены."
+
 msgid "Foydalanuvchi profili"
 msgstr "Профиль пользователя"
 
@@ -501,6 +585,12 @@ msgstr "Достижения пользователей"
 
 msgid "Foydalanuvchilar"
 msgstr "Пользователи"
+
+msgid "Foydalanuvchilar topilmadi."
+msgstr "Пользователи не найдены."
+
+msgid "Foydalanuvchilarni boshqarish"
+msgstr "Управление пользователями"
 
 msgid "Ha, hisobimni o‘chirish"
 msgstr "Да, удалить мой аккаунт"
@@ -596,8 +686,17 @@ msgstr "Пока нет завершённых упражнений."
 msgid "Hozircha bildirishnomalar yo‘q."
 msgstr "Пока нет уведомлений."
 
+msgid "Hozircha bosqichlar yo‘q. Quyidan yangi bosqich qo‘shing."
+msgstr "Шагов пока нет. Добавьте первый шаг ниже."
+
 msgid "Hozircha fikrlar kelib tushmagan."
 msgstr "Отзывов пока не поступало."
+
+msgid "Hozircha obunalar yo‘q."
+msgstr "Подписок пока нет."
+
+msgid "Hozircha oilaviy bog‘lanishlar yo‘q."
+msgstr "Семейных связей пока нет."
 
 msgid ""
 "Hozircha rozilik bergan o‘rganuvchilar yo‘q. Quyidan yaqiningizga taklifnoma"
@@ -605,11 +704,17 @@ msgid ""
 msgstr ""
 "Пока нет учеников, давших согласие. Создайте приглашение для близкого ниже."
 
+msgid "Hozircha to‘lovlar yo‘q."
+msgstr "Платежей пока нет."
+
 msgid "Hozircha tugallangan darslar yo‘q."
 msgstr "Пока нет завершённых уроков."
 
 msgid "Hozircha yangi bildirishnomalar yo‘q."
 msgstr "Новых уведомлений пока нет."
+
+msgid "Hozircha yangi fikrlar yo‘q."
+msgstr "Новых отзывов пока нет."
 
 msgid "Hozirgi raqamli tajribangiz"
 msgstr "Ваш текущий цифровой опыт"
@@ -704,12 +809,18 @@ msgstr "Имя и фамилия"
 msgid "Ism va familiyangiz"
 msgstr "Ваше имя и фамилия"
 
+msgid "Ism yoki elektron pochta bo‘yicha qidirish..."
+msgstr "Поиск по имени или почте..."
+
 msgid ""
 "Istalgan vaqtda ruxsatni bir bosishda bekor qilishingiz mumkin. Shaxsiy "
 "hisob ma’lumotlaringiz hech qachon ko‘rsatilmaydi."
 msgstr ""
 "Вы можете отозвать доступ в любой момент одним нажатием. Личные данные "
 "аккаунта никогда не показываются."
+
+msgid "Izoh"
+msgstr "Примечание"
 
 msgid "Jami"
 msgstr "Всего"
@@ -765,9 +876,6 @@ msgstr "Комиссия"
 msgid "Kontent va 3 tilli qamrov"
 msgstr "Контент и 3-язычный охват"
 
-msgid "Kontent va tizim boshqaruvi"
-msgstr "Управление контентом и системой"
-
 msgid "Konversiya"
 msgstr "Конверсия"
 
@@ -776,6 +884,9 @@ msgstr "Рассмотрено"
 
 msgid "Ko‘rib chiqilgan deb belgilash"
 msgstr "Отметить как рассмотренное"
+
+msgid "Ko‘rib chiqilmagan fikrlar"
+msgstr "Нерассмотренные отзывы"
 
 msgid "Ko‘rib chiqish"
 msgstr "Просмотреть"
@@ -787,8 +898,26 @@ msgstr ""
 "Видно: пройденные уроки, число выполненных упражнений, общий показатель DII "
 "и достижения."
 
+msgid "Ko‘rish"
+msgstr "Открыть"
+
+msgid "Ko‘rsatma"
+msgstr "Инструкция"
+
 msgid "Kurs"
 msgstr "Курс"
+
+msgid "Kurs / Modul"
+msgstr "Курс / Модуль"
+
+msgid "Kurs nomi (O‘zbekcha)"
+msgstr "Название курса (O‘zbekcha)"
+
+msgid "Kurs nomi (Русский)"
+msgstr "Название курса (Русский)"
+
+msgid "Kurs nomini kiriting."
+msgstr "Введите название курса."
 
 msgid "Kurs tarjimalari"
 msgstr "Переводы курсов"
@@ -796,11 +925,17 @@ msgstr "Переводы курсов"
 msgid "Kurs tarjimasi"
 msgstr "Перевод курса"
 
+msgid "Kurs yaratish"
+msgstr "Создать курс"
+
 msgid "Kursga qaytish"
 msgstr "Вернуться к курсу"
 
 msgid "Kurslar"
 msgstr "Курсы"
+
+msgid "Kurslar va darslar"
+msgstr "Курсы и уроки"
 
 msgid "Kursni ochish"
 msgstr "Открыть курс"
@@ -938,6 +1073,9 @@ msgstr "Неуспешно"
 msgid "Narx musbat butun son bo‘lishi kerak."
 msgstr "Цена должна быть неотрицательным целым числом."
 
+msgid "Nashr qilingan"
+msgstr "Опубликовано"
+
 msgid "Natija: %(correct)s / %(total)s (%(score)s%%)"
 msgstr "Результат: %(correct)s / %(total)s (%(score)s%%)"
 
@@ -968,6 +1106,12 @@ msgstr "Чему вы научитесь?"
 msgid "Nimalarni o‘rganishni xohlaysiz?"
 msgstr "Что вы хотите изучить?"
 
+msgid "Noto‘g‘ri harakat tugmasi"
+msgstr "Кнопка неверного действия"
+
+msgid "Noto‘g‘ri javob"
+msgstr "Неверный ответ"
+
 msgid "Obuna"
 msgstr "Подписка"
 
@@ -983,6 +1127,9 @@ msgstr "Цена тарифа обновлена."
 msgid "Obuna narxlarini boshqarish"
 msgstr "Управление ценами подписок"
 
+msgid "Obuna narxlarini tahrirlash"
+msgstr "Редактировать цены тарифов"
+
 msgid "Obuna rejalari"
 msgstr "Тарифы подписки"
 
@@ -997,6 +1144,9 @@ msgstr "Требуется подписка"
 
 msgid "Obunalar"
 msgstr "Подписки"
+
+msgid "Obunalar ro‘yxati"
+msgstr "Список подписок"
 
 msgid "Obunangiz bekor qilindi. Avtomatik yechib olish yoqilmagan."
 msgstr "Подписка отменена. Автоматическое списание не подключено."
@@ -1040,6 +1190,9 @@ msgstr "Пригласить члена семьи"
 
 msgid "Oila bog‘lanishlari"
 msgstr "Семейные связи"
+
+msgid "Oila bog‘lanishlari va roziliklar"
+msgstr "Семейные связи и согласия"
 
 msgid "Oila bo‘limi"
 msgstr "Семейный кабинет"
@@ -1123,6 +1276,9 @@ msgstr "УЧЕБНАЯ СИМУЛЯЦИЯ"
 msgid "O‘chirilgan"
 msgstr "Отключено"
 
+msgid "O‘chirish"
+msgstr "Удалить"
+
 msgid "O‘qilmoqda..."
 msgstr "Читается..."
 
@@ -1152,6 +1308,16 @@ msgstr "Средний — пользуюсь приложениями и инт
 msgid "O‘tdi"
 msgstr "Пройдено"
 
+msgid "O‘tish balli (%)"
+msgstr "Проходной балл (%)"
+
+msgid ""
+"O‘zbekcha (lotin) va Ruscha matnlarni kiriting — Ўзбекча (kirill) avtomatik "
+"yaratiladi yoki qo‘lda tahrirlanishi mumkin."
+msgstr ""
+"Введите текст на узбекском (латиница) и русском — узбекская кириллица "
+"создастся автоматически."
+
 msgid "O‘zbekcha (lotin), Ўзбекча (kirill) yoki Русский."
 msgstr "O‘zbekcha (латиница), Ўзбекча (кириллица) или Русский."
 
@@ -1166,6 +1332,9 @@ msgstr "Выберите удобный язык"
 
 msgid "O‘zingizni taklif qila olmaysiz."
 msgstr "Нельзя пригласить самого себя."
+
+msgid "O‘zingizning admin huquqingizni o‘chira olmaysiz."
+msgstr "Нельзя снять права администратора с самого себя."
 
 msgid "Parol"
 msgstr "Пароль"
@@ -1201,8 +1370,10 @@ msgid "Pauza"
 msgstr "Пауза"
 
 msgid ""
-"Platforma analitikasi, kontent, obuna narxlari va foydalanuvchi fikrlari."
-msgstr "Аналитика платформы, контент, тарифы и отзывы пользователей."
+"Platforma analitikasi, foydalanuvchilar, 3 tilli darslar, simulyatsiyalar va"
+" obunalar boshqaruvi."
+msgstr ""
+"Аналитика платформы, пользователи, уроки на 3 языках, симуляции и подписки."
 
 msgid "Platforma tili"
 msgstr "Язык платформы"
@@ -1218,6 +1389,9 @@ msgstr "Имя получателя и сумму платежа"
 
 msgid "Qadam-baqadam ko‘rsatma"
 msgstr "Пошаговая демонстрация"
+
+msgid "Qadamlar (har biri yangi qatorda)"
+msgstr "Шаги (каждый с новой строки)"
 
 msgid "Qanday ishlaydi?"
 msgstr "Как это работает?"
@@ -1243,8 +1417,14 @@ msgstr "Запросить снова"
 msgid "Qaytish ko‘rsatkichi (Retention)"
 msgstr "Удержание пользователей (Retention)"
 
+msgid "Qidirish"
+msgstr "Найти"
+
 msgid "Qisqa dars va mashqni bajaring"
 msgstr "Пройдите короткий урок и упражнение"
+
+msgid "Qisqa mazmun"
+msgstr "Краткое описание"
 
 msgid "Qisqa tanishuv"
 msgstr "Короткое знакомство"
@@ -1325,6 +1505,9 @@ msgstr "Развивающийся уровень"
 msgid "Rol"
 msgstr "Роль"
 
+msgid "Rol va holat"
+msgstr "Роль и статус"
+
 msgid "Rozilik asosida"
 msgstr "На основе согласия"
 
@@ -1388,6 +1571,12 @@ msgstr "Сохранить"
 msgid "Saqlash va boshlash"
 msgstr "Сохранить и начать"
 
+msgid "Sarlavha"
+msgstr "Заголовок"
+
+msgid "Savol"
+msgstr "Вопрос"
+
 msgid "Shaxsiy ma’lumotlar"
 msgstr "Личные данные"
 
@@ -1410,6 +1599,12 @@ msgstr "Шаг симуляции"
 msgid "Simulyatsiya bosqichlari"
 msgstr "Шаги симуляции"
 
+msgid "Simulyatsiya nomini kiriting."
+msgstr "Введите название симуляции."
+
+msgid "Simulyatsiya saqlandi!"
+msgstr "Симуляция сохранена!"
+
 msgid "Simulyatsiya tarjimalari"
 msgstr "Переводы симуляций"
 
@@ -1424,6 +1619,9 @@ msgstr "Попытки симуляций"
 
 msgid "Simulyatsiyalar"
 msgstr "Симуляции"
+
+msgid "Simulyatsiyani tahrirlash"
+msgstr "Редактировать симуляцию"
 
 msgid "Sizga kelgan oilaviy taklifnomalar"
 msgstr "Входящие семейные приглашения"
@@ -1477,6 +1675,9 @@ msgstr "Сумма"
 msgid "TEST REJIMI — HAQIQIY PUL YECHILMAYDI"
 msgstr "ТЕСТОВЫЙ РЕЖИМ — РЕАЛЬНЫЕ ДЕНЬГИ НЕ СПИСЫВАЮТСЯ"
 
+msgid "Tahrirlash"
+msgstr "Редактировать"
+
 msgid "Taklif"
 msgstr "Предложение"
 
@@ -1504,6 +1705,9 @@ msgstr "Выбранный язык автоматически сохранит�
 msgid "Tanlash"
 msgstr "Выбрать"
 
+msgid "Tarif"
+msgstr "Тариф"
+
 msgid "Tasdiqlangan"
 msgstr "Подтверждён"
 
@@ -1512,6 +1716,15 @@ msgstr "Ожидает подтверждения"
 
 msgid "Tasdiqlash uchun parolingizni kiriting"
 msgstr "Введите пароль для подтверждения"
+
+msgid "Tavsif"
+msgstr "Описание"
+
+msgid "Tavsif (O‘zbekcha)"
+msgstr "Описание (O‘zbekcha)"
+
+msgid "Tavsif (Русский)"
+msgstr "Описание (Русский)"
 
 msgid "Tavsiya"
 msgstr "Рекомендуем"
@@ -1537,6 +1750,9 @@ msgstr "Тестовый платёж подтверждён, подписка �
 msgid "Test to‘lovni tasdiqlash"
 msgstr "Подтвердить тестовый платёж"
 
+msgid "Tezkor amallar"
+msgstr "Быстрые действия"
+
 msgid "Til"
 msgstr "Язык"
 
@@ -1552,8 +1768,17 @@ msgstr "Языковая настройка"
 msgid "Til, qulaylik va hisob sozlamalaringizni shu yerdan boshqaring."
 msgstr "Управляйте языком, удобством чтения и настройками аккаунта."
 
+msgid "Tillar"
+msgstr "Языки"
+
 msgid "Tinglash"
 msgstr "Слушать"
+
+msgid "To‘g‘ri harakat tugmasi"
+msgstr "Кнопка верного действия"
+
+msgid "To‘g‘ri javob"
+msgstr "Правильный ответ"
 
 msgid "To‘g‘ri qaror!"
 msgstr "Верное решение!"
@@ -1614,6 +1839,9 @@ msgstr "Активируйте подписку, чтобы открыть эт�
 msgid "Ushbu hisob faol emas."
 msgstr "Этот аккаунт неактивен."
 
+msgid "Ushbu kursda hali darslar yo‘q."
+msgstr "В этом курсе пока нет уроков."
+
 msgid "Ushbu taklifnoma allaqachon ko‘rib chiqilgan."
 msgstr "Это приглашение уже обработано."
 
@@ -1657,14 +1885,38 @@ msgstr "Новое"
 msgid "Yangi boshlovchi — smartfondan endi o‘rganmoqdaman"
 msgstr "Новичок — только начинаю осваивать смартфон"
 
+msgid "Yangi bosqich qo‘shish"
+msgstr "Добавить новый шаг"
+
+msgid "Yangi dars qo‘shish"
+msgstr "Добавить новый урок"
+
+msgid "Yangi dars yaratish"
+msgstr "Создать новый урок"
+
 msgid "Yangi hisob yaratish"
 msgstr "Создать новый аккаунт"
+
+msgid "Yangi kurs 3 tilda yaratildi!"
+msgstr "Новый курс создан на 3 языках!"
+
+msgid "Yangi kurs yaratish (3 tilda)"
+msgstr "Создать новый курс (на 3 языках)"
 
 msgid "Yangi parol kiriting"
 msgstr "Введите новый пароль"
 
 msgid "Yangi parol o‘rnatish"
 msgstr "Установка нового пароля"
+
+msgid "Yangi simulyatsiya bosqichi 3 tilda qo‘shildi!"
+msgstr "Новый шаг симуляции добавлен на 3 языках!"
+
+msgid "Yangi simulyatsiya qo‘shish"
+msgstr "Добавить новую симуляцию"
+
+msgid "Yangi simulyatsiya yaratish"
+msgstr "Создать новую симуляцию"
 
 msgid "Yaqiningizning elektron pochtasi (ixtiyoriy)"
 msgstr "Электронная почта близкого (необязательно)"
@@ -1704,6 +1956,9 @@ msgstr "Возрастная группа"
 msgid "Yosh guruhingiz"
 msgstr "Ваша возрастная группа"
 
+msgid "Yo‘nalish"
+msgstr "Направление"
+
 msgid "Yuborish"
 msgstr "Отправить"
 
@@ -1730,6 +1985,9 @@ msgstr "дней"
 
 msgid "oy"
 msgstr "мес"
+
+msgid "profil"
+msgstr "проф."
 
 msgid ""
 "sizning o‘quv natijalaringizni ko‘rib, sizni qo‘llab-quvvatlash uchun ruxsat"

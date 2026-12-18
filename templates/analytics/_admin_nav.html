@@ -1,0 +1,34 @@
+{% load i18n %}
+<div class="mb-6">
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+    <div>
+      <span class="badge badge-teal mb-2">ISHONCH CMS</span>
+      <h1 class="mb-1">{% trans "Administrator boshqaruv paneli" %}</h1>
+      <p class="mb-0">{% trans "Platforma analitikasi, foydalanuvchilar, 3 tilli darslar, simulyatsiyalar va obunalar boshqaruvi." %}</p>
+    </div>
+  </div>
+
+  <nav class="flex flex-wrap gap-2" aria-label="{% trans 'Boshqaruv bo‘limlari' %}">
+    <a href="{% url 'analytics:admin_dashboard' %}" class="btn btn-sm {% if active_tab == 'overview' %}btn-primary{% else %}btn-outline{% endif %}">
+      📊 {% trans "Analitika" %}
+    </a>
+    <a href="{% url 'analytics:users' %}" class="btn btn-sm {% if active_tab == 'users' %}btn-primary{% else %}btn-outline{% endif %}">
+      👥 {% trans "Foydalanuvchilar" %}
+    </a>
+    <a href="{% url 'analytics:courses' %}" class="btn btn-sm {% if active_tab == 'courses' %}btn-primary{% else %}btn-outline{% endif %}">
+      📘 {% trans "Kurslar va darslar" %}
+    </a>
+    <a href="{% url 'analytics:simulations' %}" class="btn btn-sm {% if active_tab == 'simulations' %}btn-primary{% else %}btn-outline{% endif %}">
+      🎯 {% trans "Simulyatsiyalar" %}
+    </a>
+    <a href="{% url 'analytics:subscriptions' %}" class="btn btn-sm {% if active_tab == 'subscriptions' %}btn-primary{% else %}btn-outline{% endif %}">
+      💳 {% trans "Obunalar" %}
+    </a>
+    <a href="{% url 'analytics:family' %}" class="btn btn-sm {% if active_tab == 'family' %}btn-primary{% else %}btn-outline{% endif %}">
+      👨‍👩‍👧 {% trans "Oila" %}
+    </a>
+    <a href="{% url 'analytics:feedback' %}" class="btn btn-sm {% if active_tab == 'feedback' %}btn-primary{% else %}btn-outline{% endif %}">
+      💬 {% trans "Fikrlar" %}
+    </a>
+  </nav>
+</div>

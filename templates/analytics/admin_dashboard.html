@@ -5,15 +5,7 @@
 
 {% block content %}
 <div class="container">
-  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-    <div>
-      <h1>{% trans "Administrator boshqaruv paneli" %}</h1>
-      <p class="mb-0">{% trans "Platforma analitikasi, kontent, obuna narxlari va foydalanuvchi fikrlari." %}</p>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      <a href="/admin/" class="btn btn-navy">{% trans "Django Admin CMS" %} →</a>
-    </div>
-  </div>
+  {% include "analytics/_admin_nav.html" %}
 
   <!-- North Star Metric Highlight -->
   <div class="card-navy mb-6">
@@ -80,94 +72,67 @@
     </div>
   </div>
 
-  <!-- Quick CMS Shortcuts -->
+  <!-- Quick Actions (100% Custom CMS) -->
   <div class="card mb-6">
-    <h2>{% trans "Kontent va tizim boshqaruvi" %}</h2>
+    <h2>{% trans "Tezkor amallar" %}</h2>
     <div class="flex flex-wrap gap-3 mt-3">
-      <a href="/admin/learning/course/" class="btn btn-outline btn-sm">{% trans "Kurslar" %}</a>
-      <a href="/admin/learning/module/" class="btn btn-outline btn-sm">{% trans "Modullar" %}</a>
-      <a href="/admin/learning/lesson/" class="btn btn-outline btn-sm">{% trans "Darslar va tarjimalar" %}</a>
-      <a href="/admin/simulations/simulation/" class="btn btn-outline btn-sm">{% trans "Simulyatsiyalar" %}</a>
-      <a href="/admin/simulations/simulationstep/" class="btn btn-outline btn-sm">{% trans "Simulyatsiya bosqichlari" %}</a>
-      <a href="/admin/accounts/user/" class="btn btn-outline btn-sm">{% trans "Foydalanuvchilar" %}</a>
-      <a href="/admin/family/familyrelationship/" class="btn btn-outline btn-sm">{% trans "Oila bog‘lanishlari" %}</a>
-      <a href="/admin/subscriptions/subscription/" class="btn btn-outline btn-sm">{% trans "Obunalar" %}</a>
+      <a href="{% url 'analytics:lesson_new' %}" class="btn btn-primary btn-sm">+ {% trans "Yangi dars qo‘shish" %}</a>
+      <a href="{% url 'analytics:simulation_new' %}" class="btn btn-teal btn-sm">+ {% trans "Yangi simulyatsiya qo‘shish" %}</a>
+      <a href="{% url 'analytics:users' %}" class="btn btn-outline btn-sm">{% trans "Foydalanuvchilarni boshqarish" %}</a>
+      <a href="{% url 'analytics:subscriptions' %}" class="btn btn-outline btn-sm">{% trans "Obuna narxlarini tahrirlash" %}</a>
     </div>
   </div>
 
   <div class="grid grid-2">
-    <!-- Configurable Subscription Pricing -->
     <section class="card">
-      <h2>{% trans "Obuna narxlarini boshqarish" %}</h2>
-      <div class="grid gap-3 mt-3">
-        {% for plan in plans %}
-          <form method="post" action="{% url 'analytics:update_plan_price' plan.id %}" class="card-muted flex flex-wrap justify-between items-center gap-3">
-            {% csrf_token %}
-            <strong>{{ plan.get_code_display }}</strong>
-            <div class="flex items-center gap-2">
-              <input type="number" name="price_uzs" value="{{ plan.price_uzs }}" min="0" step="100" class="form-input" style="width: 150px; min-height: 44px;">
-              <span class="text-sm font-bold">UZS</span>
-              <button type="submit" class="btn btn-primary btn-sm">{% trans "Saqlash" %}</button>
-            </div>
-          </form>
-        {% endfor %}
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="mb-0">{% trans "So‘nggi ro‘yxatdan o‘tgan foydalanuvchilar" %}</h2>
+        <a href="{% url 'analytics:users' %}" class="text-sm font-bold">{% trans "Barchasi" %} →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% trans "Ism" %}</th>
+              <th>{% trans "Rol" %}</th>
+              <th>{% trans "Sana" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in recent_users %}
+              <tr>
+                <td>{{ u.display_name }}</td>
+                <td><span class="badge badge-blue">{{ u.get_role_display }}</span></td>
+                <td>{{ u.date_joined|date:"d.m.Y" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- User Feedback Review -->
     <section class="card">
-      <h2>{% trans "Foydalanuvchi fikrlari" %}</h2>
-      {% if feedback_items %}
-        <div class="grid gap-3 mt-3">
-          {% for fb in feedback_items %}
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="mb-0">{% trans "Ko‘rib chiqilmagan fikrlar" %}</h2>
+        <a href="{% url 'analytics:feedback' %}" class="text-sm font-bold">{% trans "Barchasi" %} →</a>
+      </div>
+      {% if unreviewed_feedback %}
+        <div class="grid gap-3">
+          {% for fb in unreviewed_feedback %}
             <div class="card-muted" style="padding: 14px;">
-              <div class="flex justify-between items-center gap-2 mb-1">
-                <span class="badge badge-blue">{{ fb.get_category_display }}</span>
-                {% if fb.is_reviewed %}
-                  <span class="badge badge-teal">{% trans "Ko‘rib chiqildi" %}</span>
-                {% endif %}
-              </div>
+              <span class="badge badge-blue mb-2">{{ fb.get_category_display }}</span>
               <p class="text-sm mb-2">{{ fb.message }}</p>
-              {% if not fb.is_reviewed %}
-                <form method="post" action="{% url 'analytics:review_feedback' fb.id %}">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-outline btn-sm">{% trans "Ko‘rib chiqilgan deb belgilash" %}</button>
-                </form>
-              {% endif %}
+              <form method="post" action="{% url 'analytics:review_feedback' fb.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline btn-sm">{% trans "Ko‘rib chiqilgan deb belgilash" %}</button>
+              </form>
             </div>
           {% endfor %}
         </div>
       {% else %}
-        <p class="text-muted mb-0">{% trans "Hozircha fikrlar kelib tushmagan." %}</p>
+        <p class="text-muted mb-0">{% trans "Hozircha yangi fikrlar yo‘q." %}</p>
       {% endif %}
     </section>
   </div>
-
-  <!-- Recent Registered Users -->
-  <section class="card mt-6">
-    <h2>{% trans "So‘nggi ro‘yxatdan o‘tgan foydalanuvchilar" %}</h2>
-    <div class="table-wrap mt-3">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>{% trans "Ism" %}</th>
-            <th>{% trans "Rol" %}</th>
-            <th>{% trans "Daraja" %}</th>
-            <th>{% trans "Sana" %}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for u in recent_users %}
-            <tr>
-              <td>{{ u.display_name }}</td>
-              <td>{{ u.get_role_display }}</td>
-              <td>{{ u.profile.get_current_level_display }}</td>
-              <td>{{ u.date_joined|date:"d.m.Y" }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
 </div>
 {% endblock %}

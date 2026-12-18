@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Foydalanuvchilar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="card mb-6">
+    <form method="get" class="flex flex-wrap gap-3 items-center">
+      <input type="text" name="q" value="{{ q }}" class="form-input" style="max-width: 320px;" placeholder="{% trans 'Ism yoki elektron pochta bo‘yicha qidirish...' %}">
+      <select name="role" class="form-select" style="max-width: 220px;">
+        <option value="">{% trans "Barcha rollar" %}</option>
+        {% for code, label in roles %}
+          <option value="{{ code }}" {% if role_filter == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary">{% trans "Qidirish" %}</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{% trans "Ism" %}</th>
+            <th>{% trans "Elektron pochta" %}</th>
+            <th>{% trans "Daraja" %}</th>
+            <th>{% trans "Sana" %}</th>
+            <th>{% trans "Rol va holat" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td><strong>{{ u.display_name }}</strong></td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.profile.get_current_level_display }}</td>
+              <td>{{ u.date_joined|date:"d.m.Y" }}</td>
+              <td>
+                <form method="post" action="{% url 'analytics:user_update' u.id %}" class="flex flex-wrap items-center gap-2">
+                  {% csrf_token %}
+                  <select name="role" class="form-select" style="width: 150px; min-height: 40px; padding: 6px 10px;">
+                    {% for code, label in roles %}
+                      <option value="{{ code }}" {% if u.role == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <select name="is_active" class="form-select" style="width: 115px; min-height: 40px; padding: 6px 10px;">
+                    <option value="1" {% if u.is_active %}selected{% endif %}>{% trans "Faol" %}</option>
+                    <option value="0" {% if not u.is_active %}selected{% endif %}>{% trans "Blok" %}</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">{% trans "Saqlash" %}</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-muted">{% trans "Foydalanuvchilar topilmadi." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

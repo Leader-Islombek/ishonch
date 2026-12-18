@@ -66,6 +66,9 @@ msgstr "7 кунлик қайтиш"
 msgid "70+ yosh"
 msgstr "70+ ёш"
 
+msgid "Admin izohi (ixtiyoriy)"
+msgstr "Админ изоҳи (ихтиёрий)"
+
 msgid "Administrator"
 msgstr "Администратор"
 
@@ -110,6 +113,15 @@ msgstr "Амалий машқларга ўтиш"
 
 msgid "Amaliy mashqlarni ko‘rish"
 msgstr "Амалий машқларни кўриш"
+
+msgid "Amallar"
+msgstr "Амаллар"
+
+msgid "Analitika"
+msgstr "Аналитика"
+
+msgid "Asosiy eslatma"
+msgstr "Асосий эслатма"
 
 msgid "Asosiy kontentga o‘tish"
 msgstr "Асосий контентга ўтиш"
@@ -160,11 +172,20 @@ msgstr ""
 "Барча экранлар ўқув симуляциясидир. Ҳақиқий банк картаси, PIN-код ёки SMS "
 "кодингиз ҳеч қачон сўралмайди."
 
+msgid "Barcha interaktiv simulyatsiyalar"
+msgstr "Барча интерактив симуляциялар"
+
 msgid "Barcha kurslar"
 msgstr "Барча курслар"
 
+msgid "Barcha kurslar va darslar"
+msgstr "Барча курслар ва дарслар"
+
 msgid "Barcha mashqlar"
 msgstr "Барча машқлар"
+
+msgid "Barcha rollar"
+msgstr "Барча роллар"
 
 msgid "Barchasi"
 msgstr "Барчаси"
@@ -183,6 +204,9 @@ msgstr "Бекор қилинган"
 
 msgid "Bekor qilish"
 msgstr "Бекор қилиш"
+
+msgid "Belgi (Emoji)"
+msgstr "Белги (Эможи)"
 
 msgid "Bepul"
 msgstr "Бепул"
@@ -206,6 +230,9 @@ msgid ""
 msgstr ""
 "Бепул режада асосий дарслар ва машқлар очиқ. Карта маълумотлари талаб "
 "қилинмайди."
+
+msgid "Bepul rejada ochiq"
+msgstr "Бепул режада очиқ"
 
 msgid "Bepul rejaga o‘tdingiz."
 msgstr "Бепул режага ўтдингиз."
@@ -236,6 +263,12 @@ msgstr ""
 msgid "Birinchi mashqni boshlash"
 msgstr "Биринчи машқни бошлаш"
 
+msgid "Blok"
+msgstr "Блок"
+
+msgid "Bog‘langan simulyatsiya"
+msgstr "Боғланган симуляция"
+
 msgid "Bosh sahifa"
 msgstr "Бош саҳифа"
 
@@ -254,6 +287,9 @@ msgstr "Бошлашга тайёрмисиз?"
 msgid "Boshqaruv"
 msgstr "Бошқарув"
 
+msgid "Boshqaruv bo‘limlari"
+msgstr "Бошқарув бўлимлари"
+
 msgid "Boshqaruv paneli"
 msgstr "Бошқарув панели"
 
@@ -265,6 +301,21 @@ msgstr "Босқич ҳаракати"
 
 msgid "Bosqich harakatlari"
 msgstr "Босқич ҳаракатлари"
+
+msgid "Bosqich o‘chirildi."
+msgstr "Босқич ўчирилди."
+
+msgid "Bosqich sarlavhasi"
+msgstr "Босқич сарлавҳаси"
+
+msgid "Bosqich sarlavhasi va ko‘rsatmasini kiriting."
+msgstr "Босқич сарлавҳаси ва кўрсатмасини киритинғ."
+
+msgid "Bosqichlar"
+msgstr "Босқичлар"
+
+msgid "Bosqichni qo‘shish"
+msgstr "Босқични қўшиш"
 
 msgid "Bo‘limlar"
 msgstr "Бўлимлар"
@@ -334,6 +385,15 @@ msgstr "Дарс натижалари"
 msgid "Dars natijasi"
 msgstr "Дарс натижаси"
 
+msgid "Dars nomi"
+msgstr "Дарс номи"
+
+msgid "Dars nomini (O‘zbekcha) kiriting."
+msgstr "Дарс номини (Ўзбекча) киритинғ."
+
+msgid "Dars o‘chirildi."
+msgstr "Дарс ўчирилди."
+
 msgid "Dars tarjimalari"
 msgstr "Дарс таржималари"
 
@@ -346,14 +406,14 @@ msgstr "Дарс тугалланди"
 msgid "Dars tugallash darajasi"
 msgstr "Дарс тугаллаш даражаси"
 
+msgid "Dars va 3 tilli tarjimalar saqlandi!"
+msgstr "Дарс ва 3 тилли таржималар сақланди!"
+
 msgid "Darslar"
 msgstr "Дарслар"
 
 msgid "Darslar va kurslar"
 msgstr "Дарслар ва курслар"
-
-msgid "Darslar va tarjimalar"
-msgstr "Дарслар ва таржималар"
 
 msgid "Darslarga o‘tish"
 msgstr "Дарсларга ўтиш"
@@ -367,6 +427,12 @@ msgstr "Дарсни бошлаш"
 msgid "Darsni ochish"
 msgstr "Дарсни очиш"
 
+msgid "Darsni saqlash"
+msgstr "Дарсни сақлаш"
+
+msgid "Darsni tahrirlash"
+msgstr "Дарсни таҳрирлаш"
+
 msgid "Darsni tugallangan deb belgilash"
 msgstr "Дарсни тугалланган деб белгилаш"
 
@@ -375,6 +441,9 @@ msgstr "Давом этиш учун розилик катакчасини бе�
 
 msgid "Davom ettirish"
 msgstr "Давом эттириш"
+
+msgid "Davomiyligi (daq)"
+msgstr "Давомийлиги (дақ)"
 
 msgid "Demo Pay chek"
 msgstr "Demo Pay чек"
@@ -388,14 +457,17 @@ msgstr "Demo Pay тасдиқлаш"
 msgid "Demo Pay to‘lov ekrani"
 msgstr "Demo Pay тўлов экрани"
 
-msgid "Django Admin CMS"
-msgstr "Джангў Админ CМС"
-
 msgid "Do‘stlarimga ham yuborib ko‘raman"
 msgstr "Дўстларимга ҳам юбориб кўраман"
 
 msgid "Ehtiyot bo‘ling — yana o‘ylab ko‘ring"
 msgstr "Эҳтиёт бўлинғ — яна ўйлаб кўринғ"
+
+msgid "Ekran matni (fiktiv)"
+msgstr "Экран матни (фиктив)"
+
+msgid "Ekran turi"
+msgstr "Экран тури"
 
 msgid "Elektron pochta"
 msgstr "Электрон почта"
@@ -458,11 +530,17 @@ msgstr "Фикрингиз учун раҳмат! Хабарингиз адми�
 msgid "Fikringizni sodda qilib yozing..."
 msgstr "Фикрингизни содда қилиб ёзинғ..."
 
+msgid "Fikrlar"
+msgstr "Фикрлар"
+
 msgid "Fiktiv SMS xabari"
 msgstr "Фиктив SMS хабари"
 
 msgid "Fiktiv Telegram suhbati"
 msgstr "Фиктив Telegram суҳбати"
+
+msgid "Fiktiv jo‘natuvchi / sarlavha"
+msgstr "Фиктив жўнатувчи / сарлавҳа"
 
 msgid "Fiktiv o‘quv ekrani — haqiqiy bank yoki xizmat emas"
 msgstr "Фиктив ўқув экрани — ҳақиқий банк ёки хизмат эмас"
@@ -485,6 +563,12 @@ msgstr "Фойдаланувчи"
 msgid "Foydalanuvchi fikrlari"
 msgstr "Фойдаланувчи фикрлари"
 
+msgid "Foydalanuvchi fikrlari va takliflari"
+msgstr "Фойдаланувчи фикрлари ва таклифлари"
+
+msgid "Foydalanuvchi ma’lumotlari yangilandi."
+msgstr "Фойдаланувчи маълумотлари янгиланди."
+
 msgid "Foydalanuvchi profili"
 msgstr "Фойдаланувчи профили"
 
@@ -499,6 +583,12 @@ msgstr "Фойдаланувчи ютуқлари"
 
 msgid "Foydalanuvchilar"
 msgstr "Фойдаланувчилар"
+
+msgid "Foydalanuvchilar topilmadi."
+msgstr "Фойдаланувчилар топилмади."
+
+msgid "Foydalanuvchilarni boshqarish"
+msgstr "Фойдаланувчиларни бошқариш"
 
 msgid "Ha, hisobimni o‘chirish"
 msgstr "Ҳа, ҳисобимни ўчириш"
@@ -591,8 +681,17 @@ msgstr "Ҳозирча бажарилган машқлар ёъқ."
 msgid "Hozircha bildirishnomalar yo‘q."
 msgstr "Ҳозирча билдиришномалар ёъқ."
 
+msgid "Hozircha bosqichlar yo‘q. Quyidan yangi bosqich qo‘shing."
+msgstr "Ҳозирча босқичлар ёъқ. Қуйидан янги босқич қўшинғ."
+
 msgid "Hozircha fikrlar kelib tushmagan."
 msgstr "Ҳозирча фикрлар келиб тушмаган."
+
+msgid "Hozircha obunalar yo‘q."
+msgstr "Ҳозирча обуналар ёъқ."
+
+msgid "Hozircha oilaviy bog‘lanishlar yo‘q."
+msgstr "Ҳозирча оилавий боғланишлар ёъқ."
 
 msgid ""
 "Hozircha rozilik bergan o‘rganuvchilar yo‘q. Quyidan yaqiningizga taklifnoma"
@@ -601,11 +700,17 @@ msgstr ""
 "Ҳозирча розилик берган ўрганувчилар ёъқ. Қуйидан яқинингизга таклифнома "
 "яратинғ."
 
+msgid "Hozircha to‘lovlar yo‘q."
+msgstr "Ҳозирча тўловлар ёъқ."
+
 msgid "Hozircha tugallangan darslar yo‘q."
 msgstr "Ҳозирча тугалланган дарслар ёъқ."
 
 msgid "Hozircha yangi bildirishnomalar yo‘q."
 msgstr "Ҳозирча янги билдиришномалар ёъқ."
+
+msgid "Hozircha yangi fikrlar yo‘q."
+msgstr "Ҳозирча янги фикрлар ёъқ."
 
 msgid "Hozirgi raqamli tajribangiz"
 msgstr "Ҳозирги рақамли тажрибангиз"
@@ -700,12 +805,18 @@ msgstr "Исм ва фамилия"
 msgid "Ism va familiyangiz"
 msgstr "Исм ва фамилиянгиз"
 
+msgid "Ism yoki elektron pochta bo‘yicha qidirish..."
+msgstr "Исм ёки электрон почта бўйича қидириш..."
+
 msgid ""
 "Istalgan vaqtda ruxsatni bir bosishda bekor qilishingiz mumkin. Shaxsiy "
 "hisob ma’lumotlaringiz hech qachon ko‘rsatilmaydi."
 msgstr ""
 "Исталган вақтда рухсатни бир босишда бекор қилишингиз мумкин. Шахсий ҳисоб "
 "маълумотларингиз ҳеч қачон кўрсатилмайди."
+
+msgid "Izoh"
+msgstr "Изоҳ"
 
 msgid "Jami"
 msgstr "Жами"
@@ -761,9 +872,6 @@ msgstr "Комиссия"
 msgid "Kontent va 3 tilli qamrov"
 msgstr "Контент ва 3 тилли қамров"
 
-msgid "Kontent va tizim boshqaruvi"
-msgstr "Контент ва тизим бошқаруви"
-
 msgid "Konversiya"
 msgstr "Конверсия"
 
@@ -772,6 +880,9 @@ msgstr "Кўриб чиқилди"
 
 msgid "Ko‘rib chiqilgan deb belgilash"
 msgstr "Кўриб чиқилган деб белгилаш"
+
+msgid "Ko‘rib chiqilmagan fikrlar"
+msgstr "Кўриб чиқилмаган фикрлар"
 
 msgid "Ko‘rib chiqish"
 msgstr "Кўриб чиқиш"
@@ -783,8 +894,26 @@ msgstr ""
 "Кўринади: тугалланган дарслар, амалий машқлар сони, DII умумий кўрсаткичи ва"
 " ютуқлар."
 
+msgid "Ko‘rish"
+msgstr "Кўриш"
+
+msgid "Ko‘rsatma"
+msgstr "Кўрсатма"
+
 msgid "Kurs"
 msgstr "Курс"
+
+msgid "Kurs / Modul"
+msgstr "Курс / Модул"
+
+msgid "Kurs nomi (O‘zbekcha)"
+msgstr "Курс номи (Ўзбекча)"
+
+msgid "Kurs nomi (Русский)"
+msgstr "Курс номи (Русский)"
+
+msgid "Kurs nomini kiriting."
+msgstr "Курс номини киритинғ."
 
 msgid "Kurs tarjimalari"
 msgstr "Курс таржималари"
@@ -792,11 +921,17 @@ msgstr "Курс таржималари"
 msgid "Kurs tarjimasi"
 msgstr "Курс таржимаси"
 
+msgid "Kurs yaratish"
+msgstr "Курс яратиш"
+
 msgid "Kursga qaytish"
 msgstr "Курсга қайтиш"
 
 msgid "Kurslar"
 msgstr "Курслар"
+
+msgid "Kurslar va darslar"
+msgstr "Курслар ва дарслар"
 
 msgid "Kursni ochish"
 msgstr "Курсни очиш"
@@ -934,6 +1069,9 @@ msgstr "Муваффақияциз"
 msgid "Narx musbat butun son bo‘lishi kerak."
 msgstr "Нарх мусбат бутун сон бўлиши керак."
 
+msgid "Nashr qilingan"
+msgstr "Нашр қилинган"
+
 msgid "Natija: %(correct)s / %(total)s (%(score)s%%)"
 msgstr "Натижа: %(correct)s / %(total)s (%(score)s%%)"
 
@@ -964,6 +1102,12 @@ msgstr "Нималарни ўрганасиз?"
 msgid "Nimalarni o‘rganishni xohlaysiz?"
 msgstr "Нималарни ўрганишни хоҳлайсиз?"
 
+msgid "Noto‘g‘ri harakat tugmasi"
+msgstr "Нотўғри ҳаракат тугмаси"
+
+msgid "Noto‘g‘ri javob"
+msgstr "Нотўғри жавоб"
+
 msgid "Obuna"
 msgstr "Обуна"
 
@@ -979,6 +1123,9 @@ msgstr "Обуна нархи янгиланди."
 msgid "Obuna narxlarini boshqarish"
 msgstr "Обуна нархларини бошқариш"
 
+msgid "Obuna narxlarini tahrirlash"
+msgstr "Обуна нархларини таҳрирлаш"
+
 msgid "Obuna rejalari"
 msgstr "Обуна режалари"
 
@@ -993,6 +1140,9 @@ msgstr "Обуна талаб қилинади"
 
 msgid "Obunalar"
 msgstr "Обуналар"
+
+msgid "Obunalar ro‘yxati"
+msgstr "Обуналар рўйхати"
 
 msgid "Obunangiz bekor qilindi. Avtomatik yechib olish yoqilmagan."
 msgstr "Обунангиз бекор қилинди. Автоматик ечиб олиш ёқилмаган."
@@ -1036,6 +1186,9 @@ msgstr "Оила аъзосини таклиф қилиш"
 
 msgid "Oila bog‘lanishlari"
 msgstr "Оила боғланишлари"
+
+msgid "Oila bog‘lanishlari va roziliklar"
+msgstr "Оила боғланишлари ва розиликлар"
 
 msgid "Oila bo‘limi"
 msgstr "Оила бўлими"
@@ -1118,6 +1271,9 @@ msgstr "ЎҚУВ СИМУЛЯЦИЯСИ"
 msgid "O‘chirilgan"
 msgstr "Ўчирилган"
 
+msgid "O‘chirish"
+msgstr "Ўчириш"
+
 msgid "O‘qilmoqda..."
 msgstr "Ўқилмоқда..."
 
@@ -1147,6 +1303,16 @@ msgstr "Ўрта — иловалар ва интернетдан фойдала
 msgid "O‘tdi"
 msgstr "Ўтди"
 
+msgid "O‘tish balli (%)"
+msgstr "Ўтиш балли (%)"
+
+msgid ""
+"O‘zbekcha (lotin) va Ruscha matnlarni kiriting — Ўзбекча (kirill) avtomatik "
+"yaratiladi yoki qo‘lda tahrirlanishi mumkin."
+msgstr ""
+"Ўзбекча (лотин) ва Русча матнларни киритинғ — Ўзбекча (кирилл) автоматик "
+"яратилади ёки қўлда таҳрирланиши мумкин."
+
 msgid "O‘zbekcha (lotin), Ўзбекча (kirill) yoki Русский."
 msgstr "Ўзбекча (лотин), Ўзбекча (кирилл) ёки Русский."
 
@@ -1161,6 +1327,9 @@ msgstr "Ўзингизга қулай тилни танланғ"
 
 msgid "O‘zingizni taklif qila olmaysiz."
 msgstr "Ўзингизни таклиф қила олмайсиз."
+
+msgid "O‘zingizning admin huquqingizni o‘chira olmaysiz."
+msgstr "Ўзингизнинғ админ ҳуқуқингизни ўчира олмайсиз."
 
 msgid "Parol"
 msgstr "Парол"
@@ -1196,9 +1365,11 @@ msgid "Pauza"
 msgstr "Пауза"
 
 msgid ""
-"Platforma analitikasi, kontent, obuna narxlari va foydalanuvchi fikrlari."
+"Platforma analitikasi, foydalanuvchilar, 3 tilli darslar, simulyatsiyalar va"
+" obunalar boshqaruvi."
 msgstr ""
-"Платформа аналитикаси, контент, обуна нархлари ва фойдаланувчи фикрлари."
+"Платформа аналитикаси, фойдаланувчилар, 3 тилли дарслар, симуляциялар ва "
+"обуналар бошқаруви."
 
 msgid "Platforma tili"
 msgstr "Платформа тили"
@@ -1214,6 +1385,9 @@ msgstr "Қабул қилувчи номи ва тўлов суммасини"
 
 msgid "Qadam-baqadam ko‘rsatma"
 msgstr "Қадам-бақадам кўрсатма"
+
+msgid "Qadamlar (har biri yangi qatorda)"
+msgstr "Қадамлар (ҳар бири янги қаторда)"
 
 msgid "Qanday ishlaydi?"
 msgstr "Қандай ишлайди?"
@@ -1239,8 +1413,14 @@ msgstr "Қайта сўраш"
 msgid "Qaytish ko‘rsatkichi (Retention)"
 msgstr "Қайтиш кўрсаткичи (Ретентион)"
 
+msgid "Qidirish"
+msgstr "Қидириш"
+
 msgid "Qisqa dars va mashqni bajaring"
 msgstr "Қисқа дарс ва машқни бажаринғ"
+
+msgid "Qisqa mazmun"
+msgstr "Қисқа мазмун"
 
 msgid "Qisqa tanishuv"
 msgstr "Қисқа танишув"
@@ -1320,6 +1500,9 @@ msgstr "Ривожланаётган босқич"
 msgid "Rol"
 msgstr "Рол"
 
+msgid "Rol va holat"
+msgstr "Рол ва ҳолат"
+
 msgid "Rozilik asosida"
 msgstr "Розилик асосида"
 
@@ -1386,6 +1569,12 @@ msgstr "Сақлаш"
 msgid "Saqlash va boshlash"
 msgstr "Сақлаш ва бошлаш"
 
+msgid "Sarlavha"
+msgstr "Сарлавҳа"
+
+msgid "Savol"
+msgstr "Савол"
+
 msgid "Shaxsiy ma’lumotlar"
 msgstr "Шахсий маълумотлар"
 
@@ -1408,6 +1597,12 @@ msgstr "Симуляция босқичи"
 msgid "Simulyatsiya bosqichlari"
 msgstr "Симуляция босқичлари"
 
+msgid "Simulyatsiya nomini kiriting."
+msgstr "Симуляция номини киритинғ."
+
+msgid "Simulyatsiya saqlandi!"
+msgstr "Симуляция сақланди!"
+
 msgid "Simulyatsiya tarjimalari"
 msgstr "Симуляция таржималари"
 
@@ -1422,6 +1617,9 @@ msgstr "Симуляция уринишлари"
 
 msgid "Simulyatsiyalar"
 msgstr "Симуляциялар"
+
+msgid "Simulyatsiyani tahrirlash"
+msgstr "Симуляцияни таҳрирлаш"
 
 msgid "Sizga kelgan oilaviy taklifnomalar"
 msgstr "Сизга келган оилавий таклифномалар"
@@ -1475,6 +1673,9 @@ msgstr "Сумма"
 msgid "TEST REJIMI — HAQIQIY PUL YECHILMAYDI"
 msgstr "ТЕСТ РЕЖИМИ — ҲАҚИҚИЙ ПУЛ ЕЧИЛМАЙДИ"
 
+msgid "Tahrirlash"
+msgstr "Таҳрирлаш"
+
 msgid "Taklif"
 msgstr "Таклиф"
 
@@ -1502,6 +1703,9 @@ msgstr "Танланган тил ҳисобингизда ва браузери
 msgid "Tanlash"
 msgstr "Танлаш"
 
+msgid "Tarif"
+msgstr "Тариф"
+
 msgid "Tasdiqlangan"
 msgstr "Тасдиқланган"
 
@@ -1510,6 +1714,15 @@ msgstr "Тасдиқлаш кутилмоқда"
 
 msgid "Tasdiqlash uchun parolingizni kiriting"
 msgstr "Тасдиқлаш учун паролингизни киритинғ"
+
+msgid "Tavsif"
+msgstr "Тавсиф"
+
+msgid "Tavsif (O‘zbekcha)"
+msgstr "Тавсиф (Ўзбекча)"
+
+msgid "Tavsif (Русский)"
+msgstr "Тавсиф (Русский)"
 
 msgid "Tavsiya"
 msgstr "Тавсия"
@@ -1535,6 +1748,9 @@ msgstr "Тест тўлов тасдиқланди ва обунангиз фа�
 msgid "Test to‘lovni tasdiqlash"
 msgstr "Тест тўловни тасдиқлаш"
 
+msgid "Tezkor amallar"
+msgstr "Тезкор амаллар"
+
 msgid "Til"
 msgstr "Тил"
 
@@ -1550,8 +1766,17 @@ msgstr "Тил созламаси"
 msgid "Til, qulaylik va hisob sozlamalaringizni shu yerdan boshqaring."
 msgstr "Тил, қулайлик ва ҳисоб созламаларингизни шу ердан бошқаринғ."
 
+msgid "Tillar"
+msgstr "Тиллар"
+
 msgid "Tinglash"
 msgstr "Тинглаш"
+
+msgid "To‘g‘ri harakat tugmasi"
+msgstr "Тўғри ҳаракат тугмаси"
+
+msgid "To‘g‘ri javob"
+msgstr "Тўғри жавоб"
 
 msgid "To‘g‘ri qaror!"
 msgstr "Тўғри қарор!"
@@ -1612,6 +1837,9 @@ msgstr "Ушбу дарсни очиш учун обунани фаоллашт�
 msgid "Ushbu hisob faol emas."
 msgstr "Ушбу ҳисоб фаол эмас."
 
+msgid "Ushbu kursda hali darslar yo‘q."
+msgstr "Ушбу курсда ҳали дарслар ёъқ."
+
 msgid "Ushbu taklifnoma allaqachon ko‘rib chiqilgan."
 msgstr "Ушбу таклифнома аллақачон кўриб чиқилган."
 
@@ -1655,14 +1883,38 @@ msgstr "Янги"
 msgid "Yangi boshlovchi — smartfondan endi o‘rganmoqdaman"
 msgstr "Янги бошловчи — смартфондан энди ўрганмоқдаман"
 
+msgid "Yangi bosqich qo‘shish"
+msgstr "Янги босқич қўшиш"
+
+msgid "Yangi dars qo‘shish"
+msgstr "Янги дарс қўшиш"
+
+msgid "Yangi dars yaratish"
+msgstr "Янги дарс яратиш"
+
 msgid "Yangi hisob yaratish"
 msgstr "Янги ҳисоб яратиш"
+
+msgid "Yangi kurs 3 tilda yaratildi!"
+msgstr "Янги курс 3 тилда яратилди!"
+
+msgid "Yangi kurs yaratish (3 tilda)"
+msgstr "Янги курс яратиш (3 тилда)"
 
 msgid "Yangi parol kiriting"
 msgstr "Янги парол киритинғ"
 
 msgid "Yangi parol o‘rnatish"
 msgstr "Янги парол ўрнатиш"
+
+msgid "Yangi simulyatsiya bosqichi 3 tilda qo‘shildi!"
+msgstr "Янги симуляция босқичи 3 тилда қўшилди!"
+
+msgid "Yangi simulyatsiya qo‘shish"
+msgstr "Янги симуляция қўшиш"
+
+msgid "Yangi simulyatsiya yaratish"
+msgstr "Янги симуляция яратиш"
 
 msgid "Yaqiningizning elektron pochtasi (ixtiyoriy)"
 msgstr "Яқинингизнинғ электрон почтаси (ихтиёрий)"
@@ -1701,6 +1953,9 @@ msgstr "Ёш гуруҳи"
 msgid "Yosh guruhingiz"
 msgstr "Ёш гуруҳингиз"
 
+msgid "Yo‘nalish"
+msgstr "Ёъналиш"
+
 msgid "Yuborish"
 msgstr "Юбориш"
 
@@ -1727,6 +1982,9 @@ msgstr "кун"
 
 msgid "oy"
 msgstr "ой"
+
+msgid "profil"
+msgstr "профил"
 
 msgid ""
 "sizning o‘quv natijalaringizni ko‘rib, sizni qo‘llab-quvvatlash uchun ruxsat"

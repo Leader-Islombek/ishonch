@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if sim %}{% trans "Simulyatsiyani tahrirlash" %}{% else %}{% trans "Yangi simulyatsiya qo‘shish" %}{% endif %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="card card-lg mb-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="mb-0">{% if sim %}{% trans "Simulyatsiyani tahrirlash" %}{% else %}{% trans "Yangi simulyatsiya yaratish" %}{% endif %}</h2>
+      <a href="{% url 'analytics:simulations' %}" class="btn btn-outline btn-sm">← {% trans "Orqaga" %}</a>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="grid grid-3 mb-4">
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "Yo‘nalish" %}</label>
+          <select name="category" class="form-select">
+            {% for code, label in categories %}
+              <option value="{{ code }}" {% if sim and sim.category == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "Daraja" %}</label>
+          <select name="difficulty" class="form-select">
+            {% for code, label in difficulties %}
+              <option value="{{ code }}" {% if sim and sim.difficulty == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group mb-0">
+          <label class="form-label">{% trans "O‘tish balli (%)" %}</label>
+          <input type="number" name="passing_score" value="{{ sim.passing_score|default:70 }}" min="10" max="100" class="form-input">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mb-6">
+        <label class="choice-card mb-0" style="flex: 1;">
+          <input type="checkbox" name="is_free_preview" {% if not sim or sim.is_free_preview %}checked{% endif %}>
+          <span><strong>{% trans "Bepul rejada ochiq" %}</strong></span>
+        </label>
+        <label class="choice-card mb-0" style="flex: 1;">
+          <input type="checkbox" name="is_published" {% if not sim or sim.is_published %}checked{% endif %}>
+          <span><strong>{% trans "Nashr qilingan" %}</strong></span>
+        </label>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card-muted">
+          <h3>🇺🇿 O‘zbekcha</h3>
+          <div class="form-group">
+            <label class="form-label">{% trans "Sarlavha" %}</label>
+            <input type="text" name="title_uz" value="{{ tr_uz.title|default:'' }}" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Tavsif" %}</label>
+            <textarea name="desc_uz" class="form-textarea">{{ tr_uz.description|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Ko‘rsatma" %}</label>
+            <input type="text" name="inst_uz" value="{{ tr_uz.instructions|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Yakunlash mezoni" %}</label>
+            <input type="text" name="crit_uz" value="{{ tr_uz.completion_criteria|default:'' }}" class="form-input">
+          </div>
+        </div>
+
+        <div class="card-muted">
+          <h3>🇷🇺 Русский</h3>
+          <div class="form-group">
+            <label class="form-label">{% trans "Sarlavha" %} (RU)</label>
+            <input type="text" name="title_ru" value="{{ tr_ru.title|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Tavsif" %} (RU)</label>
+            <textarea name="desc_ru" class="form-textarea">{{ tr_ru.description|default:'' }}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">{% trans "Ko‘rsatma" %} (RU)</label>
+            <input type="text" name="inst_ru" value="{{ tr_ru.instructions|default:'' }}" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Yakunlash mezoni" %} (RU)</label>
+            <input type="text" name="crit_ru" value="{{ tr_ru.completion_criteria|default:'' }}" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg mt-6">{% trans "Saqlash" %}</button>
+    </form>
+  </div>
+
+  {% if sim %}
+    <div class="card mb-6">
+      <h2>{% trans "Simulyatsiya bosqichlari" %} ({{ steps_list|length }})</h2>
+      <div class="grid gap-3 mt-4">
+        {% for item in steps_list %}
+          <div class="card-muted">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <div>
+                <span class="badge badge-blue">#{{ item.step.order }}</span>
+                <span class="badge badge-gray">{{ item.step.get_ui_type_display }}</span>
+                <strong style="margin-left: 6px;">{{ item.title }}</strong>
+              </div>
+              <form method="post" action="{% url 'analytics:simulation_delete_step' sim.id item.step.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">{% trans "O‘chirish" %}</button>
+              </form>
+            </div>
+            <p class="text-sm mb-2">{{ item.instruction }}</p>
+            <div class="flex flex-wrap gap-2">
+              {% for a in item.actions %}
+                <span class="badge {% if a.action.is_correct %}badge-teal{% else %}badge-danger{% endif %}">
+                  {% if a.action.is_correct %}✓{% else %}✕{% endif %} {{ a.label }}
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-muted mb-0">{% trans "Hozircha bosqichlar yo‘q. Quyidan yangi bosqich qo‘shing." %}</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>+ {% trans "Yangi bosqich qo‘shish" %}</h2>
+      <form method="post" action="{% url 'analytics:simulation_add_step' sim.id %}" class="mt-4">
+        {% csrf_token %}
+        <div class="grid grid-2 mb-4">
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Ekran turi" %}</label>
+            <select name="ui_type" class="form-select">
+              {% for code, label in ui_types %}
+                <option value="{{ code }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Fiktiv jo‘natuvchi / sarlavha" %}</label>
+            <input type="text" name="screen_sender" value="Demo Xizmat" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Bosqich sarlavhasi" %} (UZ)</label>
+            <input type="text" name="step_title_uz" class="form-input" required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Bosqich sarlavhasi" %} (RU)</label>
+            <input type="text" name="step_title_ru" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Ko‘rsatma" %} (UZ)</label>
+            <input type="text" name="step_inst_uz" class="form-input" required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Ko‘rsatma" %} (RU)</label>
+            <input type="text" name="step_inst_ru" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Ekran matni (fiktiv)" %} (UZ)</label>
+            <input type="text" name="screen_msg_uz" class="form-input" required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Ekran matni (fiktiv)" %} (RU)</label>
+            <input type="text" name="screen_msg_ru" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "To‘g‘ri harakat tugmasi" %} (UZ)</label>
+            <input type="text" name="ok_label_uz" class="form-input" required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "To‘g‘ri harakat tugmasi" %} (RU)</label>
+            <input type="text" name="ok_label_ru" class="form-input">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Noto‘g‘ri harakat tugmasi" %} (UZ)</label>
+            <input type="text" name="no_label_uz" class="form-input" required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{% trans "Noto‘g‘ri harakat tugmasi" %} (RU)</label>
+            <input type="text" name="no_label_ru" class="form-input">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-teal">{% trans "Bosqichni qo‘shish" %}</button>
+      </form>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

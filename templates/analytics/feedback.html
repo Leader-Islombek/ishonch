@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Foydalanuvchi fikrlari" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="card">
+    <h2>{% trans "Foydalanuvchi fikrlari va takliflari" %}</h2>
+    {% if feedback_items %}
+      <div class="grid gap-3 mt-4">
+        {% for fb in feedback_items %}
+          <div class="card-muted">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-blue">{{ fb.get_category_display }}</span>
+                <span class="badge badge-gray">{{ fb.language }}</span>
+                {% if fb.user %}<strong class="text-sm">{{ fb.user.display_name }}</strong>{% endif %}
+              </div>
+              {% if fb.is_reviewed %}
+                <span class="badge badge-teal">✓ {% trans "Ko‘rib chiqildi" %}</span>
+              {% endif %}
+            </div>
+            <p class="mb-2">{{ fb.message }}</p>
+            {% if fb.admin_note %}
+              <p class="text-sm text-muted mb-2"><strong>{% trans "Izoh" %}:</strong> {{ fb.admin_note }}</p>
+            {% endif %}
+            {% if not fb.is_reviewed %}
+              <form method="post" action="{% url 'analytics:review_feedback' fb.id %}" class="flex flex-wrap gap-2 mt-2">
+                {% csrf_token %}
+                <input type="text" name="admin_note" class="form-input" style="max-width: 360px; min-height: 44px;" placeholder="{% trans 'Admin izohi (ixtiyoriy)' %}">
+                <button type="submit" class="btn btn-primary btn-sm">{% trans "Ko‘rib chiqilgan deb belgilash" %}</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0 mt-3">{% trans "Hozircha fikrlar kelib tushmagan." %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

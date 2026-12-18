@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kurslar va darslar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+    <h2 class="mb-0">{% trans "Barcha kurslar va darslar" %}</h2>
+    <a href="{% url 'analytics:lesson_new' %}" class="btn btn-teal">+ {% trans "Yangi dars qo‘shish" %}</a>
+  </div>
+
+  <!-- Create New Course -->
+  <details class="card mb-6">
+    <summary class="font-bold text-lg" style="cursor: pointer; color: var(--navy);">+ {% trans "Yangi kurs yaratish (3 tilda)" %}</summary>
+    <form method="post" action="{% url 'analytics:course_create' %}" class="grid grid-2 mt-4">
+      {% csrf_token %}
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Kurs nomi (O‘zbekcha)" %}</label>
+        <input type="text" name="title_uz" class="form-input" required>
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Kurs nomi (Русский)" %}</label>
+        <input type="text" name="title_ru" class="form-input">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Tavsif (O‘zbekcha)" %}</label>
+        <input type="text" name="desc_uz" class="form-input" required>
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Tavsif (Русский)" %}</label>
+        <input type="text" name="desc_ru" class="form-input">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Yo‘nalish" %}</label>
+        <select name="category" class="form-select">
+          {% for code, label in categories %}
+            <option value="{{ code }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{% trans "Belgi (Emoji)" %}</label>
+        <input type="text" name="icon" value="📘" class="form-input">
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-primary">{% trans "Kurs yaratish" %}</button>
+      </div>
+    </form>
+  </details>
+
+  {% for row in course_rows %}
+    <section class="card mb-6">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <h3 class="mb-0">{{ row.course.icon }} {{ row.title }} <span class="badge badge-gray">{{ row.lessons|length }}</span></h3>
+        <span class="badge badge-blue">{{ row.course.get_category_display }}</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% trans "Dars" %}</th>
+              <th>{% trans "Tillar" %}</th>
+              <th>{% trans "Tarif" %}</th>
+              <th>{% trans "Amallar" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in row.lessons %}
+              <tr>
+                <td><strong>{{ item.title }}</strong></td>
+                <td>
+                  {% for lcode in item.langs %}
+                    <span class="badge badge-teal">{{ lcode }}</span>
+                  {% endfor %}
+                </td>
+                <td>
+                  {% if item.lesson.is_free_preview %}
+                    <span class="badge badge-blue">{% trans "Bepul" %}</span>
+                  {% else %}
+                    <span class="badge badge-gray">{% trans "Standart" %}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="{% url 'analytics:lesson_edit' item.lesson.id %}" class="btn btn-outline btn-sm">{% trans "Tahrirlash" %}</a>
+                    <form method="post" action="{% url 'analytics:lesson_delete' item.lesson.id %}" style="display: inline;">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">{% trans "O‘chirish" %}</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">{% trans "Ushbu kursda hali darslar yo‘q." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

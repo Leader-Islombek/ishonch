@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Oila bog‘lanishlari" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <div class="card">
+    <h2>{% trans "Oila bog‘lanishlari va roziliklar" %}</h2>
+    <div class="table-wrap mt-4">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{% trans "Oila a’zosi" %}</th>
+            <th>{% trans "O‘rganuvchi" %}</th>
+            <th>{% trans "Holat" %}</th>
+            <th>{% trans "Sana" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rel in relationships %}
+            <tr>
+              <td>{{ rel.family_member.display_name }}</td>
+              <td>{% if rel.learner %}{{ rel.learner.display_name }}{% else %}{{ rel.invited_email|default:"—" }}{% endif %}</td>
+              <td>
+                <span class="badge {% if rel.status == 'active' %}badge-teal{% elif rel.status == 'pending' %}badge-amber{% else %}badge-gray{% endif %}">
+                  {{ rel.get_status_display }}
+                </span>
+              </td>
+              <td>{{ rel.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-muted">{% trans "Hozircha oilaviy bog‘lanishlar yo‘q." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

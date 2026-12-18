@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n ishonch_tags %}
+
+{% block title %}{% trans "Obunalar" %} — ISHONCH{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% include "analytics/_admin_nav.html" %}
+
+  <section class="card mb-6">
+    <h2>{% trans "Obuna narxlarini boshqarish" %}</h2>
+    <div class="grid gap-3 mt-4">
+      {% for plan in plans %}
+        <form method="post" action="{% url 'analytics:update_plan_price' plan.id %}" class="card-muted flex flex-wrap justify-between items-center gap-3">
+          {% csrf_token %}
+          <div>
+            <strong>{{ plan.get_code_display }}</strong>
+            <span class="text-sm text-muted">({{ plan.max_learner_profiles }} {% trans "profil" %})</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="number" name="price_uzs" value="{{ plan.price_uzs }}" min="0" step="100" class="form-input" style="width: 160px; min-height: 44px;">
+            <span class="text-sm font-bold">UZS / {% trans "oy" %}</span>
+            <button type="submit" class="btn btn-primary btn-sm">{% trans "Saqlash" %}</button>
+          </div>
+        </form>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>{% trans "Obunalar ro‘yxati" %}</h2>
+      <div class="table-wrap mt-3">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% trans "Foydalanuvchi" %}</th>
+              <th>{% trans "Reja" %}</th>
+              <th>{% trans "Holat" %}</th>
+              <th>{% trans "Sana" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in active_subs %}
+              <tr>
+                <td>{{ s.user.display_name }}</td>
+                <td>{{ s.plan.get_code_display }}</td>
+                <td><span class="badge {% if s.status == 'active' %}badge-teal{% else %}badge-gray{% endif %}">{{ s.get_status_display }}</span></td>
+                <td>{{ s.created_at|date:"d.m.Y" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">{% trans "Hozircha obunalar yo‘q." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{% trans "To‘lovlar tarixi" %}</h2>
+      <div class="table-wrap mt-3">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{% trans "Foydalanuvchi" %}</th>
+              <th>{% trans "Summa" %}</th>
+              <th>{% trans "Holat" %}</th>
+              <th>{% trans "Sana" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in payments %}
+              <tr>
+                <td>{{ p.user.display_name }}</td>
+                <td>{{ p.amount_uzs|format_uzs }} UZS</td>
+                <td><span class="badge {% if p.status == 'succeeded' %}badge-teal{% elif p.status == 'pending' %}badge-amber{% else %}badge-gray{% endif %}">{{ p.get_status_display }}</span></td>
+                <td>{{ p.created_at|date:"d.m.Y" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted">{% trans "Hozircha to‘lovlar yo‘q." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

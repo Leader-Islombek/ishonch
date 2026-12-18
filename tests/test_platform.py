@@ -367,3 +367,17 @@ class IshonchPlatformTests(TestCase):
         self.assertEqual(c_admin.get("/manifest.json").status_code, 200)
         self.assertEqual(c_admin.get("/sw.js").status_code, 200)
         self.assertEqual(c_admin.get("/health/").status_code, 200)
+
+        # Custom Admin CMS tabs work without Django Admin
+        for tab_url in [
+            reverse("analytics:users"),
+            reverse("analytics:courses"),
+            reverse("analytics:lesson_new"),
+            reverse("analytics:simulations"),
+            reverse("analytics:simulation_new"),
+            reverse("analytics:subscriptions"),
+            reverse("analytics:family"),
+            reverse("analytics:feedback"),
+        ]:
+            self.assertEqual(c_admin.get(tab_url).status_code, 200)
+            self.assertEqual(c_learner.get(tab_url).status_code, 403)
